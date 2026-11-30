@@ -281,6 +281,15 @@
     .pj__main .pts { grid-template-columns: 1fr; }
     .sw3 { left: 10px; bottom: 10px; }
   }
+
+  /* Scroll typography: words come into focus one by one */
+  .tw-w { display: inline-block; }
+  .tw-t:not(.tw-on) { opacity: 0; }
+  .tw-t.tw-on { animation: tw-in 1.2s cubic-bezier(.25,.6,.25,1) var(--tw, 0ms) both; animation-timing-function: linear(0, 0.0401, 0.1313, 0.2431, 0.3578, 0.4657, 0.5622, 0.6455, 0.7158, 0.774, 0.8215, 0.8599, 0.8906, 0.915, 0.9343, 0.9494, 0.9612, 0.9704, 0.9775, 0.983, 0.9872, 0.9904, 0.9929, 0.9948, 0.9963, 0.9974, 0.9982, 0.9989, 0.9994, 0.9997, 1); }
+  @keyframes tw-in { from { opacity: 0; filter: blur(clamp(5px, .21em, 16px)); translate: 0 clamp(6px, .29em, 30px); } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+  .intro p.tw mark { box-shadow: inset 0 0 0 var(--accent); }
+  .intro p.tw mark.tw-lit { box-shadow: inset 0 -.14em 0 var(--accent); transition: box-shadow .9s cubic-bezier(.2,.7,.1,1) .7s; }
+  @media print { .tw-t { opacity: 1 !important; animation: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
 </style>
 </head>
 <body style="--tint:#fdf0b4">
@@ -433,6 +442,56 @@
   const kick = () => document.querySelectorAll(SEL).forEach(v => { if (v.paused && v.muted && onScreen(v)) { v.preload = 'auto'; v.play().catch(() => {}); } });
   ['touchend', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
   let to; addEventListener('scroll', () => { clearTimeout(to); to = setTimeout(kick, 300); }, { passive: true });
+})();</script>
+<script>(() => {
+  // Scroll typography: each word starts 80ms after the one before it, once, when it scrolls into view
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const groups = new Map();
+  const split = el => {
+    const out = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [];
+    while (walk.nextNode()) texts.push(walk.currentNode);
+    texts.forEach(t => {
+      const frag = document.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (!w.trim()) { frag.append(w); return; }
+        const s = document.createElement('span'); s.textContent = w;
+        // A full stop left outside a tag stays inline, so it can never wrap onto its own line
+        s.className = /^[.,;:!?)\u2019\u201d]+$/.test(w) ? 'tw-t' : 'tw-w tw-t';
+        frag.append(s); out.push(s);
+      });
+      t.replaceWith(frag);
+    });
+    el.classList.add('tw'); return out;
+  };
+  const add = tokens => {
+    if (!tokens.length) return;
+    const g = { next: 0, step: tokens.length > 18 ? Math.max(28, 1500 / tokens.length) : 80 };
+    tokens.forEach((t, k) => { t.classList.add('tw-t'); groups.set(t, g); (t.closest('footer') ? ioEnd : io).observe(t); });
+  };
+  const hit = (es, ob) => {
+    const now = performance.now();
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const t = e.target, g = groups.get(t), at = Math.max(g.next, now + (g.next ? 0 : 200));
+      ob.unobserve(t); groups.delete(t); g.next = at + g.step;
+      t.style.setProperty('--tw', Math.round(at - now) + 'ms'); t.classList.add('tw-on');
+      const mark = t.closest('mark'); if (mark) mark.classList.add('tw-lit');
+      t.addEventListener('animationend', ev => { if (ev.target !== t) return; t.classList.remove('tw-t', 'tw-on'); t.style.removeProperty('--tw'); });
+    });
+  };
+  // The footer name sits at the very bottom of the page, so it gets no bottom margin
+  const io = new IntersectionObserver(hit, { rootMargin: '0px 0px -10% 0px' }), ioEnd = new IntersectionObserver(hit);
+  const all = s => [...document.querySelectorAll(s)];
+  const own = el => el.classList.remove('reveal');
+
+  all('.cs__head').forEach(h => {
+    const h2 = h.querySelector('h2'); if (!h2) return;
+    own(h); add([...split(h2), ...h.querySelectorAll('.cs__sub')]);
+  });
+  all('.about__txt').forEach(own);
+  all('.intro > *, .sec-h > .lbl, .cap > b, .about__txt > *, .about > div:not(.about__txt) > .lbl, .pj__lede, .quote p, .nx__t, .wordmark').forEach(el => { own(el); add(split(el)); });
+  all('.ix__fl').forEach(f => add([...f.children]));
 })();</script>
 </body>
 </html>
