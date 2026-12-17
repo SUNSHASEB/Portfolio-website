@@ -1,55 +1,24 @@
-/* V5 landing: name that thickens under the pointer, featured carousel, index filter + floating preview */
+/* V5 landing: moving-work grid, featured carousel, index filter + floating preview */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---- 00: the name fills the frame; letters near the pointer get heavier ---- */
-  const name = $('.hero__name');
-  if (name) {
-    const lines = $$('.hl', name);
-    const chars = [];
-    lines.forEach((l, li) => {
-      const txt = l.textContent; l.textContent = '';
-      const m = document.createElement('span'); m.className = 'hm'; l.append(m);
-      [...txt].forEach((ch, k) => { const s = document.createElement('span'); s.className = 'hc'; s.textContent = ch; s.style.setProperty('--d', (li * 140 + k * 45) + 'ms'); m.append(s); chars.push(s); });
-    });
-    const fit = () => {
-      name.style.fontSize = '100px';
-      const wide = Math.max(...lines.map(l => { const c = l.querySelectorAll('.hc'); return c[c.length - 1].getBoundingClientRect().right - c[0].getBoundingClientRect().left; }));
-      const box = name.clientWidth;
-      name.style.fontSize = Math.min(box / wide * 100 * .97, innerHeight * .36) + 'px';
-    };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
-    addEventListener('resize', fit); fit();
-    if (!still) {
-      name.classList.add('is-wait');
-      requestAnimationFrame(() => requestAnimationFrame(() => name.classList.remove('is-wait')));
-      setTimeout(() => chars.forEach(c => c.style.removeProperty('--d')), 2200);
-      let mx = -1e4, my = -1e4, auto = true, t0 = performance.now();
-      const hero = name.closest('.hero');
-      hero.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; auto = false; });
-      hero.addEventListener('pointerleave', () => { auto = true; });
-      const ws = chars.map(() => 300);
-      const tick = now => {
-        const r = name.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < innerHeight) {
-          const fs = parseFloat(name.style.fontSize) || 100;
-          chars.forEach((c, i) => {
-            const b = c.getBoundingClientRect();
-            let target;
-            if (auto) { // a slow wave runs through the letters on its own
-              target = 300 + 450 * Math.max(0, Math.sin((now - t0) / 900 - i * .45)) ** 3;
-            } else {
-              const d = Math.hypot(b.left + b.width / 2 - mx, b.top + b.height / 2 - my) / fs;
-              target = 200 + 700 * Math.exp(-d * d * 1.6);
-            }
-            ws[i] += (target - ws[i]) * .14;
-            c.style.setProperty('--w', ws[i].toFixed(0));
-          });
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+  /* ---- 00: grid of moving work: tiles open one by one, play while on screen, drift with the pointer ---- */
+  const mg = $('.mg');
+  if (mg) {
+    const tiles = $$('.mt', mg), vids = $$('video', mg);
+    vids.forEach(v => v.addEventListener('error', () => { if (v.dataset.retry) return; v.dataset.retry = 1; setTimeout(() => { v.load(); v.play().catch(() => {}); }, 400); }));
+    if (!still) { mg.classList.add('is-wait'); requestAnimationFrame(() => requestAnimationFrame(() => mg.classList.remove('is-wait'))); }
+    new IntersectionObserver(([e]) => {
+      vids.forEach(v => { if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+    }, { threshold: .05 }).observe(mg);
+    if (!still && matchMedia('(hover: hover)').matches) {
+      const depth = tiles.map((_, k) => [7, -5, 9, -8, 6, -6, 10, -4][k % 8]);
+      mg.addEventListener('pointermove', e => {
+        const r = mg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        tiles.forEach((t, k) => { t.style.setProperty('--mx', (x * depth[k]).toFixed(1) + 'px'); t.style.setProperty('--my', (y * depth[k]).toFixed(1) + 'px'); });
+      });
+      mg.addEventListener('pointerleave', () => tiles.forEach(t => { t.style.removeProperty('--mx'); t.style.removeProperty('--my'); }));
     }
   }
 
