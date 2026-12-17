@@ -21,7 +21,7 @@ body.v5 ::selection { background: var(--ink); color: var(--ye); }
 .rail::-webkit-scrollbar { display: none; }
 .rc { --c: #fff; --t: var(--ink); position: relative; flex: 1 0 auto; min-height: 56px; border-radius: calc(var(--r) - 4px); background: var(--c); color: var(--t); padding: 10px 12px 11px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: flex-grow .8s var(--spring), transform .35s var(--spring), box-shadow .35s; }
 .rc small { font: 500 12px/1 var(--mono); letter-spacing: .02em; opacity: .85; }
-.rc b { font: 500 clamp(14px, .95vw, 16px)/1.3 var(--f5); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc b { font: 500 clamp(16px, 1.1vw, 18px)/1.3 var(--f5); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rc:hover { transform: translateX(5px); }
 .rc.is-on { flex-grow: 7; }
 .rc__dot { position: absolute; right: 12px; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0; transform: translateY(var(--dy, 0px)); transition: opacity .3s; }

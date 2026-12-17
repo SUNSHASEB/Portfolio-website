@@ -78,11 +78,10 @@
 
   /* ---- 04: filter + floating preview ---- */
   const fl = $$('.ix5__fl button'), rows = $$('.ix5 li');
-  // no "All" button: pick a discipline to filter, pick it again to see everything
+  // no "All" list: one discipline at a time, starting on Brand systems
   fl.forEach(b => b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') !== 'true';
-    fl.forEach(x => x.setAttribute('aria-pressed', on && x === b));
-    rows.forEach(r => { r.hidden = on && r.dataset.cat !== b.dataset.f; });
+    fl.forEach(x => x.setAttribute('aria-pressed', x === b));
+    rows.forEach(r => { r.hidden = r.dataset.cat !== b.dataset.f; });
   }));
   const peek = $('.peek');
   if (peek && matchMedia('(hover: hover)').matches) {

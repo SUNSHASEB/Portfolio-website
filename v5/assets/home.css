@@ -9,7 +9,7 @@
 .ms__s { position: relative; display: block; flex: 0 0 100%; height: 100%; overflow: hidden; background: var(--bg, #141413); }
 .ms__s video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 4.6s linear; }
 .ms__s.is-on video { transform: scale(1); }
-.ms__s--fit video { object-fit: contain; transform: none !important; }
+.ms__s--pad video { transform: none !important; }
 .ms__cap { position: absolute; left: clamp(12px, 1.6vw, 22px); bottom: clamp(12px, 1.6vw, 22px); z-index: 2; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 140px); padding: 10px 14px; border-radius: 99px; background: rgba(241,235,228,.94); color: var(--ink); font: 500 15px/1.15 var(--f5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ms__cap span { opacity: .6; overflow: hidden; text-overflow: ellipsis; }
 .ms__cap i { font-style: normal; }
