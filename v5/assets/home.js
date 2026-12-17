@@ -95,3 +95,28 @@
     });
   }
 })();
+
+/* ---- 04: categories as folders: open one at a time; the open folder's tab pins while you read through it. */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const folders = [...document.querySelectorAll('.fd__f')];
+  const set = (f, open) => {
+    f.classList.toggle('is-open', open);
+    f.querySelector('.fd__tab').setAttribute('aria-expanded', open);
+    f.querySelectorAll('.fd__p').forEach(p => p.tabIndex = open ? 0 : -1);
+  };
+  folders.forEach(f => {
+    f.querySelectorAll('.fd__p').forEach((p, i) => p.style.setProperty('--i', i));
+    f.querySelector('.fd__tab').addEventListener('click', () => {
+      const open = !f.classList.contains('is-open');
+      folders.forEach(o => { if (o !== f && o.classList.contains('is-open')) set(o, false); });
+      set(f, open);
+      if (open) setTimeout(() => {
+        const rail = document.querySelector('.rail'), pad = (rail && parseFloat(getComputedStyle(rail).top)) || 16;
+        const y = f.getBoundingClientRect().top + scrollY - pad - 8;
+        scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
+      }, still ? 0 : 420);
+    });
+  });
+  folders.forEach(f => set(f, f.classList.contains('is-open')));
+})();

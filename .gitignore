@@ -44,3 +44,4 @@
 # raw drops and local mockups in v5 stay out of git
 /v5/*.mp4
 /v5/**/mock*.html
+/v5/assets/mock.*
