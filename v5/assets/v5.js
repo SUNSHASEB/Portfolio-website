@@ -15,6 +15,10 @@
     if (narrow.matches && cards[k] && rail) {
       const c = cards[k]; rail.scrollTo({ left: c.offsetLeft - 70, behavior: still ? 'auto' : 'smooth' });
     }
+    // tall project rails can run past a short window: keep the open card in view
+    else if (cards[k] && rail && rail.scrollHeight > rail.clientHeight + 2) {
+      const c = cards[k]; rail.scrollTo({ top: c.offsetTop - rail.clientHeight / 3, behavior: still ? 'auto' : 'smooth' });
+    }
   };
   const track = () => {
     const line = innerHeight * .42;
