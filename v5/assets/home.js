@@ -3,7 +3,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---- 00: reel of moving work: every 4 seconds the next clip scrolls up into the frame ---- */
+  /* ---- 00: reel of moving work: every 4 seconds the next clip slides in from the right ---- */
   const ms = $('.ms');
   if (ms) {
     const track = $('.ms__track', ms), real = $$('.ms__s', track), n = real.length;
@@ -26,7 +26,7 @@
     const go = (k, instant) => {
       at = k;
       track.style.transition = instant ? 'none' : '';
-      track.style.transform = 'translateY(' + (-k * 100) + '%)';
+      track.style.transform = 'translateX(' + (-k * 100) + '%)';
       if (instant) void track.offsetHeight;
       activate(k); run();
     };
