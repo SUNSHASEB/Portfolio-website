@@ -1,25 +1,46 @@
-/* V5 landing: moving-work grid, featured carousel, index filter + floating preview */
+/* V5 landing: moving-work reel, featured carousel, index filter + floating preview */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---- 00: grid of moving work: tiles open one by one, play while on screen, drift with the pointer ---- */
-  const mg = $('.mg');
-  if (mg) {
-    const tiles = $$('.mt', mg), vids = $$('video', mg);
-    vids.forEach(v => v.addEventListener('error', () => { if (v.dataset.retry) return; v.dataset.retry = 1; setTimeout(() => { v.load(); v.play().catch(() => {}); }, 400); }));
-    if (!still) { mg.classList.add('is-wait'); requestAnimationFrame(() => requestAnimationFrame(() => mg.classList.remove('is-wait'))); }
-    new IntersectionObserver(([e]) => {
-      vids.forEach(v => { if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
-    }, { threshold: .05 }).observe(mg);
-    if (!still && matchMedia('(hover: hover)').matches) {
-      const depth = tiles.map((_, k) => [7, -5, 9, -8, 6, -6, 10, -4][k % 8]);
-      mg.addEventListener('pointermove', e => {
-        const r = mg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        tiles.forEach((t, k) => { t.style.setProperty('--mx', (x * depth[k]).toFixed(1) + 'px'); t.style.setProperty('--my', (y * depth[k]).toFixed(1) + 'px'); });
+  /* ---- 00: reel of moving work: every 4 seconds the next clip scrolls up into the frame ---- */
+  const ms = $('.ms');
+  if (ms) {
+    const track = $('.ms__track', ms), real = $$('.ms__s', track), n = real.length;
+    const clone = real[0].cloneNode(true); clone.setAttribute('aria-hidden', 'true'); clone.tabIndex = -1; track.append(clone);
+    const slides = [...real, clone], dots = $$('.ms__dots button', ms), num = $('.ms__i', ms);
+    let at = 0, timer, seen = false;
+    const vid = k => $('video', slides[k]);
+    slides.forEach(sl => { const v = $('video', sl); v.addEventListener('error', () => { if (v.dataset.retry) return; v.dataset.retry = 1; setTimeout(() => v.load(), 400); }); });
+    const activate = k => {
+      slides.forEach((sl, i) => {
+        const v = vid(i), on = i === k;
+        sl.classList.toggle('is-on', on);
+        if (on && seen) { v.preload = 'auto'; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
       });
-      mg.addEventListener('pointerleave', () => tiles.forEach(t => { t.style.removeProperty('--mx'); t.style.removeProperty('--my'); }));
-    }
+      const nx = vid((k + 1) % n); if (nx.preload !== 'auto') nx.preload = 'auto';
+      const r = k % n;
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === r));
+      if (num) num.textContent = String(r + 1).padStart(2, '0');
+    };
+    const go = (k, instant) => {
+      at = k;
+      track.style.transition = instant ? 'none' : '';
+      track.style.transform = 'translateY(' + (-k * 100) + '%)';
+      if (instant) void track.offsetHeight;
+      activate(k); run();
+    };
+    const run = () => {
+      clearTimeout(timer); ms.classList.remove('is-run'); void ms.offsetWidth;
+      if (still || !seen || document.hidden) return;
+      ms.classList.add('is-run');
+      timer = setTimeout(() => go(at + 1), 4000);
+    };
+    track.addEventListener('transitionend', e => { if (e.target === track && at === n) go(0, true); });
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i, still)));
+    document.addEventListener('visibilitychange', run);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) activate(at); else slides.forEach((_, i) => vid(i).pause()); run(); }, { threshold: .2 }).observe(ms);
+    activate(0);
   }
 
   /* ---- 03: featured carousel ---- */
