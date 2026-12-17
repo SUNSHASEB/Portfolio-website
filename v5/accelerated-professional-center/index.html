@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APL — Sunil Sebastian</title>
+<meta name="description" content="Accelerated Professional Learning by Sunil Sebastian. A high-trust bridge between Saudi Vision 2030 and world-class executive education.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f1ebe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f1ec; --paper-2: #e9e6df; --ink: #111110; --muted: #75736d; --line: rgba(17,17,16,.14);
+    --night: #0f0f0e; --night-line: rgba(255,255,255,.14); --accent: #f6cb00;
+    --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(16px, 2.6vw, 40px); --ease: cubic-bezier(.2,.7,.1,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: 0 var(--gutter); }
+  .lbl { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* Header */
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); color: #fff; transition: background .35s, color .35s, border-color .35s; border-bottom: 1px solid transparent; }
+  .hd.is-solid { background: rgba(243,241,236,.92); backdrop-filter: blur(10px); color: var(--ink); border-bottom-color: var(--line); }
+  .hd__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .hd__brand img { width: 26px; height: 26px; }
+  .hd nav { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+  .hd nav a { position: relative; }
+  .hd nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .hd nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Contact band */
+  .ct { background: var(--night); color: #f3f1ec; padding: clamp(80px, 11vw, 160px) var(--gutter) clamp(60px, 8vw, 110px); }
+  .ct .lbl { color: rgba(243,241,236,.6); }
+  .ct h2 { margin: 18px 0 clamp(36px, 5vw, 64px); font-size: clamp(44px, 7.6vw, 128px); line-height: .96; font-weight: 400; letter-spacing: -.05em; max-width: 13ch; }
+  .ct h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .ct__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--night-line); padding-top: 22px; }
+  .ct__row a, .ct__row p { margin: 6px 0 0; font-size: clamp(16px, 1.3vw, 19px); }
+  .ct__mail { font-size: clamp(22px, 2.4vw, 34px) !important; letter-spacing: -.03em; border-bottom: 1px solid currentColor; }
+  .ct__mail:hover { color: var(--accent); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; box-shadow: 0 0 0 4px rgba(246,203,0,.18); }
+
+  /* Footer */
+  .ft-wrap { background: var(--night); color: rgba(243,241,236,.7); padding: 0 var(--gutter) 18px; overflow: hidden; }
+  .ft-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; border-top: 1px solid var(--night-line); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .ft-nav nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .ft-nav a:hover { color: #fff; }
+  .wordmark { display: block; color: #f3f1ec; font-size: clamp(54px, 15.2vw, 260px); font-weight: 500; letter-spacing: -.065em; line-height: .8; white-space: nowrap; margin: 10px 0 0 -.04em; }
+
+
+  .hd { color: var(--ink); background: rgba(243,241,236,.92); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+  .cx { padding: clamp(110px, 14vw, 200px) var(--gutter) clamp(28px, 4vw, 56px); }
+  .cx__k { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); }
+  .cx h1 { margin: clamp(18px, 2.4vw, 32px) 0 clamp(28px, 4vw, 64px); font-size: clamp(52px, 11vw, 200px); line-height: .88; font-weight: 500; letter-spacing: -.06em; }
+  .cx__info { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); border-top: 1px solid var(--ink); padding-top: 20px; }
+  .cx__lede { margin: 0; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.18; letter-spacing: -.03em; max-width: 26ch; }
+  .cx__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px var(--gutter); margin: 0; }
+  .cx__meta dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .cx__meta dd { margin: 4px 0 0; font-size: 16px; }
+  .cx__stats { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gutter); }
+  .cx__stats li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .cx__stats b { display: block; font-size: clamp(36px, 4.6vw, 76px); font-weight: 400; letter-spacing: -.05em; line-height: 1; }
+  .cx__stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .cx__media { margin: 0; }
+  .cx__media img, .cx__media video { display: block; width: 100%; height: auto; background: #000; }
+  .cx__media .wx { margin: 0; }
+
+  .cs { padding: clamp(80px, 10vw, 160px) var(--gutter) 0; }
+  .cs__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter); border-top: 1px solid var(--line); padding-top: 18px; }
+  .cs__lbl { display: flex; gap: 12px; color: var(--muted); }
+  .cs__lbl b { color: var(--ink); font-weight: 500; }
+  .cs h2 { margin: 0; font-size: clamp(32px, 4.4vw, 72px); line-height: 1.02; font-weight: 400; letter-spacing: -.045em; max-width: 18ch; }
+  .cs__sub { margin: 22px 0 0; font-size: clamp(17px, 1.35vw, 20px); color: #3d3c39; max-width: 52ch; }
+  .cs__ql { margin: clamp(32px, 4vw, 56px) 0 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 300; font-style: italic; max-width: 30ch; }
+  .cs__chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs__chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .pts { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0 var(--gutter); }
+  .pts li { border-top: 1px solid var(--ink); padding: 14px 0 6px; }
+  .pts small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pts b { display: block; margin: 8px 0 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.02em; }
+  .pts p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cs__body { margin-left: calc((100% - var(--gutter) * 3) / 4 + var(--gutter)); }
+
+  .rows { display: grid; gap: clamp(10px, 1.4vw, 22px); margin-top: clamp(36px, 5vw, 72px); }
+  .row { display: flex; gap: clamp(10px, 1.4vw, 22px); align-items: flex-start; }
+  .row--1 .m, .row--solo .m { flex: 1; }
+  .row--solo .m { max-width: min(100%, 72svh * var(--ar, 1)); }
+  .row--solo { justify-content: center; }
+  .m { margin: 0; min-width: 0; }
+  .m__box { overflow: hidden; background: var(--paper-2); }
+  .m__box img, .m__box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .m--contain .m__box { background: var(--paper-2); }
+  .m--contain .m__box img { object-fit: contain; padding: 8%; }
+  .m--dark .m__box { background: #1c1c1a; }
+  .m--tall { max-width: 760px; margin: 0 auto; width: 100%; }
+  .m--tall .m__box { height: min(80svh, 860px); overflow-y: auto; overscroll-behavior: contain; }
+  .m--tall .m__box img { height: auto; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+  .tiles .m__box { aspect-ratio: 1 !important; }
+  .tiles .m figcaption { display: none; }
+  .m figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .wx { min-width: 0; }
+  .wx--dark { background: #0f0f0e; color: #f3f1ec; padding: clamp(18px, 3vw, 44px); font-family: var(--font); }
+  .wx--dark :is(h3, b) { font-family: var(--font); }
+
+  .sws { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); }
+  .sw { aspect-ratio: 4 / 3; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; }
+  .sw small { opacity: .7; font-variant-numeric: tabular-nums; }
+
+  .quote { padding: clamp(110px, 14vw, 220px) var(--gutter); }
+  .quote p { margin: 0 auto; max-width: 16ch; text-align: center; font-size: clamp(36px, 6vw, 104px); line-height: 1; letter-spacing: -.05em; font-weight: 300; }
+  .dl { padding: 0 var(--gutter) clamp(60px, 8vw, 110px); }
+  .dl ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+  .nx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); }
+  .nx a { display: block; }
+  .nx__t { display: block; margin: 12px 0 8px; font-size: clamp(40px, 6.8vw, 116px); line-height: .92; font-weight: 500; letter-spacing: -.055em; transition: color .3s; }
+  .nx a:hover .nx__t { color: var(--muted); }
+  .nx__d { color: var(--muted); }
+  .nx__img { overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper-2); }
+  .nx__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .nx a:hover .nx__img img { transform: scale(1.035); }
+  .nx__back { display: inline-block; margin-top: 26px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .cx__info, .cs__head, .nx { grid-template-columns: 1fr; }
+    .cs__body { margin-left: 0; }
+    .pts { grid-template-columns: 1fr; }
+    .cx__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sws { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .ct__row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hd nav a:not(.hd__mail) { display: none; }
+    .cx__meta { grid-template-columns: 1fr 1fr; }
+    .row { flex-direction: column; }
+    .row .m { flex: none !important; width: 100%; max-width: none !important; }
+    .sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sw { aspect-ratio: 2 / 1; }
+    .tiles { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .wx--dark { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  .w-cap { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+
+  /* Rounded visual cards, one radius across the site */
+  :root { --card-r: 16px; }
+  .cx__media { margin: 0 var(--gutter); }
+  .cx__media, .m__box, .sx__stage, .nx__img, .cmp, .web, .ba, .build, .wx--dark, .sws, .yt { border-radius: var(--card-r); overflow: hidden; isolation: isolate; }
+  /* Contact: availability and details, without the headline */
+  .ct { padding-top: clamp(56px, 7vw, 100px); }
+  .ct > .lbl + .ct__row { margin-top: clamp(24px, 3vw, 40px); }
+
+  /* The idea: the logo animation from V1, with its meanings */
+  .idea2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
+  .idea2__stage { position: relative; aspect-ratio: 1 / .8; display: grid; place-items: center; overflow: hidden; cursor: pointer; border-radius: var(--card-r, 16px); }
+  .idea2__stage::after { content: "Hover to replay"; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #fff; opacity: .5; }
+  @media (hover: none) { .idea2__stage::after { content: "Tap to replay"; } }
+  .idea2__stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .idea2__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .idea2__list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
+  .idea2__list li:last-child { border-bottom: 1px solid var(--line); }
+  .idea2__list b { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .idea2__list span { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; letter-spacing: -.02em; }
+  @media (max-width: 900px) { .idea2 { grid-template-columns: 1fr; } }
+  .idea2--mk .idea2__stage { background: radial-gradient(circle at 50% 40%, #4a493b, #2a2a22 70%); }
+  .idea2--mk .idea2__stage::after { color: #efebe0; }
+  .mk { width: 46%; height: auto; overflow: visible; }
+  .mk__fill { fill: #e4b364; fill-rule: evenodd; }
+  .mk__trace { fill: none; stroke: #e4b364; stroke-width: 1.1; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0; }
+  .mk g { --d: calc(var(--i) * 80ms); }
+  .mk.is-play .mk__trace { animation: mkTrace 1.6s cubic-bezier(.5, 0, .2, 1) var(--d) both, mkTraceFade 2.9s linear both; }
+  .mk.is-play .mk__fill { animation: mkFill .8s ease calc(1.4s + var(--i) * 60ms) both; }
+  @keyframes mkTrace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes mkTraceFade { 0%, 62% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes mkFill { from { opacity: 0; } to { opacity: 1; } }
+
+  /* V3 case study: sticky info on the left, the work on the right */
+  :root { --bg: var(--paper); --red: #df0c01; --yellow: #f6cb00; --mono: "Geist Mono", ui-monospace, Menlo, monospace; --tint: #fdf0b4; }
+  body { background: var(--bg); }
+  .hd + .pj { padding-top: 96px; }
+  .k { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; }
+  .k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+  .pj { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 64px); padding: 92px var(--gutter) 0; }
+  .pj__stick { position: sticky; top: 84px; max-height: calc(100svh - 100px); overflow-y: auto; scrollbar-width: none; padding-bottom: 90px; }
+  .pj__stick::-webkit-scrollbar { display: none; }
+  .pj__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pj__name, .pj__cat { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: -.01em; }
+  .pj__name { background: var(--tint); }
+  .pj__name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .pj__cat { background: #fff; box-shadow: 0 0 0 1px var(--line); font-weight: 400; }
+  .pj__lede { margin: 22px 0 26px; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.12; font-weight: 500; letter-spacing: -.035em; }
+  .pj__kv { margin: 0; border-top: 1px solid var(--ink); }
+  .pj__kv div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__kv dt { flex: none; color: var(--muted); }
+  .pj__kv dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; line-height: 1.45; }
+  .pj__kv a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .pj__kv a:hover { color: var(--red); }
+  .pj__stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pj__stats li { padding: 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .pj__stats b { display: block; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; letter-spacing: -.03em; }
+  .pj__stats span { font-size: 13px; color: var(--muted); }
+  .pj__toc { margin-top: 26px; display: grid; }
+  .pj__toc a { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: color .2s; }
+  .pj__toc a small { font-size: 11px; width: 18px; }
+  .pj__toc a::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--red); opacity: 0; transition: opacity .2s; }
+  .pj__toc a:hover, .pj__toc a.is-on { color: var(--ink); }
+  .pj__toc a.is-on::after { opacity: 1; }
+  .pj__main { min-width: 0; padding-bottom: clamp(60px, 8vw, 120px); }
+  .pj__main .cx__media { margin: 0; }
+  .pj__main .cs { position: relative; padding: clamp(64px, 8vw, 120px) 0 0; }
+  .pj__chip { position: sticky; top: 84px; z-index: 5; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+  .pj__chip span { pointer-events: auto; display: inline-flex; align-items: center; line-height: 1.2; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__main .cs__head { display: block; border-top: 0; padding: 0 clamp(120px, 16vw, 260px) 0 0; }
+  .pj__main .cs h2 { font-size: clamp(30px, 3.2vw, 52px); max-width: 20ch; }
+  .pj__main .cs__sub { max-width: 52ch; }
+  .pj__main .cs__body { margin-left: 0; }
+  .pj__main .pts { grid-template-columns: repeat(min(var(--n, 3), 3), minmax(0, 1fr)); }
+  .pj__main .quote { padding: clamp(90px, 11vw, 170px) 0; }
+  .pj__main .dl, .pj__main .nx { padding-left: 0; padding-right: 0; }
+  .pj__main .nx { padding-bottom: 0; }
+
+  /* Project switcher, bottom left */
+  .sw3 { position: fixed; left: var(--gutter); bottom: 16px; z-index: 30; transition: opacity .3s, transform .3s; }
+  .sw3.is-off { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .sw3__btn { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 22px; padding: 10px 12px 10px 14px; border-radius: 12px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line), 0 10px 30px -14px rgba(0,0,0,.35); font: inherit; text-align: left; color: var(--ink); }
+  .sw3__btn small { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .sw3__btn small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .sw3__btn b { display: block; margin-top: 2px; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .sw3__btn i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--bg); font-style: normal; }
+  .sw3__menu { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(360px, calc(100vw - 20px)); max-height: min(72svh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(0,0,0,.4); }
+  .sw3__menu[hidden] { display: none; }
+  .sw3__menu a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 9px; font-family: var(--mono); font-size: 13px; }
+  .sw3__menu a:hover, .sw3__menu a[aria-current] { background: var(--tint); }
+  .sw3__tabs { position: sticky; top: -6px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; margin: -6px -6px 6px; padding: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+  .sw3__tabs button { appearance: none; border: 0; cursor: pointer; padding: 6px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-family: var(--mono); font-size: 12px; transition: background .2s, color .2s; }
+  .sw3__tabs button:hover { color: var(--ink); }
+  .sw3__tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .sw3__tabs button:focus-visible, .sw3__menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .sw3__list[hidden] { display: none; }
+
+  @media (max-width: 900px) { .nv .hide-m { display: none; } }
+  @media (max-width: 1000px) {
+    .pj { grid-template-columns: 1fr; padding-top: 84px; }
+    .pj__stick { position: static; max-height: none; overflow: visible; padding-bottom: 8px; }
+    .pj__toc { display: none; }
+    .pj__main .cs__head { padding-right: 0; }
+    .pj__chip { position: static; height: auto; justify-content: flex-start; margin-bottom: 14px; }
+  }
+  @media (max-width: 600px) {
+    .nv { inset: 10px 10px auto; }
+    .pill--brand small, .pill--dark span { display: none; }
+    .pj__main .pts { grid-template-columns: 1fr; }
+    .sw3 { left: 10px; bottom: 10px; }
+  }
+
+  /* Scroll typography: words come into focus one by one */
+  .tw-w { display: inline-block; }
+  .tw-t:not(.tw-on) { opacity: 0; }
+  .tw-t.tw-on { animation: tw-in 1.2s cubic-bezier(.25,.6,.25,1) var(--tw, 0ms) both; animation-timing-function: linear(0, 0.0401, 0.1313, 0.2431, 0.3578, 0.4657, 0.5622, 0.6455, 0.7158, 0.774, 0.8215, 0.8599, 0.8906, 0.915, 0.9343, 0.9494, 0.9612, 0.9704, 0.9775, 0.983, 0.9872, 0.9904, 0.9929, 0.9948, 0.9963, 0.9974, 0.9982, 0.9989, 0.9994, 0.9997, 1); }
+  @keyframes tw-in { from { opacity: 0; filter: blur(clamp(5px, .21em, 16px)); translate: 0 clamp(6px, .29em, 30px); } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+  .intro p.tw mark { box-shadow: inset 0 0 0 var(--accent); }
+  .intro p.tw mark.tw-lit { box-shadow: inset 0 -.14em 0 var(--accent); transition: box-shadow .9s cubic-bezier(.2,.7,.1,1) .7s; }
+  @media print { .tw-t { opacity: 1 !important; animation: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
+</style>
+<link rel="stylesheet" href="../assets/v5.css">
+<link rel="stylesheet" href="../assets/proj.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="v5 v5p" style="--tint:#fdf0b4">
+<a class="skip" href="#overview">Skip to content</a>
+<nav class="rail" aria-label="Sections">
+<a class="rc rc--home" href="../index.html"><i class="mono" aria-hidden="true">SS</i><span><small>00</small><b>All work</b></span></a>
+<a class="rc" href="#overview" data-sec="overview" style="--c:#ff5b1f;--t:#f6f1ea"><small>01</small><b>Overview</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#brief" data-sec="brief" style="--c:#5a22e6;--t:#f6f1ea"><small>02</small><b>The brief</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#what" data-sec="what" style="--c:#0e0e0d;--t:#f6f1ea"><small>03</small><b>What APL is</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#process" data-sec="process" style="--c:#2b3cff;--t:#f6f1ea"><small>04</small><b>Process</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#idea" data-sec="idea" style="--c:#ff2a54;--t:#f6f1ea"><small>05</small><b>The idea</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#identity" data-sec="identity" style="--c:#f6cb00;--t:#0e0e0d"><small>06</small><b>The identity</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#world" data-sec="world" style="--c:#3df06b;--t:#0e0e0d"><small>07</small><b>In the world</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#action" data-sec="action" style="--c:#ff5b1f;--t:#f6f1ea"><small>08</small><b>In action</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#next" data-sec="next" style="--c:#5a22e6;--t:#f6f1ea"><small>09</small><b>Next: NRJ</b><i class="rc__dot" aria-hidden="true"></i></a>
+</nav>
+<main class="v5m pj5">
+<div class="sec" id="overview">
+  <div class="si c-or" id="top"><div class="si__top"><span class="si__n">05</span><span class="si__k">Brand systems<br>05 / 40</span></div><h1 class="si__t si__t--sm" id="title" data-rise>Accelerated Professional Learning</h1></div>
+  <div class="pn ov5">
+    <p class="ov5__lede" data-rise>A high-trust bridge between Saudi Vision 2030 and world-class executive education.</p>
+    <div class="ov5__meta"><dl class="pj__kv"><div><dt>Role</dt><dd>Brand designer &amp; creative art director</dd></div><div><dt>Timeline</dt><dd>3 months</dd></div><div><dt>Scope</dt><dd>Logo, identity, guidelines, website</dd></div><div><dt>Market</dt><dd>Saudi Arabia</dd></div></dl></div>
+    <div class="pn__ft"><span>(Overview)</span><span>01 / 09</span></div>
+  </div>
+  <div class="hero5"><figure class="cx__media"><img src="../../accelerated-professional-center/assets/signage.jpg" alt="Olive digital screen with the APL logo in a warm wooden corridor" width="2000" height="1087" fetchpriority="high"></figure></div>
+</div>
+<div class="sec" id="brief">
+<div class="bar c-vi"><span>You are now entering <b>The brief</b> section</span><span>02 / 09</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>One home for two companies.</h2></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:3"><li class="reveal"><small>01</small><b>No centre</b><p>Two businesses needed one parent brand that speaks with one voice.</p></li><li class="reveal"><small>02</small><b>Ministries &amp; C-suite</b><p>Senior Saudi leaders, and the UK universities who partner with them.</p></li><li class="reveal"><small>03</small><b>Built for Vision 2030</b><p>Feel part of the Kingdom’s transformation, not a generic overseas school.</p></li></ol></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(The brief)</span><span>02 / 09</span></div></section>
+</div>
+<div class="sec" id="what">
+<div class="bar c-ink"><span>You are now entering <b>What APL is</b> section</span><span>03 / 09</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>A bridge, not a school.</h2><p class="cs__sub">APL is a Saudi-based professional learning and development consultancy. It connects Saudi ministries, corporations and institutions with world-class executive education from 250+ global universities.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(What APL is)</span><span>03 / 09</span></div></section>
+</div>
+<div class="sec" id="process">
+<div class="bar c-bl"><span>You are now entering <b>Process</b> section</span><span>04 / 09</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Sketch. Explore. Refine.</h2><p class="cs__sub">Five routes explored. The triangle won.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.3200"><div class="m__box" style="aspect-ratio:1192 / 903"><img src="../../accelerated-professional-center/assets/arab-brands.jpg" alt="Benchmark board of bilingual Arabic and English brand logos, from Aramco to STC" loading="lazy" width="1192" height="903"></div></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:1.4507"><div class="m__box" style="aspect-ratio:1133 / 781"><img src="../../accelerated-professional-center/assets/sketches.jpg" alt="Sketchbook pages exploring APL letterforms and triangle shapes" loading="lazy" width="1133" height="781"></div></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:4.0643"><div class="m__box" style="aspect-ratio:3036 / 747"><img src="../../accelerated-professional-center/assets/explorations.png" alt="Five logo routes: apex triangle, letter combinations, eight-point star and arabesque square" loading="lazy" width="3036" height="747"></div></figure></div></div>
+  <div class="pn__ft"><span>(Process)</span><span>04 / 09</span></div></section>
+</div>
+<div class="sec" id="idea">
+<div class="bar c-rd"><span>You are now entering <b>The idea</b> section</span><span>05 / 09</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>One peak. Two halves.</h2><p class="cs__sub">Arabic geometry, built from simple triangles.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="idea2 idea2--mk reveal"><div class="idea2__stage" role="img" tabindex="0" aria-label="Animation: a fine gold line traces each piece of the APL mark, then the colour fills in"><svg class="mk" viewBox="-4 -4 153 141" aria-hidden="true">
+            <g transform="translate(0 0)" style="--i:0"><path class="mk__fill" d="M64.3066 64.1152L0 64.1152L8.05566 46.0313L34.8525 46.0313L19.002 18.5771L27.29 0Z"/><path class="mk__trace" pathLength="1" d="M64.3066 64.1152L0 64.1152L8.05566 46.0313L34.8525 46.0313L19.002 18.5771L27.29 0Z"/></g>
+            <g transform="translate(0.259 68.207)" style="--i:1"><path class="mk__fill" d="M18.3447 45.5381L34.1953 18.084L7.8916 18.084L0 0L63.8145 0L26.7969 64.1152Z"/><path class="mk__trace" pathLength="1" d="M18.3447 45.5381L34.1953 18.084L7.8916 18.084L0 0L63.8145 0L26.7969 64.1152Z"/></g>
+            <g transform="translate(0 0)" style="--i:2"><path class="mk__fill" d="M87.46 41.7568L77.2383 41.7568L82.3633 50.6348L75.459 64.1152L70.3623 64.1152L33.5371 0L111.568 0Z M73.0801 33.7012L82.8564 16.7686L62.9639 16.7686Z"/><path class="mk__trace" pathLength="1" d="M87.46 41.7568L77.2383 41.7568L82.3633 50.6348L75.459 64.1152L70.3623 64.1152L33.5371 0L111.568 0Z M73.0801 33.7012L82.8564 16.7686L62.9639 16.7686Z"/></g>
+            <g transform="translate(0.259 68.207)" style="--i:3"><path class="mk__fill" d="M56.8818 22.3584L67.1035 22.3584L61.9785 13.4805L68.8828 0L73.9795 0L110.805 64.1152L32.7734 64.1152Z M71.2607 30.4141L61.4854 47.3467L81.377 47.3467Z"/><path class="mk__trace" pathLength="1" d="M56.8818 22.3584L67.1035 22.3584L61.9785 13.4805L68.8828 0L73.9795 0L110.805 64.1152L32.7734 64.1152Z M71.2607 30.4141L61.4854 47.3467L81.377 47.3467Z"/></g>
+            <g transform="translate(0 0)" style="--i:4"><path class="mk__fill" d="M125.997 18.5771L110.146 46.0313L136.45 46.0313L144.341 64.1152L80.5273 64.1152L117.544 0Z"/><path class="mk__trace" pathLength="1" d="M125.997 18.5771L110.146 46.0313L136.45 46.0313L144.341 64.1152L80.5273 64.1152L117.544 0Z"/></g>
+            <g transform="translate(0.259 68.207)" style="--i:5"><path class="mk__fill" d="M80.0342 0L144.342 0L136.286 18.084L109.489 18.084L125.34 45.5381L117.052 64.1152Z"/><path class="mk__trace" pathLength="1" d="M80.0342 0L144.342 0L136.286 18.084L109.489 18.084L125.34 45.5381L117.052 64.1152Z"/></g>
+          </svg></div><ol class="idea2__list"><li><b>01</b><span>Apex: the peak of a triangle, for excellence</span></li><li><b>02</b><span>The initials APL, hidden in the geometry</span></li><li><b>03</b><span>Arabesque patterns, made modern and modular</span></li></ol></div><div class="row"><figure class="m reveal" style="--ar:1.0501;flex:1.0501 1 0%"><div class="m__box" style="aspect-ratio:1110 / 1057"><img src="../../accelerated-professional-center/assets/construction.png" alt="Construction grid of the APL mark built on triangle guides" loading="lazy" width="1110" height="1057"></div><figcaption>Construction</figcaption></figure><figure class="m reveal" style="--ar:0.7808;flex:0.7808 1 0%"><div class="m__box" style="aspect-ratio:1129 / 1446"><img src="../../accelerated-professional-center/assets/lockups.png" alt="Vertical and horizontal lockups with Arabic and English names" loading="lazy" width="1129" height="1446"></div><figcaption>Bilingual lockups</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(The idea)</span><span>05 / 09</span></div></section>
+</div>
+<div class="sec" id="identity">
+<div class="bar c-ye"><span>You are now entering <b>The identity</b> section</span><span>06 / 09</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Desert tones. Global standard.</h2></div></div>
+    <div class="cs__body"></div>
+    <div class="sws reveal" style="--n:5"><div class="sw" style="background:#605F4D;color:#fff"><span>Dark Olive</span><small>#605F4D</small></div><div class="sw" style="background:#E4B364;color:#111"><span>Gold</span><small>#E4B364</small></div><div class="sw" style="background:#EFEBE0;color:#111"><span>Off White</span><small>#EFEBE0</small></div><div class="sw" style="background:#B7B698;color:#111"><span>Dusty Olive</span><small>#B7B698</small></div><div class="sw" style="background:#1A1A1A;color:#fff"><span>Black</span><small>#1A1A1A</small></div></div>
+    
+    <div class="rows"><div class="row row--solo"><figure class="m reveal" style="--ar:0.8934"><div class="m__box" style="aspect-ratio:1475 / 1651"><img src="../../accelerated-professional-center/assets/palette.jpg" alt="Colour palette cards paired with desert photography: palm fronds, a camel at sunset, a mud-brick fort" loading="lazy" width="1475" height="1651"></div><figcaption>Palette</figcaption></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:2.3467"><div class="m__box" style="aspect-ratio:1516 / 646"><img src="../../accelerated-professional-center/assets/logo-variants.png" alt="The logo in olive, black, gold, grey, dusty olive and light grey" loading="lazy" width="1516" height="646"></div><figcaption>Colourways</figcaption></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:1.8587"><div class="m__box" style="aspect-ratio:2000 / 1076"><img src="../../accelerated-professional-center/assets/letterhead.jpg" alt="APL letterhead propped against a concrete block in warm sunlight" loading="lazy" width="2000" height="1076"></div><figcaption>Stationery</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(The identity)</span><span>06 / 09</span></div></section>
+</div>
+<div class="sec" id="world">
+<div class="bar c-gr"><span>You are now entering <b>In the world</b> section</span><span>07 / 09</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Quietly premium.</h2></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--solo"><figure class="m reveal" style="--ar:1.0277"><div class="m__box" style="aspect-ratio:556 / 541"><img src="../../accelerated-professional-center/assets/mock-banner.jpg" alt="Olive hanging banner with the APL mark against a sunlit stone wall" loading="lazy" width="556" height="541"></div></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:2.3660"><div class="m__box" style="aspect-ratio:1280 / 541"><img src="../../accelerated-professional-center/assets/mock-box.jpg" alt="Olive presentation box opened to show a branded letter" loading="lazy" width="1280" height="541"></div></figure></div><div class="row"><figure class="m reveal" style="--ar:1.9617;flex:1.9617 1 0%"><div class="m__box" style="aspect-ratio:871 / 444"><img src="../../accelerated-professional-center/assets/mock-cap.jpg" alt="Cream cap with the APL mark resting on desert rock" loading="lazy" width="871" height="444"></div></figure><figure class="m reveal" style="--ar:2.1734;flex:2.1734 1 0%"><div class="m__box" style="aspect-ratio:965 / 444"><img src="../../accelerated-professional-center/assets/mock-folder.jpg" alt="Olive folder with a debossed APL mark" loading="lazy" width="965" height="444"></div></figure></div></div>
+  <div class="pn__ft"><span>(In the world)</span><span>07 / 09</span></div></section>
+</div>
+<div class="sec" id="action">
+<div class="bar c-or"><span>You are now entering <b>In action</b> section</span><span>08 / 09</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Where leaders meet the world.</h2><p class="cs__sub">The identity at work: on campus with global faculty, and at every programme touchpoint, from welcome desk to boardroom.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.5000"><div class="m__box" style="aspect-ratio:1536 / 1024"><img src="../../accelerated-professional-center/assets/apl-courtyard.jpg" alt="Saudi executives and a British academic smile over a tablet in a university courtyard, an olive APL banner behind them" loading="lazy" width="1536" height="1024"></div><figcaption>On campus</figcaption></figure></div><div class="row"><figure class="m reveal" style="--ar:1.5000;flex:1.5000 1 0%"><div class="m__box" style="aspect-ratio:1536 / 1024"><img src="../../accelerated-professional-center/assets/apl-colonnade.jpg" alt="A Saudi executive, a colleague and a professor walk and laugh along a shaded colonnade, she holds an olive folder with the gold APL mark" loading="lazy" width="1536" height="1024"></div><figcaption>Programme folder</figcaption></figure><figure class="m reveal" style="--ar:1.5000;flex:1.5000 1 0%"><div class="m__box" style="aspect-ratio:1536 / 1024"><img src="../../accelerated-professional-center/assets/apl-graduation.jpg" alt="A cohort celebrates on university steps with olive certificate folders beside an APL feather flag" loading="lazy" width="1536" height="1024"></div><figcaption>Cohort day</figcaption></figure></div><div class="row"><figure class="m reveal" style="--ar:1.5000;flex:1.5000 1 0%"><div class="m__box" style="aspect-ratio:1536 / 1024"><img src="../../accelerated-professional-center/assets/apl-boardroom.jpg" alt="A professor leads a roundtable of Saudi leaders in a Riyadh boardroom, the APL logo on the screen behind him" loading="lazy" width="1536" height="1024"></div><figcaption>Ministry roundtable</figcaption></figure><figure class="m reveal" style="--ar:1.5000;flex:1.5000 1 0%"><div class="m__box" style="aspect-ratio:1536 / 1024"><img src="../../accelerated-professional-center/assets/apl-welcome.jpg" alt="A host hands an olive welcome kit to a delegate at a reception desk with a large gold APL logo on the wall" loading="lazy" width="1536" height="1024"></div><figcaption>Welcome desk</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(In action)</span><span>08 / 09</span></div></section>
+</div>
+<section class="q5 pn pn--c c-or" aria-label="Closing thought"><p data-rise>World-class education. Seamless local execution.</p></section>
+<section class="dl pn dl5" aria-label="What I delivered"><span class="lbl">Delivered</span><ul><li>Logo system</li><li>Bilingual lockups</li><li>Colour</li><li>2026 brand guidelines</li><li>Stationery</li><li>Signage</li><li>Website (in progress)</li></ul></section>
+
+<div class="sec" id="next">
+<div class="bar c-vi"><span>You are now entering <b>Next project</b> section</span><span>09 / 09</span></div>
+<nav class="nx5 c-vi" aria-label="Next case study">
+  <a class="nx5__go" href="../nrj/index.html"><span class="nx5__k">Next case study</span><span class="nx5__t" data-rise="ch">NRJ</span><span class="nx5__d">A premium energy drink identity inspired by the battery</span></a>
+  <a class='nx5__img gl' href='../nrj/index.html' tabindex='-1' aria-hidden='true' data-gl='img' data-src='../../nrj/assets/flavours.jpg' data-bg='#0e0e0d'><img src='../../nrj/assets/flavours.jpg' alt='' loading='lazy'><span class='gl__hint'>Hover to develop</span></a>
+  <div class="nx5__ft"><a class="nx5__prev" href="../imagination-holdings/index.html">← Previous: Imagination Holdings</a><a href="../index.html#index">All projects ↗</a></div>
+</nav>
+</div>
+<section class="sec" id="contact">
+  
+  <div class="si c-ye"><div class="si__top"><span class="si__n">Hi</span><span class="si__k avail"><i aria-hidden="true"></i>Available for full-time, remote and new projects</span></div><h2 class="si__t" data-rise="ch">Contact</h2></div>
+  <div class="pn pn--c c-ye ct5">
+    <p class="ct5__lbl" style="margin:0 0 14px;font:500 13px/1 var(--f5)">Email</p>
+    <a class="ct5__mail" href="mailto:sunil@sebastians.tv">sunil@sebastians.tv</a>
+    <div class="ct5__row">
+      <div><h3>Elsewhere</h3><p><a href="https://www.linkedin.com/in/sunil-shahzad-a7a59797/" target="_blank" rel="noopener">LinkedIn ↗</a></p><p><a href="https://www.behance.net/sunshaseb" target="_blank" rel="noopener">Behance ↗</a></p><p><a href="https://www.instagram.com/sunilsebastian/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
+      <div><h3>Work authorization</h3><p>US Employment Authorization Card (EAD)</p></div>
+      <div><h3>Also on this site</h3><p><a href="../index.html#work">Selected work</a></p><p><a href="../index.html#index">All 40 projects</a></p><p><a href="../showreel/index.html">Showreel</a></p></div>
+    </div>
+    <div class="pn__ft"><span>(Contact)</span><span>01 / 01</span></div>
+  </div>
+  <footer class="ft5">
+    <div class="ft5__nav"><span>© 2026 Sunil Sebastian</span><nav aria-label="Footer"><a href="../index.html#work">Work</a><a href="../index.html#index">Index</a><a href="../index.html#about">About</a><a href="../showreel/index.html">Showreel</a><a href="#top">Back to top ↑</a></nav></div>
+    <span class="ft5__w" aria-hidden="true">Sunil Sebastian</span>
+  </footer>
+</section>
+</main>
+<div class="sw3"><div class="sw3__menu" hidden><div class="sw3__tabs" role="tablist" aria-label="Disciplines"><button type="button" role="tab" aria-selected="true" data-cat="Brand systems">Brand systems</button><button type="button" role="tab" aria-selected="false" data-cat="Product">Product</button><button type="button" role="tab" aria-selected="false" data-cat="Artifacts">Artifacts</button><button type="button" role="tab" aria-selected="false" data-cat="Campaigns">Campaigns</button><button type="button" role="tab" aria-selected="false" data-cat="Packaging">Packaging</button><button type="button" role="tab" aria-selected="false" data-cat="Games">Games</button><button type="button" role="tab" aria-selected="false" data-cat="Experiential">Experiential</button><button type="button" role="tab" aria-selected="false" data-cat="Motion">Motion</button></div><div class="sw3__list" role="tabpanel" data-cat="Brand systems"><a href="../namma-farm/index.html"><span>Namma Farm</span><span>01</span></a><a href="../green-school/index.html"><span>Green School</span><span>02</span></a><a href="../oro-chocolate/index.html"><span>ORO Chocolate</span><span>03</span></a><a href="../imagination-holdings/index.html"><span>Imagination Holdings</span><span>04</span></a><a href="../accelerated-professional-center/index.html" aria-current="page"><span>APL</span><span>05</span></a><a href="../nrj/index.html"><span>NRJ</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Product" hidden><a href="../coca-cola-umm/index.html"><span>Coca-Cola UMM</span><span>01</span></a><a href="../al-siraat/index.html"><span>Al Siraat</span><span>02</span></a><a href="../imagination-dls/index.html"><span>Imagination DLS</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Artifacts" hidden><a href="../bit-groovebox/index.html"><span>RELAY</span><span>01</span></a><a href="../art2d2/index.html"><span>Art2D2</span><span>02</span></a><a href="../soundtrack-and-film/index.html"><span>Soundtrack &amp; film</span><span>03</span></a><a href="../isotwist/index.html"><span>Isotwist</span><span>04</span></a><a href="../gundam-build/index.html"><span>Gundam build</span><span>05</span></a><a href="../photography/index.html"><span>Photography</span><span>06</span></a><a href="../pixel-pals/index.html"><span>Pixel Pals</span><span>07</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Campaigns" hidden><a href="../sthala-ubud/index.html"><span>Sthala Ubud</span><span>01</span></a><a href="../martini-begin-desire/index.html"><span>Martini · Begin Desire</span><span>02</span></a><a href="../head-and-shoulders/index.html"><span>Head &amp; Shoulders</span><span>03</span></a><a href="../sprite/index.html"><span>Sprite</span><span>04</span></a><a href="../fanta/index.html"><span>Fanta</span><span>05</span></a><a href="../coca-cola/index.html"><span>Coca-Cola</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Packaging" hidden><a href="../king-c-gillette/index.html"><span>King C. Gillette</span><span>01</span></a><a href="../twistails/index.html"><span>Twistails</span><span>02</span></a><a href="../grey-goose/index.html"><span>Grey Goose</span><span>03</span></a><a href="../baskin-robbins/index.html"><span>Baskin Robbins</span><span>04</span></a><a href="../martini-bitter/index.html"><span>Martini Bitter</span><span>05</span></a><a href="../oro-packaging/index.html"><span>ORO Packaging</span><span>06</span></a><a href="../grey-goose-cards/index.html"><span>Grey Goose Cards</span><span>07</span></a><a href="../bombay-sapphire/index.html"><span>Bombay Sapphire</span><span>08</span></a><a href="../st-germain/index.html"><span>St-Germain</span><span>09</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Games" hidden><a href="../wallet-wars/index.html"><span>Wallet Wars</span><span>01</span></a><a href="../valorant-mobile/index.html"><span>Valorant Mobile</span><span>02</span></a><a href="../aew-rise-to-the-top/index.html"><span>AEW: Rise to the Top</span><span>03</span></a><a href="../brawl3rs/index.html"><span>Brawl3rs</span><span>04</span></a><a href="../ggi/index.html"><span>GGI</span><span>05</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Experiential" hidden><a href="../bacardi-house-party/index.html"><span>Bacardi House Party</span><span>01</span></a><a href="../grey-goose-windows/index.html"><span>Grey Goose windows</span><span>02</span></a><a href="../bombay-sapphire-pop-up/index.html"><span>Bombay Sapphire pop-up</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Motion" hidden><a href="../showreel/index.html"><span>Showreel</span><span>01</span></a></div></div><button class="sw3__btn" type="button" aria-expanded="false" aria-label="All projects, by discipline"><span><small>Brand systems</small><b>Accelerated Professional Learning</b></span><i aria-hidden="true">≡</i></button></div>
+<script src="../assets/v5.js" defer></script>
+<script type="module" src="../assets/gl.js"></script>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Looping clips play only while on screen
+  const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  document.querySelectorAll('video.lv').forEach(v => vo.observe(v));
+})();
+</script>
+<script>(() => {
+  // Logo animation: plays when it comes into view, replays on hover, tap or Enter
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.idea2__stage').forEach(stage => {
+    const art = stage.querySelector('svg'); if (!art || reduce) return;
+    const play = () => { art.classList.remove('is-play'); void art.getBoundingClientRect(); art.classList.add('is-play'); };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: .6 });
+    io.observe(stage);
+    stage.addEventListener('pointerenter', play); stage.addEventListener('click', play);
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  });
+})();</script>
+<script>(() => {
+  // Section list in the sticky column follows the scroll
+  const links = [...document.querySelectorAll('.pj__toc a')], secs = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    let on = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) on = k; });
+    links.forEach((a, k) => a.classList.toggle('is-on', k === on));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  // Project switcher
+  const btn = document.querySelector('.sw3__btn'), menu = document.querySelector('.sw3__menu');
+  btn.addEventListener('click', () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', !menu.hidden); });
+  // Discipline tabs inside the switcher
+  const tabs = [...menu.querySelectorAll('.sw3__tabs button')], lists = [...menu.querySelectorAll('.sw3__list')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    lists.forEach(l => l.hidden = l.dataset.cat !== t.dataset.cat);
+  }));
+  addEventListener('click', e => { if (!e.target.closest('.sw3')) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  // The switcher steps aside once the contact section is on screen
+  const sw = document.querySelector('.sw3'), ct = document.getElementById('contact') || document.querySelector('footer');
+  if (ct) new IntersectionObserver(([e]) => { sw.classList.toggle('is-off', e.isIntersecting); if (e.isIntersecting) menu.hidden = true; }).observe(ct);
+})();</script>
+<script>(() => {
+  // Phones: some browsers (iOS Low Power Mode, data saver) refuse to start muted videos on their own.
+  // The first tap anywhere, or a pause in scrolling, starts every looping video that is on screen.
+  const SEL = 'video.lv, video.ft__vid, .hv__slide.is-on video, .it-hero video, video.a2__v';
+  const onScreen = v => { const r = v.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  const kick = () => document.querySelectorAll(SEL).forEach(v => { if (v.paused && v.muted && onScreen(v)) { v.preload = 'auto'; v.play().catch(() => {}); } });
+  ['touchend', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
+  let to; addEventListener('scroll', () => { clearTimeout(to); to = setTimeout(kick, 300); }, { passive: true });
+})();</script>
+</body>
+</html>

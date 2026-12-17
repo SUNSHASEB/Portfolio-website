@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Siraat — Sunil Sebastian</title>
+<meta name="description" content="Al Siraat by Sunil Sebastian. Turning a crowded Quran utility app into an AI learning product, now used by over a million people.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f1ebe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f1ec; --paper-2: #e9e6df; --ink: #111110; --muted: #75736d; --line: rgba(17,17,16,.14);
+    --night: #0f0f0e; --night-line: rgba(255,255,255,.14); --accent: #f6cb00;
+    --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(16px, 2.6vw, 40px); --ease: cubic-bezier(.2,.7,.1,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: 0 var(--gutter); }
+  .lbl { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* Header */
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); color: #fff; transition: background .35s, color .35s, border-color .35s; border-bottom: 1px solid transparent; }
+  .hd.is-solid { background: rgba(243,241,236,.92); backdrop-filter: blur(10px); color: var(--ink); border-bottom-color: var(--line); }
+  .hd__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .hd__brand img { width: 26px; height: 26px; }
+  .hd nav { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+  .hd nav a { position: relative; }
+  .hd nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .hd nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Contact band */
+  .ct { background: var(--night); color: #f3f1ec; padding: clamp(80px, 11vw, 160px) var(--gutter) clamp(60px, 8vw, 110px); }
+  .ct .lbl { color: rgba(243,241,236,.6); }
+  .ct h2 { margin: 18px 0 clamp(36px, 5vw, 64px); font-size: clamp(44px, 7.6vw, 128px); line-height: .96; font-weight: 400; letter-spacing: -.05em; max-width: 13ch; }
+  .ct h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .ct__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--night-line); padding-top: 22px; }
+  .ct__row a, .ct__row p { margin: 6px 0 0; font-size: clamp(16px, 1.3vw, 19px); }
+  .ct__mail { font-size: clamp(22px, 2.4vw, 34px) !important; letter-spacing: -.03em; border-bottom: 1px solid currentColor; }
+  .ct__mail:hover { color: var(--accent); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; box-shadow: 0 0 0 4px rgba(246,203,0,.18); }
+
+  /* Footer */
+  .ft-wrap { background: var(--night); color: rgba(243,241,236,.7); padding: 0 var(--gutter) 18px; overflow: hidden; }
+  .ft-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; border-top: 1px solid var(--night-line); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .ft-nav nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .ft-nav a:hover { color: #fff; }
+  .wordmark { display: block; color: #f3f1ec; font-size: clamp(54px, 15.2vw, 260px); font-weight: 500; letter-spacing: -.065em; line-height: .8; white-space: nowrap; margin: 10px 0 0 -.04em; }
+
+
+  .hd { color: var(--ink); background: rgba(243,241,236,.92); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+  .cx { padding: clamp(110px, 14vw, 200px) var(--gutter) clamp(28px, 4vw, 56px); }
+  .cx__k { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); }
+  .cx h1 { margin: clamp(18px, 2.4vw, 32px) 0 clamp(28px, 4vw, 64px); font-size: clamp(52px, 11vw, 200px); line-height: .88; font-weight: 500; letter-spacing: -.06em; }
+  .cx__info { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); border-top: 1px solid var(--ink); padding-top: 20px; }
+  .cx__lede { margin: 0; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.18; letter-spacing: -.03em; max-width: 26ch; }
+  .cx__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px var(--gutter); margin: 0; }
+  .cx__meta dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .cx__meta dd { margin: 4px 0 0; font-size: 16px; }
+  .cx__stats { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gutter); }
+  .cx__stats li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .cx__stats b { display: block; font-size: clamp(36px, 4.6vw, 76px); font-weight: 400; letter-spacing: -.05em; line-height: 1; }
+  .cx__stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .cx__media { margin: 0; }
+  .cx__media img, .cx__media video { display: block; width: 100%; height: auto; background: #000; }
+  .cx__media .wx { margin: 0; }
+
+  .cs { padding: clamp(80px, 10vw, 160px) var(--gutter) 0; }
+  .cs__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter); border-top: 1px solid var(--line); padding-top: 18px; }
+  .cs__lbl { display: flex; gap: 12px; color: var(--muted); }
+  .cs__lbl b { color: var(--ink); font-weight: 500; }
+  .cs h2 { margin: 0; font-size: clamp(32px, 4.4vw, 72px); line-height: 1.02; font-weight: 400; letter-spacing: -.045em; max-width: 18ch; }
+  .cs__sub { margin: 22px 0 0; font-size: clamp(17px, 1.35vw, 20px); color: #3d3c39; max-width: 52ch; }
+  .cs__ql { margin: clamp(32px, 4vw, 56px) 0 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 300; font-style: italic; max-width: 30ch; }
+  .cs__chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs__chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .pts { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0 var(--gutter); }
+  .pts li { border-top: 1px solid var(--ink); padding: 14px 0 6px; }
+  .pts small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pts b { display: block; margin: 8px 0 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.02em; }
+  .pts p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cs__body { margin-left: calc((100% - var(--gutter) * 3) / 4 + var(--gutter)); }
+
+  .rows { display: grid; gap: clamp(10px, 1.4vw, 22px); margin-top: clamp(36px, 5vw, 72px); }
+  .row { display: flex; gap: clamp(10px, 1.4vw, 22px); align-items: flex-start; }
+  .row--1 .m, .row--solo .m { flex: 1; }
+  .row--solo .m { max-width: min(100%, 72svh * var(--ar, 1)); }
+  .row--solo { justify-content: center; }
+  .m { margin: 0; min-width: 0; }
+  .m__box { overflow: hidden; background: var(--paper-2); }
+  .m__box img, .m__box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .m--contain .m__box { background: var(--paper-2); }
+  .m--contain .m__box img { object-fit: contain; padding: 8%; }
+  .m--dark .m__box { background: #1c1c1a; }
+  .m--tall { max-width: 760px; margin: 0 auto; width: 100%; }
+  .m--tall .m__box { height: min(80svh, 860px); overflow-y: auto; overscroll-behavior: contain; }
+  .m--tall .m__box img { height: auto; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+  .tiles .m__box { aspect-ratio: 1 !important; }
+  .tiles .m figcaption { display: none; }
+  .m figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .wx { min-width: 0; }
+  .wx--dark { background: #0f0f0e; color: #f3f1ec; padding: clamp(18px, 3vw, 44px); font-family: var(--font); }
+  .wx--dark :is(h3, b) { font-family: var(--font); }
+
+  .sws { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); }
+  .sw { aspect-ratio: 4 / 3; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; }
+  .sw small { opacity: .7; font-variant-numeric: tabular-nums; }
+
+  .quote { padding: clamp(110px, 14vw, 220px) var(--gutter); }
+  .quote p { margin: 0 auto; max-width: 16ch; text-align: center; font-size: clamp(36px, 6vw, 104px); line-height: 1; letter-spacing: -.05em; font-weight: 300; }
+  .dl { padding: 0 var(--gutter) clamp(60px, 8vw, 110px); }
+  .dl ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+  .nx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); }
+  .nx a { display: block; }
+  .nx__t { display: block; margin: 12px 0 8px; font-size: clamp(40px, 6.8vw, 116px); line-height: .92; font-weight: 500; letter-spacing: -.055em; transition: color .3s; }
+  .nx a:hover .nx__t { color: var(--muted); }
+  .nx__d { color: var(--muted); }
+  .nx__img { overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper-2); }
+  .nx__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .nx a:hover .nx__img img { transform: scale(1.035); }
+  .nx__back { display: inline-block; margin-top: 26px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .cx__info, .cs__head, .nx { grid-template-columns: 1fr; }
+    .cs__body { margin-left: 0; }
+    .pts { grid-template-columns: 1fr; }
+    .cx__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sws { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .ct__row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hd nav a:not(.hd__mail) { display: none; }
+    .cx__meta { grid-template-columns: 1fr 1fr; }
+    .row { flex-direction: column; }
+    .row .m { flex: none !important; width: 100%; max-width: none !important; }
+    .sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sw { aspect-ratio: 2 / 1; }
+    .tiles { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .wx--dark { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  .w-cap { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .wx--dark { 
+    /* Landing page palette */
+    --black: #000;
+    --ink: #0b0b0b;
+    --white: #fff;
+    --paper: #efefef;
+    --yellow: #f6cb00;
+    --red: #ff1801;
+    --blue: #2151d8;
+    --sky: #2979ff;
+    --orange: #ffa800;
+    /* Namma Farm palette */
+    --nf-lime: #82ce26;
+    --nf-green: #003d17;
+    --nf-black: #171717;
+    --nf-yellow: #ff9b00;
+
+    --display: "Kirgina", "Anton", "Oswald", Impact, sans-serif;
+    --body: "BBH Bogle", "Helvetica Neue", Arial, sans-serif;
+
+    --gutter: clamp(16px, 4vw, 64px);
+    --max: 1440px;
+    --radius: 18px;
+    --ease: cubic-bezier(.2, .7, .1, 1);
+   --display: "Inter Tight", sans-serif; --body: "Inter Tight", sans-serif; --radius: 12px; }
+.live { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(16px, 2.4vw, 36px); margin-top: clamp(32px, 4vw, 56px); align-items: stretch; }
+.live__phone { border-radius: calc(var(--radius) + 6px); background: radial-gradient(ellipse at 50% 40%, #2a2350 0%, #0d0c14 70%); display: grid; place-items: center; padding: clamp(18px, 3vw, 40px) 0; }
+.live__phone .lottie { width: min(100%, 420px); aspect-ratio: 600 / 900; }
+.live__side { display: flex; flex-direction: column; gap: clamp(12px, 1.5vw, 20px); }
+.live__card { border-radius: var(--radius); background: #f7f4ee; color: #111; padding: clamp(16px, 2vw, 24px); overflow: hidden; }
+.live__card small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #6c4bd1; }
+.live__card b { display: block; margin-top: 6px; font-family: var(--body); font-weight: 800; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -.02em; }
+.lottie--qaida { width: 100%; aspect-ratio: 1164 / 700; margin-top: 8px; }
+.live__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.live__steps li { display: flex; gap: 14px; align-items: baseline; padding: 12px 16px; border-radius: 14px; background: #141414; border: 1px solid rgba(255,255,255,.08); font-size: 16px; }
+.live__steps b { color: var(--accent); font-size: 13px; letter-spacing: .1em; }
+.live__link { align-self: flex-start; font-weight: 700; color: var(--accent); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+.live__link:hover { color: #fff; }
+.mots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); margin-top: 16px; }
+.mot { border-radius: var(--radius); background: #f7f4ee; color: #111; padding: clamp(16px, 2vw, 22px); }
+.lottie--icon { width: 72px; height: 72px; margin-bottom: 8px; }
+.mot b { display: block; font-family: var(--body); font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+.mot p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; opacity: .75; }
+@media (max-width: 960px) {.live { grid-template-columns: 1fr; }
+.mots { grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+@media (max-width: 600px) {.films, .mots { grid-template-columns: 1fr; }}
+
+  /* One display, many screens: auto-rotating switcher */
+  .sx { margin: 0; min-width: 0; }
+  .sx__stage { position: relative; width: min(100%, calc(84svh * var(--ar))); aspect-ratio: var(--ar); margin-inline: auto; overflow: hidden; background: var(--paper-2); }
+  .sx__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .6s var(--ease); }
+  .sx__img.is-on { opacity: 1; }
+  .sx__tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(10px, 1.4vw, 22px); margin-top: 14px; }
+  .sx__tab { flex: 1 1 0; min-width: max-content; position: relative; appearance: none; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 8px; font: inherit; font-size: 14px; letter-spacing: -.01em; text-align: left; color: var(--muted); cursor: pointer; transition: color .2s; }
+  .sx__tab:hover, .sx__tab.is-on { color: var(--ink); }
+  .sx__tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .sx__tab i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .sx__tab::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+  .sx__tab.is-on::before { transform: scaleX(1); }
+  .sx.is-play .sx__tab.is-on::before { animation: sxfill 4.5s linear both; }
+  @keyframes sxfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .sx__note { margin: 8px 0 0; font-size: clamp(16px, 1.4vw, 20px); letter-spacing: -.02em; min-height: 1.3em; }
+  @media (max-width: 900px) {
+    .sx__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .sx__tabs::-webkit-scrollbar { display: none; }
+    .sx__tab { flex: none; padding-inline-end: 6px; }
+  }
+
+  /* Rounded visual cards, one radius across the site */
+  :root { --card-r: 16px; }
+  .cx__media { margin: 0 var(--gutter); }
+  .cx__media, .m__box, .sx__stage, .nx__img, .cmp, .web, .ba, .build, .wx--dark, .sws, .yt { border-radius: var(--card-r); overflow: hidden; isolation: isolate; }
+
+  /* What Al Siraat can do: three feature cards, in the app's own colours */
+  .subh { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: clamp(40px, 5vw, 72px); padding-top: 14px; border-top: 1px solid var(--line); }
+  .subh__d { font-size: 14px; color: var(--muted); }
+  .cando { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+  .cd { position: relative; display: flex; flex-direction: column; aspect-ratio: 4 / 5; border-radius: var(--card-r); overflow: hidden; isolation: isolate; border: 1px solid var(--cd-line); background: linear-gradient(to right, #fff, var(--cd-tint)); color: #111; }
+  .cd--quran { --cd-line: #12888f; --cd-tint: #bafbff; }
+  .cd--ai { --cd-line: #fd841f; --cd-tint: #fff8d8; }
+  .cd--qaida { --cd-line: #c4a4da; --cd-tint: #f6ecff; }
+  .cd__txt { position: relative; z-index: 2; padding: clamp(20px, 2.4vw, 34px); }
+  .cd__txt b { display: block; font-size: clamp(22px, 2.1vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .cd__txt p { margin: 10px 0 0; max-width: 26ch; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.35; color: #5e5c58; }
+  .cd__txt--c { margin-top: auto; text-align: center; }
+  .cd__txt--c p { margin-inline: auto; }
+  .cd__art { position: absolute; left: 50%; bottom: -6%; width: 92%; aspect-ratio: 1; transform: translateX(-50%); }
+  .cd__blob { position: absolute; inset: 0; }
+  .cd__fg { position: absolute; left: 50%; bottom: 8%; width: 72%; height: auto; transform: translateX(-50%); }
+  .cd__art--ui { position: relative; left: auto; bottom: auto; width: 112%; margin: -8% -6% 0; aspect-ratio: 1164 / 940; transform: none; }
+  .cd__art--ui .lottie { width: 100%; height: 100%; }
+
+  /* Learn anytime, anywhere: the tool cards drift across the page, like on alsiraat.ai */
+  .tc { margin-inline: calc(-1 * var(--gutter)); overflow: hidden; padding: 2px 0; }
+  .tc__track { display: flex; width: max-content; animation: tcmove 48s linear infinite; }
+  .tc:hover .tc__track, .tc:focus-within .tc__track { animation-play-state: paused; }
+  .tc__card { flex: none; width: clamp(190px, 19vw, 280px); margin: 0 clamp(14px, 2vw, 30px) 0 0; aspect-ratio: 375 / 512; }
+  .tc__card img { width: 100%; height: 100%; object-fit: contain; }
+  @keyframes tcmove { to { transform: translateX(-50%); } }
+  @media (max-width: 900px) {
+    .cando { grid-template-columns: 1fr; }
+    .cd { aspect-ratio: auto; min-height: 460px; }
+    .subh__d { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tc { overflow-x: auto; }
+    .tc__track { animation: none; }
+  }
+  /* Feature icons on white */
+  .wx--light { background: #fff; color: var(--ink); padding: clamp(18px, 3vw, 44px); border-radius: var(--card-r, 16px); }
+  .wx--light .mot { background: var(--paper); }
+  /* Contact: availability and details, without the headline */
+  .ct { padding-top: clamp(56px, 7vw, 100px); }
+  .ct > .lbl + .ct__row { margin-top: clamp(24px, 3vw, 40px); }
+
+  /* V3 case study: sticky info on the left, the work on the right */
+  :root { --bg: var(--paper); --red: #df0c01; --yellow: #f6cb00; --mono: "Geist Mono", ui-monospace, Menlo, monospace; --tint: #fdf0b4; }
+  body { background: var(--bg); }
+  .hd + .pj { padding-top: 96px; }
+  .k { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; }
+  .k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+  .pj { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 64px); padding: 92px var(--gutter) 0; }
+  .pj__stick { position: sticky; top: 84px; max-height: calc(100svh - 100px); overflow-y: auto; scrollbar-width: none; padding-bottom: 90px; }
+  .pj__stick::-webkit-scrollbar { display: none; }
+  .pj__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pj__name, .pj__cat { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: -.01em; }
+  .pj__name { background: var(--tint); }
+  .pj__name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .pj__cat { background: #fff; box-shadow: 0 0 0 1px var(--line); font-weight: 400; }
+  .pj__lede { margin: 22px 0 26px; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.12; font-weight: 500; letter-spacing: -.035em; }
+  .pj__kv { margin: 0; border-top: 1px solid var(--ink); }
+  .pj__kv div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__kv dt { flex: none; color: var(--muted); }
+  .pj__kv dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; line-height: 1.45; }
+  .pj__kv a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .pj__kv a:hover { color: var(--red); }
+  .pj__stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pj__stats li { padding: 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .pj__stats b { display: block; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; letter-spacing: -.03em; }
+  .pj__stats span { font-size: 13px; color: var(--muted); }
+  .pj__toc { margin-top: 26px; display: grid; }
+  .pj__toc a { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: color .2s; }
+  .pj__toc a small { font-size: 11px; width: 18px; }
+  .pj__toc a::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--red); opacity: 0; transition: opacity .2s; }
+  .pj__toc a:hover, .pj__toc a.is-on { color: var(--ink); }
+  .pj__toc a.is-on::after { opacity: 1; }
+  .pj__main { min-width: 0; padding-bottom: clamp(60px, 8vw, 120px); }
+  .pj__main .cx__media { margin: 0; }
+  .pj__main .cs { position: relative; padding: clamp(64px, 8vw, 120px) 0 0; }
+  .pj__chip { position: sticky; top: 84px; z-index: 5; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+  .pj__chip span { pointer-events: auto; display: inline-flex; align-items: center; line-height: 1.2; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__main .cs__head { display: block; border-top: 0; padding: 0 clamp(120px, 16vw, 260px) 0 0; }
+  .pj__main .cs h2 { font-size: clamp(30px, 3.2vw, 52px); max-width: 20ch; }
+  .pj__main .cs__sub { max-width: 52ch; }
+  .pj__main .cs__body { margin-left: 0; }
+  .pj__main .pts { grid-template-columns: repeat(min(var(--n, 3), 3), minmax(0, 1fr)); }
+  .pj__main .quote { padding: clamp(90px, 11vw, 170px) 0; }
+  .pj__main .dl, .pj__main .nx { padding-left: 0; padding-right: 0; }
+  .pj__main .nx { padding-bottom: 0; }
+
+  /* Project switcher, bottom left */
+  .sw3 { position: fixed; left: var(--gutter); bottom: 16px; z-index: 30; transition: opacity .3s, transform .3s; }
+  .sw3.is-off { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .sw3__btn { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 22px; padding: 10px 12px 10px 14px; border-radius: 12px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line), 0 10px 30px -14px rgba(0,0,0,.35); font: inherit; text-align: left; color: var(--ink); }
+  .sw3__btn small { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .sw3__btn small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .sw3__btn b { display: block; margin-top: 2px; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .sw3__btn i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--bg); font-style: normal; }
+  .sw3__menu { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(360px, calc(100vw - 20px)); max-height: min(72svh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(0,0,0,.4); }
+  .sw3__menu[hidden] { display: none; }
+  .sw3__menu a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 9px; font-family: var(--mono); font-size: 13px; }
+  .sw3__menu a:hover, .sw3__menu a[aria-current] { background: var(--tint); }
+  .sw3__tabs { position: sticky; top: -6px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; margin: -6px -6px 6px; padding: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+  .sw3__tabs button { appearance: none; border: 0; cursor: pointer; padding: 6px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-family: var(--mono); font-size: 12px; transition: background .2s, color .2s; }
+  .sw3__tabs button:hover { color: var(--ink); }
+  .sw3__tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .sw3__tabs button:focus-visible, .sw3__menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .sw3__list[hidden] { display: none; }
+
+  @media (max-width: 900px) { .nv .hide-m { display: none; } }
+  @media (max-width: 1000px) {
+    .pj { grid-template-columns: 1fr; padding-top: 84px; }
+    .pj__stick { position: static; max-height: none; overflow: visible; padding-bottom: 8px; }
+    .pj__toc { display: none; }
+    .pj__main .cs__head { padding-right: 0; }
+    .pj__chip { position: static; height: auto; justify-content: flex-start; margin-bottom: 14px; }
+  }
+  @media (max-width: 600px) {
+    .nv { inset: 10px 10px auto; }
+    .pill--brand small, .pill--dark span { display: none; }
+    .pj__main .pts { grid-template-columns: 1fr; }
+    .sw3 { left: 10px; bottom: 10px; }
+  }
+
+  /* Scroll typography: words come into focus one by one */
+  .tw-w { display: inline-block; }
+  .tw-t:not(.tw-on) { opacity: 0; }
+  .tw-t.tw-on { animation: tw-in 1.2s cubic-bezier(.25,.6,.25,1) var(--tw, 0ms) both; animation-timing-function: linear(0, 0.0401, 0.1313, 0.2431, 0.3578, 0.4657, 0.5622, 0.6455, 0.7158, 0.774, 0.8215, 0.8599, 0.8906, 0.915, 0.9343, 0.9494, 0.9612, 0.9704, 0.9775, 0.983, 0.9872, 0.9904, 0.9929, 0.9948, 0.9963, 0.9974, 0.9982, 0.9989, 0.9994, 0.9997, 1); }
+  @keyframes tw-in { from { opacity: 0; filter: blur(clamp(5px, .21em, 16px)); translate: 0 clamp(6px, .29em, 30px); } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+  .intro p.tw mark { box-shadow: inset 0 0 0 var(--accent); }
+  .intro p.tw mark.tw-lit { box-shadow: inset 0 -.14em 0 var(--accent); transition: box-shadow .9s cubic-bezier(.2,.7,.1,1) .7s; }
+  @media print { .tw-t { opacity: 1 !important; animation: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
+</style>
+<link rel="stylesheet" href="../assets/v5.css">
+<link rel="stylesheet" href="../assets/proj.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="v5 v5p" style="--tint:#fdf0b4">
+<a class="skip" href="#overview">Skip to content</a>
+<nav class="rail" aria-label="Sections">
+<a class="rc rc--home" href="../index.html"><i class="mono" aria-hidden="true">SS</i><span><small>00</small><b>All work</b></span></a>
+<a class="rc" href="#overview" data-sec="overview" style="--c:#2b3cff;--t:#f6f1ea"><small>01</small><b>Overview</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#context" data-sec="context" style="--c:#ff2a54;--t:#f6f1ea"><small>02</small><b>Context</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#problem" data-sec="problem" style="--c:#f6cb00;--t:#0e0e0d"><small>03</small><b>The problem</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#research" data-sec="research" style="--c:#3df06b;--t:#0e0e0d"><small>04</small><b>Research</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#process" data-sec="process" style="--c:#ff5b1f;--t:#f6f1ea"><small>05</small><b>Process · 9D JAM</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#directions" data-sec="directions" style="--c:#5a22e6;--t:#f6f1ea"><small>06</small><b>Four directions</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#converge" data-sec="converge" style="--c:#0e0e0d;--t:#f6f1ea"><small>07</small><b>The breakthrough</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#systems" data-sec="systems" style="--c:#2b3cff;--t:#f6f1ea"><small>08</small><b>Three visual systems</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#brand" data-sec="brand" style="--c:#ff2a54;--t:#f6f1ea"><small>09</small><b>Brand identity</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#motion" data-sec="motion" style="--c:#f6cb00;--t:#0e0e0d"><small>10</small><b>The product, live</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#shipped" data-sec="shipped" style="--c:#3df06b;--t:#0e0e0d"><small>11</small><b>What we shipped</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#reflections" data-sec="reflections" style="--c:#ff5b1f;--t:#f6f1ea"><small>12</small><b>Reflections</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#next" data-sec="next" style="--c:#5a22e6;--t:#f6f1ea"><small>13</small><b>Next: Imagination DLS</b><i class="rc__dot" aria-hidden="true"></i></a>
+</nav>
+<main class="v5m pj5">
+<div class="sec" id="overview">
+  <div class="si c-bl" id="top"><div class="si__top"><span class="si__n">02</span><span class="si__k">Product<br>02 / 40</span></div><h1 class="si__t si__t--sm" id="title" data-rise>Al Siraat</h1></div>
+  <div class="pn ov5">
+    <p class="ov5__lede" data-rise>Turning a crowded Quran utility app into an AI learning product, now used by over a million people.</p>
+    <div class="ov5__meta"><dl class="pj__kv"><div><dt>Timeline</dt><dd>June 2024 → launch Dec 2025</dd></div><div><dt>Role</dt><dd>Head of Design</dd></div><div><dt>Team</dt><dd>4 designers, PM &amp; engineering</dd></div><div><dt>Scope</dt><dd>Strategy, UX/UI, logo &amp; identity</dd></div></dl><ul class="pj__stats"><li><b>1M+</b><span>Google Play downloads</span></li><li><b>4.8★</b><span>Play rating · 4.4K reviews</span></li><li><b>4.7★</b><span>App Store rating</span></li><li><b>9</b><span>Languages</span></li></ul></div>
+    <div class="pn__ft"><span>(Overview)</span><span>01 / 13</span></div>
+  </div>
+  <div class="hero5"><figure class="cx__media"><img src="../../al-siraat/assets/brand-logo.jpg" alt="Al Siraat logo, app icons and the app on a phone home screen" width="1700" height="948" fetchpriority="high"></figure></div>
+</div>
+<div class="sec" id="context">
+<div class="bar c-rd"><span>You are now entering <b>Context</b> section</span><span>02 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Read less. Learn more.</h2><p class="cs__sub">Most Quran apps help you read. Very few help you learn.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:2.3053"><div class="m__box" style="aspect-ratio:1646 / 714"><img src="../../al-siraat/assets/screens.jpg" alt="Five redesigned Al Siraat app screens" loading="lazy" width="1646" height="714"></div><figcaption>The redesigned app</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Context)</span><span>02 / 13</span></div></section>
+</div>
+<div class="sec" id="problem">
+<div class="bar c-ye"><span>You are now entering <b>The problem</b> section</span><span>03 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Everything. Optimised for nothing.</h2></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(The problem)</span><span>03 / 13</span></div></section>
+</div>
+<div class="sec" id="research">
+<div class="bar c-gr"><span>You are now entering <b>Research</b> section</span><span>04 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Learning from the AI-Quran space.</h2></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:3"><li class="reveal"><small>01</small><b>AI feedback wins</b><p>Recite, get corrected, improve. That loop brings people back daily.</p></li><li class="reveal"><small>02</small><b>Beginners need an on-ramp</b><p>Apps that started at full recitation lost first-time learners. An alphabet-first Qaida track was essential.</p></li><li class="reveal"><small>03</small><b>Progress drives habit</b><p>Streaks, mistake logs and trackers turn learning into a routine.</p></li></ol></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(Research)</span><span>04 / 13</span></div></section>
+</div>
+<div class="sec" id="process">
+<div class="bar c-or"><span>You are now entering <b>Process · 9D JAM</b> section</span><span>05 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Design together. Decide fast.</h2><p class="cs__sub">A team design sprint: map old modules to the new structure, draw the flows, then sketches → wireframes → high fidelity.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.7774"><div class="m__box" style="aspect-ratio:1852 / 1042"><img src="../../al-siraat/assets/flow.jpg" alt="9D JAM flow chart and wireframes mapping old modules to the new structure" loading="lazy" width="1852" height="1042"></div><figcaption>Flows &amp; wireframes</figcaption></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:1.7759"><div class="m__box" style="aspect-ratio:1062 / 598"><img src="../../al-siraat/assets/moodboard.jpg" alt="Team moodboard of learning, prayer and fintech apps" loading="lazy" width="1062" height="598"></div><figcaption>Moodboard</figcaption></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:2.3447"><div class="m__box" style="aspect-ratio:2000 / 853"><img src="../../al-siraat/assets/jam-board.jpg" alt="New module structure and prioritisation alongside the team&#x27;s design explorations" loading="lazy" width="2000" height="853"></div><figcaption>Modules &amp; prioritisation</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Process · 9D JAM)</span><span>05 / 13</span></div></section>
+</div>
+<div class="sec" id="directions">
+<div class="bar c-vi"><span>You are now entering <b>Four directions</b> section</span><span>06 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Options, side by side.</h2><p class="cs__sub">Each designer explored one direction for the new home. Seeing them together made the trade-offs obvious.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="sx reveal" style="--ar:1.7816"><div class="sx__stage"><img class="sx__img is-on" src="../../al-siraat/assets/dir-1.jpg" alt="Dashboard direction 1: clean cards with a green accent" loading="lazy" width="930" height="522"><img class="sx__img" src="../../al-siraat/assets/dir-2.jpg" alt="Dashboard direction 2: warm gold with quick actions" loading="lazy" width="930" height="522"><img class="sx__img" src="../../al-siraat/assets/dir-4.jpg" alt="Dashboard direction 3: photographic with soft gradient cards" loading="lazy" width="930" height="522"><img class="sx__img" src="../../al-siraat/assets/dir-3.jpg" alt="Dashboard direction 4: deep green with mosque imagery" loading="lazy" width="930" height="522"></div><div class="sx__tabs"><button class="sx__tab is-on" type="button" aria-pressed="true" data-note="Clean, card-based, green accent.">Option 01</button><button class="sx__tab" type="button" aria-pressed="false" data-note="Warm gold, quick-action driven.">Option 02</button><button class="sx__tab" type="button" aria-pressed="false" data-note="Photographic, soft gradient cards.">Option 03</button><button class="sx__tab" type="button" aria-pressed="false" data-note="Deep green, mosque imagery, tool-first.">Option 04</button></div><p class="sx__note">Clean, card-based, green accent.</p></div></div>
+  <div class="pn__ft"><span>(Four directions)</span><span>06 / 13</span></div></section>
+</div>
+<div class="sec" id="converge">
+<div class="bar c-ink"><span>You are now entering <b>The breakthrough</b> section</span><span>07 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>&quot;Salam! Learn with AI.&quot;</h2><p class="cs__sub">We stopped treating home as a tool launcher. Qaida and Quran learning became the two hero cards; worship tools moved to a supporting layer. A dozen layouts later, it clicked.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.7778"><div class="m__box" style="aspect-ratio:2000 / 1125"><img src="../../al-siraat/assets/converge.jpg" alt="Iterations of the learning-first dashboard from grayscale to full colour" loading="lazy" width="2000" height="1125"></div><figcaption>From grayscale to colour</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(The breakthrough)</span><span>07 / 13</span></div></section>
+</div>
+<div class="sec" id="systems">
+<div class="bar c-bl"><span>You are now entering <b>Three visual systems</b> section</span><span>08 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Compare systems, not vibes.</h2><p class="cs__sub">The leading direction, built three times with its own palette, gradients and type, applied to the same screens.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="sx reveal" style="--ar:1.7793"><div class="sx__stage"><img class="sx__img is-on" src="../../al-siraat/assets/sys-1.jpg" alt="Style guide 1: midnight navy and teal" loading="lazy" width="1032" height="580"><img class="sx__img" src="../../al-siraat/assets/sys-2.jpg" alt="Style guide 2: orange and green" loading="lazy" width="1032" height="580"><img class="sx__img" src="../../al-siraat/assets/sys-3.jpg" alt="Style guide 3: green and gold" loading="lazy" width="1032" height="580"><img class="sx__img" src="../../al-siraat/assets/sys-final.jpg" alt="The final summary screens presented to stakeholders" loading="lazy" width="1032" height="580"></div><div class="sx__tabs"><button class="sx__tab is-on" type="button" aria-pressed="true" data-note="Midnight navy &amp; teal, set in Lato.">System 01</button><button class="sx__tab" type="button" aria-pressed="false" data-note="Orange &amp; green, set in Plus Jakarta Sans.">System 02</button><button class="sx__tab" type="button" aria-pressed="false" data-note="Green &amp; gold, set in Urbanist.">System 03</button><button class="sx__tab" type="button" aria-pressed="false" data-note="The summary presented to stakeholders.">Final</button></div><p class="sx__note">Midnight navy &amp; teal, set in Lato.</p></div></div>
+  <div class="pn__ft"><span>(Three visual systems)</span><span>08 / 13</span></div></section>
+</div>
+<div class="sec" id="brand">
+<div class="bar c-rd"><span>You are now entering <b>Brand identity</b> section</span><span>09 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Al Siraat. The straight path.</h2><p class="cs__sub">Not a collection of tools. Guidance along a path.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.4710"><div class="m__box" style="aspect-ratio:1874 / 1274"><img src="../../al-siraat/assets/brand-board.jpg" alt="Al Siraat identity board: icon explorations, app icon on a phone, and the mark in light and dark" loading="lazy" width="1874" height="1274"></div><figcaption>Identity explorations</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Brand identity)</span><span>09 / 13</span></div></section>
+</div>
+<div class="sec" id="motion">
+<div class="bar c-ye"><span>You are now entering <b>The product, live</b> section</span><span>10 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Recite. Get corrected.</h2><p class="cs__sub">The real app flows, as they run in the shipped product: pick a surah, track your progress, then recite while the AI listens.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="wx wx--dark reveal"><div class="live">
+        <div class="live__phone reveal"><div class="lottie" data-anim="phone-animation" role="img" aria-label="App walkthrough: the Learn Quran list with progress per surah, then the recitation screen with tap and hold to read"></div></div>
+        <div class="live__side">
+          <div class="live__card reveal"><small>AI Qaida</small><b>Tap a letter. Say it. Hear it back.</b><div class="lottie lottie--qaida" data-anim="ai-assistant" role="img" aria-label="Qaida screen: Arabic letters with a microphone button that listens to pronunciation"></div></div>
+          <ol class="live__steps reveal"><li><b>01</b>Choose a surah or a Qaida lesson</li><li><b>02</b>Tap and hold the mic, then recite</li><li><b>03</b>The AI marks mistakes and Tajweed in real time</li><li><b>04</b>Earn badges and track progress</li></ol>
+          <a class="live__link reveal" href="https://alsiraat.ai" target="_blank" rel="noopener">See it live at alsiraat.ai ↗</a>
+        </div>
+      </div></div><div class="row row--1"><figure class="m reveal" style="--ar:1.7778"><div class="m__box" style="aspect-ratio:1280 / 720"><video src="../../al-siraat/assets/launch-film.mp4" poster="../../al-siraat/assets/launch-film.jpg" controls playsinline preload="none" aria-label="Al Siraat launch film"></video></div></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:1.7778"><div class="m__box" style="aspect-ratio:1280 / 720"><video src="../../al-siraat/assets/product-film.mp4" poster="../../al-siraat/assets/product-film.jpg" controls playsinline preload="none" aria-label="Al Siraat product film: learners using the app at home"></video></div></figure></div></div>
+  <div class="pn__ft"><span>(The product, live)</span><span>10 / 13</span></div></section>
+</div>
+<div class="sec" id="shipped">
+<div class="bar c-gr"><span>You are now entering <b>What we shipped</b> section</span><span>11 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>A personal AI tutor. 24/7.</h2><p class="cs__sub">Launched on a freemium model and still shipping: audio while learning, Qaida articulations, Ramadan theming, home-screen widgets and more.</p></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:4"><li class="reveal"><small>01</small><b>Real-time mistake detection</b><p>The AI listens to recitation, highlights errors instantly and corrects on the spot.</p></li><li class="reveal"><small>02</small><b>Pronunciation &amp; Tajweed</b><p>Feedback on pronunciation and Tajweed while you recite.</p></li><li class="reveal"><small>03</small><b>Interactive AI Qaida</b><p>A beginner track from Arabic letters and sounds up to fluent reading.</p></li><li class="reveal"><small>04</small><b>Adaptive lessons &amp; rewards</b><p>AI-tailored paths, daily limits that build consistency, progress insights and rewards.</p></li><li class="reveal"><small>05</small><b>World-renowned Qari audio</b><p>Listen and compare against masters like Abdul-Basit and Al-Sudais, with a mistake log.</p></li><li class="reveal"><small>06</small><b>Essential Islamic tools</b><p>Prayer times, Qibla, Tasbih, calendar, Duas and Azkar. Kept, now decluttered.</p></li></ol></div>
+    
+    
+    <div class="rows"><div class="wx wx--light reveal"><div class="mots"><article class="mot reveal"><div class="lottie lottie--icon" data-anim="lessonPlans" aria-hidden="true"></div><b>Adaptive lesson plans</b><p>Learn at your own pace with AI-tailored content.</p></article><article class="mot reveal"><div class="lottie lottie--icon" data-anim="reward" aria-hidden="true"></div><b>Earn rewards</b><p>Daily progress unlocks badges and streaks.</p></article><article class="mot reveal"><div class="lottie lottie--icon" data-anim="progress" aria-hidden="true"></div><b>Progress insights</b><p>See growth and focus where it matters.</p></article><article class="mot reveal"><div class="lottie lottie--icon" data-anim="feedback" aria-hidden="true"></div><b>Smart feedback</b><p>Real-time correction from Al Siraat AI.</p></article></div></div><div class="subh reveal"><span class="lbl">What Al Siraat can do</span><span class="subh__d">Learning first, tools second</span></div><div class="cando"><article class="cd cd--quran reveal"><div class="cd__txt"><b>Quran Learning</b><p>Set up your personalized learning path with AI.</p></div><div class="cd__art"><div class="lottie cd__blob" data-anim="quran-card" aria-hidden="true"></div><img class="cd__fg" src="../../al-siraat/assets/quran-calligraphy.svg" alt="" width="265" height="234" loading="lazy"></div></article><article class="cd cd--ai reveal"><div class="cd__art cd__art--ui"><div class="lottie" data-anim="ai-assistant" role="img" aria-label="Qaida lesson: a progress bar reaches 82% and the app says Good job, you’re mastering this quickly"></div></div><div class="cd__txt cd__txt--c"><b>AI Learning Assistant</b><p>Recite, get corrected, keep going.</p></div></article><article class="cd cd--qaida reveal"><div class="cd__txt"><b>Qaida Learning</b><p>Start from the letters and build up to fluent reading.</p></div><div class="cd__art"><div class="lottie cd__blob" data-anim="qaida-card" aria-hidden="true"></div><img class="cd__fg" src="../../al-siraat/assets/qaida-letters.svg" alt="" width="265" height="241" loading="lazy"></div></article></div><div class="subh reveal"><span class="lbl">Learn anytime, anywhere</span><span class="subh__d">Prayer times, Qibla, Tasbeeh, Duas and more</span></div><div class="tc reveal" role="region" aria-label="Islamic tools in Al Siraat"><div class="tc__track"><figure class="tc__card"><img src="../../al-siraat/assets/tool-quran.png" alt="Quran feature card" loading="lazy" width="375" height="516"></figure><figure class="tc__card"><img src="../../al-siraat/assets/tool-qaida.png" alt="Qaida feature card" loading="lazy" width="375" height="516"></figure><figure class="tc__card"><img src="../../al-siraat/assets/tool-prayer.png" alt="Prayer times feature card" loading="lazy" width="376" height="512"></figure><figure class="tc__card"><img src="../../al-siraat/assets/tool-qibla.png" alt="Qibla feature card" loading="lazy" width="375" height="512"></figure><figure class="tc__card"><img src="../../al-siraat/assets/tool-tasbih.png" alt="Tasbeeh feature card" loading="lazy" width="374" height="512"></figure><figure class="tc__card"><img src="../../al-siraat/assets/tool-dua-azkar.png" alt="Dua &amp; Azkar feature card" loading="lazy" width="375" height="512"></figure><figure class="tc__card"><img src="../../al-siraat/assets/tool-calendar.png" alt="Hijri calendar feature card" loading="lazy" width="374" height="512"></figure><figure class="tc__card" aria-hidden="true"><img src="../../al-siraat/assets/tool-quran.png" alt="" loading="lazy" width="375" height="516"></figure><figure class="tc__card" aria-hidden="true"><img src="../../al-siraat/assets/tool-qaida.png" alt="" loading="lazy" width="375" height="516"></figure><figure class="tc__card" aria-hidden="true"><img src="../../al-siraat/assets/tool-prayer.png" alt="" loading="lazy" width="376" height="512"></figure><figure class="tc__card" aria-hidden="true"><img src="../../al-siraat/assets/tool-qibla.png" alt="" loading="lazy" width="375" height="512"></figure><figure class="tc__card" aria-hidden="true"><img src="../../al-siraat/assets/tool-tasbih.png" alt="" loading="lazy" width="374" height="512"></figure><figure class="tc__card" aria-hidden="true"><img src="../../al-siraat/assets/tool-dua-azkar.png" alt="" loading="lazy" width="375" height="512"></figure><figure class="tc__card" aria-hidden="true"><img src="../../al-siraat/assets/tool-calendar.png" alt="" loading="lazy" width="374" height="512"></figure></div></div></div>
+  <div class="pn__ft"><span>(What we shipped)</span><span>11 / 13</span></div></section>
+</div>
+<div class="sec" id="reflections">
+<div class="bar c-or"><span>You are now entering <b>Reflections</b> section</span><span>12 / 13</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>What it taught me.</h2></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:4"><li class="reveal"><small>01</small><b>Subtraction is a strategy.</b><p>The biggest decision wasn&#x27;t adding AI. It was demoting a dozen features so two learning journeys could lead.</p></li><li class="reveal"><small>02</small><b>Prioritisation is a deliverable.</b><p>The P1 / P2 / P3 module structure aligned design, engineering and business, and the shipped product followed it.</p></li><li class="reveal"><small>03</small><b>Options beat opinions.</b><p>Four dashboard directions and three full style systems turned debates into structured decisions.</p></li><li class="reveal"><small>04</small><b>A rename is a product decision.</b><p>&quot;Al Siraat, the straight path&quot; states the product&#x27;s promise in two words.</p></li></ol></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(Reflections)</span><span>12 / 13</span></div></section>
+</div>
+<section class="q5 pn pn--c c-bl" aria-label="Closing thought"><p data-rise>&quot;The current design seems overloaded with functionality and too confusing to quickly solve the user&#x27;s need.&quot;My UI analysis, June 2024</p></section>
+
+<div class="sec" id="next">
+<div class="bar c-vi"><span>You are now entering <b>Next project</b> section</span><span>13 / 13</span></div>
+<nav class="nx5 c-vi" aria-label="Next case study">
+  <a class="nx5__go" href="../imagination-dls/index.html"><span class="nx5__k">Next case study</span><span class="nx5__t" data-rise="ch">Imagination DLS</span><span class="nx5__d">One design language for 40+ apps</span></a>
+  <a class='nx5__img gl' href='../imagination-dls/index.html' tabindex='-1' aria-hidden='true' data-gl='img' data-src='../../imagination-dls/assets/hero.jpg' data-bg='#0e0e0d'><img src='../../imagination-dls/assets/hero.jpg' alt='' loading='lazy'><span class='gl__hint'>Hover to develop</span></a>
+  <div class="nx5__ft"><a class="nx5__prev" href="../coca-cola-umm/index.html">← Previous: Coca-Cola UMM</a><a href="../index.html#index">All projects ↗</a></div>
+</nav>
+</div>
+<section class="sec" id="contact">
+  
+  <div class="si c-ye"><div class="si__top"><span class="si__n">Hi</span><span class="si__k avail"><i aria-hidden="true"></i>Available for full-time, remote and new projects</span></div><h2 class="si__t" data-rise="ch">Contact</h2></div>
+  <div class="pn pn--c c-ye ct5">
+    <p class="ct5__lbl" style="margin:0 0 14px;font:500 13px/1 var(--f5)">Email</p>
+    <a class="ct5__mail" href="mailto:sunil@sebastians.tv">sunil@sebastians.tv</a>
+    <div class="ct5__row">
+      <div><h3>Elsewhere</h3><p><a href="https://www.linkedin.com/in/sunil-shahzad-a7a59797/" target="_blank" rel="noopener">LinkedIn ↗</a></p><p><a href="https://www.behance.net/sunshaseb" target="_blank" rel="noopener">Behance ↗</a></p><p><a href="https://www.instagram.com/sunilsebastian/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
+      <div><h3>Work authorization</h3><p>US Employment Authorization Card (EAD)</p></div>
+      <div><h3>Also on this site</h3><p><a href="../index.html#work">Selected work</a></p><p><a href="../index.html#index">All 40 projects</a></p><p><a href="../showreel/index.html">Showreel</a></p></div>
+    </div>
+    <div class="pn__ft"><span>(Contact)</span><span>01 / 01</span></div>
+  </div>
+  <footer class="ft5">
+    <div class="ft5__nav"><span>© 2026 Sunil Sebastian</span><nav aria-label="Footer"><a href="../index.html#work">Work</a><a href="../index.html#index">Index</a><a href="../index.html#about">About</a><a href="../showreel/index.html">Showreel</a><a href="#top">Back to top ↑</a></nav></div>
+    <span class="ft5__w" aria-hidden="true">Sunil Sebastian</span>
+  </footer>
+</section>
+</main>
+<div class="sw3"><div class="sw3__menu" hidden><div class="sw3__tabs" role="tablist" aria-label="Disciplines"><button type="button" role="tab" aria-selected="false" data-cat="Brand systems">Brand systems</button><button type="button" role="tab" aria-selected="true" data-cat="Product">Product</button><button type="button" role="tab" aria-selected="false" data-cat="Artifacts">Artifacts</button><button type="button" role="tab" aria-selected="false" data-cat="Campaigns">Campaigns</button><button type="button" role="tab" aria-selected="false" data-cat="Packaging">Packaging</button><button type="button" role="tab" aria-selected="false" data-cat="Games">Games</button><button type="button" role="tab" aria-selected="false" data-cat="Experiential">Experiential</button><button type="button" role="tab" aria-selected="false" data-cat="Motion">Motion</button></div><div class="sw3__list" role="tabpanel" data-cat="Brand systems" hidden><a href="../namma-farm/index.html"><span>Namma Farm</span><span>01</span></a><a href="../green-school/index.html"><span>Green School</span><span>02</span></a><a href="../oro-chocolate/index.html"><span>ORO Chocolate</span><span>03</span></a><a href="../imagination-holdings/index.html"><span>Imagination Holdings</span><span>04</span></a><a href="../accelerated-professional-center/index.html"><span>APL</span><span>05</span></a><a href="../nrj/index.html"><span>NRJ</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Product"><a href="../coca-cola-umm/index.html"><span>Coca-Cola UMM</span><span>01</span></a><a href="../al-siraat/index.html" aria-current="page"><span>Al Siraat</span><span>02</span></a><a href="../imagination-dls/index.html"><span>Imagination DLS</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Artifacts" hidden><a href="../bit-groovebox/index.html"><span>RELAY</span><span>01</span></a><a href="../art2d2/index.html"><span>Art2D2</span><span>02</span></a><a href="../soundtrack-and-film/index.html"><span>Soundtrack &amp; film</span><span>03</span></a><a href="../isotwist/index.html"><span>Isotwist</span><span>04</span></a><a href="../gundam-build/index.html"><span>Gundam build</span><span>05</span></a><a href="../photography/index.html"><span>Photography</span><span>06</span></a><a href="../pixel-pals/index.html"><span>Pixel Pals</span><span>07</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Campaigns" hidden><a href="../sthala-ubud/index.html"><span>Sthala Ubud</span><span>01</span></a><a href="../martini-begin-desire/index.html"><span>Martini · Begin Desire</span><span>02</span></a><a href="../head-and-shoulders/index.html"><span>Head &amp; Shoulders</span><span>03</span></a><a href="../sprite/index.html"><span>Sprite</span><span>04</span></a><a href="../fanta/index.html"><span>Fanta</span><span>05</span></a><a href="../coca-cola/index.html"><span>Coca-Cola</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Packaging" hidden><a href="../king-c-gillette/index.html"><span>King C. Gillette</span><span>01</span></a><a href="../twistails/index.html"><span>Twistails</span><span>02</span></a><a href="../grey-goose/index.html"><span>Grey Goose</span><span>03</span></a><a href="../baskin-robbins/index.html"><span>Baskin Robbins</span><span>04</span></a><a href="../martini-bitter/index.html"><span>Martini Bitter</span><span>05</span></a><a href="../oro-packaging/index.html"><span>ORO Packaging</span><span>06</span></a><a href="../grey-goose-cards/index.html"><span>Grey Goose Cards</span><span>07</span></a><a href="../bombay-sapphire/index.html"><span>Bombay Sapphire</span><span>08</span></a><a href="../st-germain/index.html"><span>St-Germain</span><span>09</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Games" hidden><a href="../wallet-wars/index.html"><span>Wallet Wars</span><span>01</span></a><a href="../valorant-mobile/index.html"><span>Valorant Mobile</span><span>02</span></a><a href="../aew-rise-to-the-top/index.html"><span>AEW: Rise to the Top</span><span>03</span></a><a href="../brawl3rs/index.html"><span>Brawl3rs</span><span>04</span></a><a href="../ggi/index.html"><span>GGI</span><span>05</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Experiential" hidden><a href="../bacardi-house-party/index.html"><span>Bacardi House Party</span><span>01</span></a><a href="../grey-goose-windows/index.html"><span>Grey Goose windows</span><span>02</span></a><a href="../bombay-sapphire-pop-up/index.html"><span>Bombay Sapphire pop-up</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Motion" hidden><a href="../showreel/index.html"><span>Showreel</span><span>01</span></a></div></div><button class="sw3__btn" type="button" aria-expanded="false" aria-label="All projects, by discipline"><span><small>Product</small><b>Al Siraat</b></span><i aria-hidden="true">≡</i></button></div>
+<script src="../assets/v5.js" defer></script>
+<script type="module" src="../assets/gl.js"></script>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Looping clips play only while on screen
+  const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  document.querySelectorAll('video.lv').forEach(v => vo.observe(v));
+})();
+</script>
+<script>(() => {
+  // Product animations: load each Lottie when it scrolls near, pause when off screen
+  if (window.lottie) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lo = new IntersectionObserver(es => es.forEach(e => {
+      const el = e.target;
+      if (e.isIntersecting && !el._anim) {
+        el._anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: !reduce, path: '../../al-siraat/assets/anim/' + el.dataset.anim + '.json',
+          rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+        if (reduce) el._anim.addEventListener('DOMLoaded', () => el._anim.goToAndStop(Math.floor(el._anim.totalFrames * .6), true));
+      } else if (el._anim && !reduce) { e.isIntersecting ? el._anim.play() : el._anim.pause(); }
+    }), { rootMargin: '200px 0px' });
+    document.querySelectorAll('.lottie[data-anim]').forEach(el => lo.observe(el));
+  }
+})();</script>
+<script>(() => {
+  // Each switcher rotates on its own while on screen; hovering or focusing it holds the current screen
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.sx').forEach(sx => {
+    const tabs = [...sx.querySelectorAll('.sx__tab')], imgs = [...sx.querySelectorAll('.sx__img')];
+    const note = sx.querySelector('.sx__note'), bar = sx.querySelector('.sx__tabs');
+    let at = 0, timer, seen = false, held = false;
+    const show = n => {
+      at = n;
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === n); t.setAttribute('aria-pressed', k === n); });
+      imgs.forEach((im, k) => im.classList.toggle('is-on', k === n));
+      note.textContent = tabs[n].dataset.note;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[n].offsetLeft - 16, behavior: 'smooth' });
+    };
+    const run = () => {
+      clearTimeout(timer); sx.classList.remove('is-play'); void sx.offsetWidth;
+      if (still || !seen || held) return;
+      sx.classList.add('is-play');
+      timer = setTimeout(() => { show((at + 1) % tabs.length); run(); }, 4500);
+    };
+    const hold = v => () => { held = v; run(); };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { show(k); run(); }));
+    sx.addEventListener('pointerenter', hold(true)); sx.addEventListener('pointerleave', hold(false));
+    sx.addEventListener('focusin', hold(true)); sx.addEventListener('focusout', hold(false));
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen) imgs.forEach(im => { im.loading = 'eager'; });
+      run();
+    }, { threshold: .35 }).observe(sx);
+  });
+})();</script>
+<script>(() => {
+  // Section list in the sticky column follows the scroll
+  const links = [...document.querySelectorAll('.pj__toc a')], secs = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    let on = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) on = k; });
+    links.forEach((a, k) => a.classList.toggle('is-on', k === on));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  // Project switcher
+  const btn = document.querySelector('.sw3__btn'), menu = document.querySelector('.sw3__menu');
+  btn.addEventListener('click', () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', !menu.hidden); });
+  // Discipline tabs inside the switcher
+  const tabs = [...menu.querySelectorAll('.sw3__tabs button')], lists = [...menu.querySelectorAll('.sw3__list')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    lists.forEach(l => l.hidden = l.dataset.cat !== t.dataset.cat);
+  }));
+  addEventListener('click', e => { if (!e.target.closest('.sw3')) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  // The switcher steps aside once the contact section is on screen
+  const sw = document.querySelector('.sw3'), ct = document.getElementById('contact') || document.querySelector('footer');
+  if (ct) new IntersectionObserver(([e]) => { sw.classList.toggle('is-off', e.isIntersecting); if (e.isIntersecting) menu.hidden = true; }).observe(ct);
+})();</script>
+<script>(() => {
+  // Phones: some browsers (iOS Low Power Mode, data saver) refuse to start muted videos on their own.
+  // The first tap anywhere, or a pause in scrolling, starts every looping video that is on screen.
+  const SEL = 'video.lv, video.ft__vid, .hv__slide.is-on video, .it-hero video, video.a2__v';
+  const onScreen = v => { const r = v.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  const kick = () => document.querySelectorAll(SEL).forEach(v => { if (v.paused && v.muted && onScreen(v)) { v.preload = 'auto'; v.play().catch(() => {}); } });
+  ['touchend', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
+  let to; addEventListener('scroll', () => { clearTimeout(to); to = setTimeout(kick, 300); }, { passive: true });
+})();</script>
+</body>
+</html>

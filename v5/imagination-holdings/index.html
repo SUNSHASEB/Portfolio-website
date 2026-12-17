@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imagination Holdings — Sunil Sebastian</title>
+<meta name="description" content="Imagination Holdings by Sunil Sebastian. One parent brand for two tech companies. Explorers of infinite possibilities.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f1ebe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f1ec; --paper-2: #e9e6df; --ink: #111110; --muted: #75736d; --line: rgba(17,17,16,.14);
+    --night: #0f0f0e; --night-line: rgba(255,255,255,.14); --accent: #f6cb00;
+    --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(16px, 2.6vw, 40px); --ease: cubic-bezier(.2,.7,.1,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: 0 var(--gutter); }
+  .lbl { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* Header */
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); color: #fff; transition: background .35s, color .35s, border-color .35s; border-bottom: 1px solid transparent; }
+  .hd.is-solid { background: rgba(243,241,236,.92); backdrop-filter: blur(10px); color: var(--ink); border-bottom-color: var(--line); }
+  .hd__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .hd__brand img { width: 26px; height: 26px; }
+  .hd nav { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+  .hd nav a { position: relative; }
+  .hd nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .hd nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Contact band */
+  .ct { background: var(--night); color: #f3f1ec; padding: clamp(80px, 11vw, 160px) var(--gutter) clamp(60px, 8vw, 110px); }
+  .ct .lbl { color: rgba(243,241,236,.6); }
+  .ct h2 { margin: 18px 0 clamp(36px, 5vw, 64px); font-size: clamp(44px, 7.6vw, 128px); line-height: .96; font-weight: 400; letter-spacing: -.05em; max-width: 13ch; }
+  .ct h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .ct__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--night-line); padding-top: 22px; }
+  .ct__row a, .ct__row p { margin: 6px 0 0; font-size: clamp(16px, 1.3vw, 19px); }
+  .ct__mail { font-size: clamp(22px, 2.4vw, 34px) !important; letter-spacing: -.03em; border-bottom: 1px solid currentColor; }
+  .ct__mail:hover { color: var(--accent); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; box-shadow: 0 0 0 4px rgba(246,203,0,.18); }
+
+  /* Footer */
+  .ft-wrap { background: var(--night); color: rgba(243,241,236,.7); padding: 0 var(--gutter) 18px; overflow: hidden; }
+  .ft-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; border-top: 1px solid var(--night-line); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .ft-nav nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .ft-nav a:hover { color: #fff; }
+  .wordmark { display: block; color: #f3f1ec; font-size: clamp(54px, 15.2vw, 260px); font-weight: 500; letter-spacing: -.065em; line-height: .8; white-space: nowrap; margin: 10px 0 0 -.04em; }
+
+
+  .hd { color: var(--ink); background: rgba(243,241,236,.92); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+  .cx { padding: clamp(110px, 14vw, 200px) var(--gutter) clamp(28px, 4vw, 56px); }
+  .cx__k { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); }
+  .cx h1 { margin: clamp(18px, 2.4vw, 32px) 0 clamp(28px, 4vw, 64px); font-size: clamp(52px, 11vw, 200px); line-height: .88; font-weight: 500; letter-spacing: -.06em; }
+  .cx__info { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); border-top: 1px solid var(--ink); padding-top: 20px; }
+  .cx__lede { margin: 0; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.18; letter-spacing: -.03em; max-width: 26ch; }
+  .cx__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px var(--gutter); margin: 0; }
+  .cx__meta dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .cx__meta dd { margin: 4px 0 0; font-size: 16px; }
+  .cx__stats { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gutter); }
+  .cx__stats li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .cx__stats b { display: block; font-size: clamp(36px, 4.6vw, 76px); font-weight: 400; letter-spacing: -.05em; line-height: 1; }
+  .cx__stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .cx__media { margin: 0; }
+  .cx__media img, .cx__media video { display: block; width: 100%; height: auto; background: #000; }
+  .cx__media .wx { margin: 0; }
+
+  .cs { padding: clamp(80px, 10vw, 160px) var(--gutter) 0; }
+  .cs__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter); border-top: 1px solid var(--line); padding-top: 18px; }
+  .cs__lbl { display: flex; gap: 12px; color: var(--muted); }
+  .cs__lbl b { color: var(--ink); font-weight: 500; }
+  .cs h2 { margin: 0; font-size: clamp(32px, 4.4vw, 72px); line-height: 1.02; font-weight: 400; letter-spacing: -.045em; max-width: 18ch; }
+  .cs__sub { margin: 22px 0 0; font-size: clamp(17px, 1.35vw, 20px); color: #3d3c39; max-width: 52ch; }
+  .cs__ql { margin: clamp(32px, 4vw, 56px) 0 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 300; font-style: italic; max-width: 30ch; }
+  .cs__chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs__chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .pts { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0 var(--gutter); }
+  .pts li { border-top: 1px solid var(--ink); padding: 14px 0 6px; }
+  .pts small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pts b { display: block; margin: 8px 0 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.02em; }
+  .pts p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cs__body { margin-left: calc((100% - var(--gutter) * 3) / 4 + var(--gutter)); }
+
+  .rows { display: grid; gap: clamp(10px, 1.4vw, 22px); margin-top: clamp(36px, 5vw, 72px); }
+  .row { display: flex; gap: clamp(10px, 1.4vw, 22px); align-items: flex-start; }
+  .row--1 .m, .row--solo .m { flex: 1; }
+  .row--solo .m { max-width: min(100%, 72svh * var(--ar, 1)); }
+  .row--solo { justify-content: center; }
+  .m { margin: 0; min-width: 0; }
+  .m__box { overflow: hidden; background: var(--paper-2); }
+  .m__box img, .m__box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .m--contain .m__box { background: var(--paper-2); }
+  .m--contain .m__box img { object-fit: contain; padding: 8%; }
+  .m--dark .m__box { background: #1c1c1a; }
+  .m--tall { max-width: 760px; margin: 0 auto; width: 100%; }
+  .m--tall .m__box { height: min(80svh, 860px); overflow-y: auto; overscroll-behavior: contain; }
+  .m--tall .m__box img { height: auto; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+  .tiles .m__box { aspect-ratio: 1 !important; }
+  .tiles .m figcaption { display: none; }
+  .m figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .wx { min-width: 0; }
+  .wx--dark { background: #0f0f0e; color: #f3f1ec; padding: clamp(18px, 3vw, 44px); font-family: var(--font); }
+  .wx--dark :is(h3, b) { font-family: var(--font); }
+
+  .sws { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); }
+  .sw { aspect-ratio: 4 / 3; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; }
+  .sw small { opacity: .7; font-variant-numeric: tabular-nums; }
+
+  .quote { padding: clamp(110px, 14vw, 220px) var(--gutter); }
+  .quote p { margin: 0 auto; max-width: 16ch; text-align: center; font-size: clamp(36px, 6vw, 104px); line-height: 1; letter-spacing: -.05em; font-weight: 300; }
+  .dl { padding: 0 var(--gutter) clamp(60px, 8vw, 110px); }
+  .dl ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+  .nx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); }
+  .nx a { display: block; }
+  .nx__t { display: block; margin: 12px 0 8px; font-size: clamp(40px, 6.8vw, 116px); line-height: .92; font-weight: 500; letter-spacing: -.055em; transition: color .3s; }
+  .nx a:hover .nx__t { color: var(--muted); }
+  .nx__d { color: var(--muted); }
+  .nx__img { overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper-2); }
+  .nx__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .nx a:hover .nx__img img { transform: scale(1.035); }
+  .nx__back { display: inline-block; margin-top: 26px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .cx__info, .cs__head, .nx { grid-template-columns: 1fr; }
+    .cs__body { margin-left: 0; }
+    .pts { grid-template-columns: 1fr; }
+    .cx__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sws { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .ct__row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hd nav a:not(.hd__mail) { display: none; }
+    .cx__meta { grid-template-columns: 1fr 1fr; }
+    .row { flex-direction: column; }
+    .row .m { flex: none !important; width: 100%; max-width: none !important; }
+    .sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sw { aspect-ratio: 2 / 1; }
+    .tiles { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .wx--dark { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  .w-cap { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+
+  /* Rounded visual cards, one radius across the site */
+  :root { --card-r: 16px; }
+  .cx__media { margin: 0 var(--gutter); }
+  .cx__media, .m__box, .sx__stage, .nx__img, .cmp, .web, .ba, .build, .wx--dark, .sws, .yt { border-radius: var(--card-r); overflow: hidden; isolation: isolate; }
+  /* Contact: availability and details, without the headline */
+  .ct { padding-top: clamp(56px, 7vw, 100px); }
+  .ct > .lbl + .ct__row { margin-top: clamp(24px, 3vw, 40px); }
+  /* Imagination Holdings: interactive guideline pieces */
+  :root { --ih-s: #151515; --ih-s2: #1d1d1d; --ih-w: #F6F6F6; --ih-o: #3E5BA9; --ih-l: #96C93E; --ih-line: rgba(255,255,255,.12); }
+  .rs, .cc, .ll, .lz, .br, .pl, .tt, .vc, .bk { flex: 1 1 100%; min-width: 0; border-radius: var(--card-r); background: var(--ih-s); color: var(--ih-w); }
+  :where(.rs, .cc, .ll, .lz, .br, .pl, .tt, .vc, .bk) button { all: unset; cursor: pointer; box-sizing: border-box; }
+  :where(.rs, .cc, .ll, .lz, .br, .pl, .tt, .vc, .bk) :is(button, input):focus-visible, .bk:focus-visible { outline: 2px solid var(--ih-l); outline-offset: 3px; }
+  .mono { font-family: "Share Tech Mono", ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #8b8b8b; }
+  .rs > *, .cc > *, .ll > *, .lz > *, .br > *, .pl > *, .tt > *, .vc > * { min-width: 0; }
+
+  /* Research stepper */
+  .rs { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 36px); padding: clamp(14px, 2vw, 28px); }
+  .rs__stage { position: relative; aspect-ratio: 4 / 5; max-height: 82svh; border-radius: 10px; overflow: hidden; background: #0e0e0e; }
+  .rs__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 3%; box-sizing: border-box; opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+  .rs__stage img.is-on { opacity: 1; transform: none; }
+  .rs__side { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .rs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: s; }
+  .rs__b { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; width: 100%; padding: 16px 16px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ih-line); transition: background .25s, box-shadow .25s; }
+  .rs__b:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+  .rs__b small { grid-row: span 2; font-family: "Share Tech Mono", monospace; font-size: 13px; color: #6f6f6f; padding-top: 3px; }
+  .rs__b b { font-family: "Orbitron", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .rs__b span { overflow: hidden; max-height: 0; font-size: 14px; line-height: 1.45; color: #b9b9b9; transition: max-height .45s var(--ease), margin .45s var(--ease); }
+  .rs__b.is-on { background: var(--ih-s2); box-shadow: inset 0 0 0 1px var(--ih-l); }
+  .rs__b.is-on small { color: var(--ih-l); }
+  .rs__b.is-on span { max-height: 6em; margin-top: 6px; }
+  .rs__nav { display: flex; align-items: center; gap: 14px; }
+  .rs__nav button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); font-size: 18px; transition: background .25s, color .25s; }
+  .rs__nav button:hover { background: var(--ih-w); color: var(--ih-s); }
+  .rs__n { font-family: "Share Tech Mono", monospace; font-size: 13px; color: #8b8b8b; }
+  .rs__n b { color: var(--ih-w); font-size: 18px; font-weight: 400; }
+
+  /* CIRCLE compass */
+  .cc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding: clamp(20px, 4vw, 60px); }
+  .cc__intro p { margin: 10px 0 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; max-width: 38ch; }
+  .cc__spin { margin-top: 20px; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); font-size: 14px; }
+  .cc__spin[aria-pressed="true"] { background: var(--ih-l); color: #10170a; box-shadow: none; }
+  .cc__ring { position: relative; width: min(100%, 460px); aspect-ratio: 1; justify-self: center; }
+  .cc__ring svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255,255,255,.2); stroke-width: 1; }
+  .cc__ring .cc__in { stroke: rgba(255,255,255,.08); }
+  .cc__ring .cc__el { stroke: rgba(62,91,169,.6); animation: ccspin 40s linear infinite; transform-origin: 200px 200px; }
+  @keyframes ccspin { to { transform: rotate(342deg); } }
+  .cc__n { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; display: grid; place-items: center; border-radius: 50%; background: var(--ih-s); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 17px; transform: rotate(var(--a)) translateX(var(--r, 172px)) rotate(calc(var(--a) * -1)); transition: background .3s, color .3s, box-shadow .3s, transform .5s var(--ease); }
+  .cc__n:hover { box-shadow: inset 0 0 0 1px var(--ih-w); }
+  .cc__n.is-on { background: var(--ih-l); color: #10170a; box-shadow: 0 0 0 6px rgba(150,201,62,.18); }
+  .cc__core { position: absolute; left: 50%; top: 50%; width: 52%; transform: translate(-50%, -50%); text-align: center; }
+  .cc__core b { display: block; font-family: "Orbitron", sans-serif; font-size: clamp(14px, 1.4vw, 19px); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+  .cc__core span { display: block; margin-top: 8px; font-size: clamp(12px, 1vw, 14px); line-height: 1.4; color: #b9b9b9; }
+  .cc__core.is-swap { animation: ccin .45s var(--ease); }
+  @keyframes ccin { from { opacity: 0; transform: translate(-50%, -42%); } }
+
+  /* Logo lab */
+  .ll { padding: clamp(14px, 2vw, 28px); }
+  .ll__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .ll__grp { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #222; }
+  .ll__grp button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 13px; transition: background .2s, color .2s; }
+  .ll__grp button small { font-family: "Share Tech Mono", monospace; font-size: 11px; color: #777; }
+  .ll__grp button i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+  .ll__grp button[aria-pressed="true"] { background: var(--ih-w); color: var(--ih-s); }
+  .ll__grp button[aria-pressed="true"] small { color: #555; }
+  .ll__cs { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+  .ll__cs input { accent-color: var(--ih-l); width: 16px; height: 16px; }
+  .ll__stage { position: relative; display: grid; place-items: center; height: clamp(300px, 46vw, 560px); margin-top: 14px; border-radius: 10px; background: var(--bgc, #151515); box-shadow: inset 0 0 0 1px var(--ih-line); transition: background .45s var(--ease); overflow: hidden; }
+  .ll[data-bg="white"] .ll__stage { --bgc: #F6F6F6; } .ll[data-bg="lime"] .ll__stage { --bgc: #96C93E; } .ll[data-bg="orbit"] .ll__stage { --bgc: #3E5BA9; }
+  .ll__box { position: relative; display: grid; }
+  .ll__img { grid-area: 1 / 1; height: var(--h); width: auto; opacity: 0; transform: scale(.94); transition: opacity .35s, transform .5s var(--ease), filter .35s; justify-self: center; align-self: center; }
+  .ll__img[data-f="stacked"] { --h: clamp(150px, 22vw, 290px); } .ll__img[data-f="horizontal"] { --h: clamp(44px, 6.4vw, 84px); } .ll__img[data-f="monogram"] { --h: clamp(130px, 18vw, 230px); }
+  .ll__img.is-on { opacity: 1; transform: none; }
+  .ll[data-bg="white"] .ll__img { filter: invert(1) brightness(.08); }
+  .ll__space { position: absolute; pointer-events: none; opacity: 0; transition: opacity .3s; border: 1px solid rgba(150,201,62,.45); outline: 1px dashed var(--ih-l); outline-offset: var(--cs, 40px); box-shadow: 0 0 0 var(--cs, 40px) rgba(150,201,62,.09); }
+  .ll.is-cs .ll__space { opacity: 1; }
+  .ll__x { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(120px, 20vw, 260px); color: rgba(223,12,1,.85); opacity: 0; transform: scale(1.3); transition: opacity .3s, transform .4s var(--ease); pointer-events: none; }
+  .ll.is-bad .ll__x { opacity: 1; transform: none; }
+  .ll__note { margin: 12px 2px 0; font-family: "Share Tech Mono", monospace; font-size: 13px; letter-spacing: .06em; color: #b9b9b9; }
+  .ll.is-bad .ll__note { color: #ff6b5e; }
+
+  /* Minimum size */
+  .lz { padding: clamp(18px, 3vw, 40px); }
+  .lz__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; }
+  .lz__top p { margin: 8px 0 0; font-size: clamp(16px, 1.3vw, 19px); max-width: 44ch; }
+  .lz__read { text-align: right; }
+  .lz__px { display: block; font-family: "Orbitron", sans-serif; font-size: clamp(34px, 3.6vw, 56px); font-weight: 700; letter-spacing: .02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .lz__tier { display: block; margin-top: 6px; font-family: "Share Tech Mono", monospace; font-size: 13px; color: var(--ih-l); }
+  .lz.is-tiny .lz__tier { color: #ff6b5e; }
+  .lz__stage { display: grid; place-items: center; height: 260px; margin-top: 18px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ih-line); background: radial-gradient(circle at 50% 50%, #1f1f1f, #151515 70%); }
+  .lz__stage img { grid-area: 1 / 1; width: var(--w, 160px); height: auto; transition: opacity .25s; }
+  .lz__mo { opacity: 0; }
+  .lz.is-mono .lz__st { opacity: 0; } .lz.is-mono .lz__mo { opacity: 1; }
+  .lz.is-tiny .lz__stage img { opacity: .25 !important; }
+  .lz.is-tiny.is-mono .lz__mo { opacity: .25; }
+  .lz__r { width: 100%; margin-top: 18px; accent-color: var(--ih-l); }
+  .lz__scale { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .lz__scale li { padding: 10px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--ih-line); font-size: 13px; color: #8b8b8b; transition: background .25s, color .25s; }
+  .lz__scale small { display: block; font-family: "Share Tech Mono", monospace; font-size: 11px; }
+  .lz__scale li.is-on { background: var(--ih-w); color: var(--ih-s); }
+
+  /* Break the rules */
+  .br { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); overflow: hidden; }
+  .br__stage { position: relative; display: grid; place-items: center; min-height: clamp(320px, 40vw, 520px); background: #101010; }
+  .br__logo { position: relative; display: grid; place-items: center; width: min(62%, 340px); }
+  .br__full { width: 100%; height: auto; transition: transform .6s var(--ease), filter .4s, opacity .3s; }
+  .br__re { position: absolute; inset: 0; display: flex; align-items: center; gap: 6%; opacity: 0; transition: opacity .3s; }
+  .br__re img:first-child { width: 72%; height: auto; } .br__re img:last-child { width: 30%; height: auto; transform: translateY(-40%); }
+  .br__crowd { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -30%); white-space: nowrap; font-family: "Orbitron", sans-serif; font-weight: 900; font-size: clamp(16px, 2vw, 26px); letter-spacing: .1em; color: #f6f6f6; opacity: 0; transition: opacity .3s; }
+  .br[data-x="stretch"] .br__full { transform: scaleX(1.55) scaleY(.82); }
+  .br[data-x="rotate"] .br__full { transform: rotate(-22deg); }
+  .br[data-x="recolour"] .br__full { filter: sepia(1) saturate(8) hue-rotate(250deg) brightness(.9); }
+  .br[data-x="effects"] .br__full { filter: drop-shadow(0 0 18px #ff3cf0) drop-shadow(6px 10px 0 #3E5BA9); }
+  .br[data-x="crowd"] .br__crowd { opacity: 1; }
+  .br[data-x="recompose"] .br__full { opacity: 0; } .br[data-x="recompose"] .br__re { opacity: 1; }
+  .br__tag { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(246,246,246,.95); color: var(--ih-s); font-size: clamp(14px, 1.1vw, 16px); line-height: 1.3; }
+  .br__tag b { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--ih-l); color: #10170a; font-size: 14px; }
+  .br.is-bad .br__tag b { background: #df3b2c; color: #fff; }
+  .br.is-bad .br__tag { animation: brshake .45s; }
+  @keyframes brshake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+  .br__side { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; }
+  .br__side p { margin: 8px 0 0; font-size: clamp(16px, 1.3vw, 19px); }
+  .br__fx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+  .br__fx button { padding: 12px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ih-line); font-size: 14px; transition: background .2s, color .2s; }
+  .br__fx button:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  .br__fx button[data-ok="1"] { grid-column: 1 / -1; }
+  .br__fx button[aria-pressed="true"] { background: var(--ih-w); color: var(--ih-s); }
+  .br__fx button[data-ok="1"][aria-pressed="true"] { background: var(--ih-l); color: #10170a; }
+
+  /* Palette */
+  .pl { position: relative; padding: clamp(14px, 2vw, 28px); }
+  .pl__sws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pl__sw { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ih-line); transition: transform .3s var(--ease); }
+  .pl__sw:hover { transform: translateY(-4px); }
+  .pl__chip { aspect-ratio: 4 / 3; border-radius: 6px; background: var(--c); margin-bottom: 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .pl__sw b { font-family: "Orbitron", sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .pl__sw small { font-family: "Share Tech Mono", monospace; font-size: 11px; color: #8b8b8b; }
+  .pl__sw em { margin-top: 6px; font-style: normal; font-size: 12px; color: #b9b9b9; }
+  .pl__rule { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; }
+  .pl__show { padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); font-size: 14px; }
+  .pl__show[aria-pressed="true"] { background: var(--ih-l); color: #10170a; box-shadow: none; }
+  .pl__bar { flex: 1 1 260px; display: flex; gap: 3px; height: 22px; }
+  .pl__bar i { flex: 1 1 0; min-width: 6px; border-radius: 3px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); transition: flex-grow .8s var(--ease); }
+  .pl.is-rule .pl__bar i { flex-grow: var(--w); }
+  .pl__note { margin: 0; flex-basis: 100%; font-family: "Share Tech Mono", monospace; font-size: 12px; color: #8b8b8b; }
+  .pl__toast { position: absolute; left: 50%; top: 16px; margin: 0; padding: 8px 14px; border-radius: 999px; background: var(--ih-w); color: var(--ih-s); font-size: 13px; transform: translate(-50%, -8px); opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; }
+  .pl__toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Type tester */
+  .tt { padding: clamp(18px, 3vw, 40px); }
+  .tt__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .tt__in { flex: 1 1 320px; max-width: 520px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .tt__in span { flex: none; font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8b8b8b; }
+  .tt__in input { flex: 1; min-width: 0; border: 0; padding: 8px 10px; border-radius: 999px; background: #222; color: var(--ih-w); font: 15px "Urbanist", sans-serif; }
+  .tt__rows { margin-top: 18px; }
+  .tt__row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--ih-line); }
+  .tt__row small { font-family: "Share Tech Mono", monospace; font-size: 11px; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; color: #6f6f6f; }
+  .tt__row p { margin: 0; overflow-wrap: anywhere; }
+  .tt__h1 { font-family: "Orbitron", sans-serif; font-weight: 900; font-size: clamp(28px, 4.2vw, 64px); line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; }
+  .tt__h2 { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: clamp(20px, 2vw, 30px); letter-spacing: .08em; text-transform: uppercase; }
+  .tt__h3 { font-family: "Urbanist", sans-serif; font-weight: 500; font-size: clamp(18px, 1.5vw, 22px); }
+  .tt__b { font-family: "Urbanist", sans-serif; font-weight: 300; font-size: 16px; line-height: 1.6; color: #cfcfcf; max-width: 60ch; }
+  .tt__c { font-family: "Share Tech Mono", monospace; font-size: 12px; letter-spacing: .14em; color: var(--ih-l); }
+
+  /* Visual identity composer */
+  .vc { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); overflow: hidden; }
+  .vc__stage { background: var(--ih-s); border-right: 1px solid var(--ih-line); }
+  .vc__stage svg { display: block; width: 100%; height: auto; fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.5; }
+  .vc__l { opacity: 0; transition: opacity .6s var(--ease); }
+  .vc__l.is-on { opacity: 1; }
+  .vc__l[data-l="ring"] { stroke: rgba(255,255,255,.13); }
+  .vc__l[data-l="warp"] { stroke: rgba(255,255,255,.14); }
+  .vc__l[data-l="stars"] circle { fill: rgba(255,255,255,.7); stroke: none; }
+  .vc__l[data-l="coords"] { stroke: rgba(255,255,255,.55); }
+  .vc__l[data-l="coords"] text { fill: rgba(255,255,255,.7); stroke: none; font: 17px "Share Tech Mono", monospace; letter-spacing: 2px; }
+  .vc__fill { fill: #fff; }
+  .vc__l[data-l="horizon"] { stroke: rgba(255,255,255,.6); }
+  .vc__glow { stroke: #3E5BA9; stroke-width: 22; opacity: .8; }
+  .vc__lime { fill: #96C93E; stroke: none; }
+  .vc__blue { stroke: #3E5BA9; stroke-width: 3; }
+  .vc__l[data-l="lime"].is-on circle { animation: vcpulse 2.4s ease-in-out infinite; transform-origin: 1352px 330px; }
+  @keyframes vcpulse { 50% { transform: scale(1.5); } }
+  .vc__h { fill: #F6F6F6; stroke: none; font: 900 58px "Orbitron", sans-serif; letter-spacing: 6px; }
+  .vc__m { fill: #8b8b8b; stroke: none; font: 18px "Share Tech Mono", monospace; letter-spacing: 4px; }
+  .vc__side { padding: clamp(18px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 18px; }
+  .vc__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .vc__chips button { padding: 9px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ih-line); font-size: 13px; transition: background .2s, color .2s, box-shadow .2s; }
+  .vc__chips button:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  .vc__chips button[aria-pressed="true"] { background: var(--ih-w); color: var(--ih-s); }
+  .vc__chips .vc__ac[aria-pressed="true"] { background: var(--c); color: #fff; }
+  .vc__chips .vc__ac[data-t="lime"][aria-pressed="true"] { color: #10170a; }
+  .vc__note { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--ih-line); font-size: 14px; line-height: 1.45; color: #cfcfcf; min-height: 3em; }
+  .vc__note.is-warn { color: var(--ih-l); }
+
+  /* The book */
+  .bk { padding: clamp(14px, 2vw, 28px); outline: none; }
+  .bk__stage { position: relative; aspect-ratio: 16 / 9; max-height: 80svh; margin-inline: auto; border-radius: 10px; overflow: hidden; background: #0e0e0e; }
+  .bk__pg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .25s, transform .35s var(--ease); }
+  .bk__pg.is-out { opacity: 0; transform: translateX(var(--dx, 0)); }
+  .bk__nav { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(21,21,21,.6); color: #fff; font-size: 28px; line-height: 1; backdrop-filter: blur(6px); transition: background .25s, opacity .25s; }
+  .bk__nav:hover { background: var(--ih-o); }
+  .bk__nav--p { left: 12px; } .bk__nav--n { right: 12px; }
+  .bk__nav:disabled { opacity: .25; cursor: default; }
+  .bk__bar { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .bk__n { font-family: "Share Tech Mono", monospace; font-size: 13px; color: #8b8b8b; white-space: nowrap; }
+  .bk__n b { font-size: 20px; font-weight: 400; color: #fff; }
+  .bk__r { flex: 1; accent-color: var(--ih-l); }
+  .bk__strip { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; padding-bottom: 6px; }
+  .bk__t { flex: none; width: clamp(96px, 10vw, 132px); border-radius: 6px; overflow: hidden; opacity: .45; transition: opacity .25s, box-shadow .25s; }
+  .bk__t img { display: block; width: 100%; height: auto; }
+  .bk__t:hover { opacity: .85; }
+  .bk__t.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--ih-l); }
+
+  @media (max-width: 900px) {
+    .rs, .cc, .br, .vc { grid-template-columns: 1fr; }
+    .rs__stage { aspect-ratio: 4 / 4.4; }
+    .vc__stage { border-right: 0; border-bottom: 1px solid var(--ih-line); }
+    .pl__sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .tt__row { grid-template-columns: 1fr; gap: 6px; }
+    .lz__scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ll__grp button { padding: 7px 10px; font-size: 12px; }
+    .ll__grp button small { display: none; }
+    .bk__nav { width: 38px; height: 38px; font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cc__ring .cc__el, .vc__l circle { animation: none !important; }
+    .rs__stage img, .ll__img, .br__full, .vc__l, .bk__pg { transition: none; }
+  }
+
+
+  /* V3 case study: sticky info on the left, the work on the right */
+  :root { --bg: var(--paper); --red: #df0c01; --yellow: #f6cb00; --mono: "Geist Mono", ui-monospace, Menlo, monospace; --tint: #fdf0b4; }
+  body { background: var(--bg); }
+  .hd + .pj { padding-top: 96px; }
+  .k { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; }
+  .k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+  .pj { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 64px); padding: 92px var(--gutter) 0; }
+  .pj__stick { position: sticky; top: 84px; max-height: calc(100svh - 100px); overflow-y: auto; scrollbar-width: none; padding-bottom: 90px; }
+  .pj__stick::-webkit-scrollbar { display: none; }
+  .pj__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pj__name, .pj__cat { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: -.01em; }
+  .pj__name { background: var(--tint); }
+  .pj__name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .pj__cat { background: #fff; box-shadow: 0 0 0 1px var(--line); font-weight: 400; }
+  .pj__lede { margin: 22px 0 26px; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.12; font-weight: 500; letter-spacing: -.035em; }
+  .pj__kv { margin: 0; border-top: 1px solid var(--ink); }
+  .pj__kv div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__kv dt { flex: none; color: var(--muted); }
+  .pj__kv dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; line-height: 1.45; }
+  .pj__kv a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .pj__kv a:hover { color: var(--red); }
+  .pj__stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pj__stats li { padding: 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .pj__stats b { display: block; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; letter-spacing: -.03em; }
+  .pj__stats span { font-size: 13px; color: var(--muted); }
+  .pj__toc { margin-top: 26px; display: grid; }
+  .pj__toc a { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: color .2s; }
+  .pj__toc a small { font-size: 11px; width: 18px; }
+  .pj__toc a::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--red); opacity: 0; transition: opacity .2s; }
+  .pj__toc a:hover, .pj__toc a.is-on { color: var(--ink); }
+  .pj__toc a.is-on::after { opacity: 1; }
+  .pj__main { min-width: 0; padding-bottom: clamp(60px, 8vw, 120px); }
+  .pj__main .cx__media { margin: 0; }
+  .pj__main .cs { position: relative; padding: clamp(64px, 8vw, 120px) 0 0; }
+  .pj__chip { position: sticky; top: 84px; z-index: 5; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+  .pj__chip span { pointer-events: auto; display: inline-flex; align-items: center; line-height: 1.2; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__main .cs__head { display: block; border-top: 0; padding: 0 clamp(120px, 16vw, 260px) 0 0; }
+  .pj__main .cs h2 { font-size: clamp(30px, 3.2vw, 52px); max-width: 20ch; }
+  .pj__main .cs__sub { max-width: 52ch; }
+  .pj__main .cs__body { margin-left: 0; }
+  .pj__main .pts { grid-template-columns: repeat(min(var(--n, 3), 3), minmax(0, 1fr)); }
+  .pj__main .quote { padding: clamp(90px, 11vw, 170px) 0; }
+  .pj__main .dl, .pj__main .nx { padding-left: 0; padding-right: 0; }
+  .pj__main .nx { padding-bottom: 0; }
+
+  /* Project switcher, bottom left */
+  .sw3 { position: fixed; left: var(--gutter); bottom: 16px; z-index: 30; transition: opacity .3s, transform .3s; }
+  .sw3.is-off { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .sw3__btn { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 22px; padding: 10px 12px 10px 14px; border-radius: 12px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line), 0 10px 30px -14px rgba(0,0,0,.35); font: inherit; text-align: left; color: var(--ink); }
+  .sw3__btn small { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .sw3__btn small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .sw3__btn b { display: block; margin-top: 2px; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .sw3__btn i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--bg); font-style: normal; }
+  .sw3__menu { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(360px, calc(100vw - 20px)); max-height: min(72svh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(0,0,0,.4); }
+  .sw3__menu[hidden] { display: none; }
+  .sw3__menu a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 9px; font-family: var(--mono); font-size: 13px; }
+  .sw3__menu a:hover, .sw3__menu a[aria-current] { background: var(--tint); }
+  .sw3__tabs { position: sticky; top: -6px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; margin: -6px -6px 6px; padding: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+  .sw3__tabs button { appearance: none; border: 0; cursor: pointer; padding: 6px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-family: var(--mono); font-size: 12px; transition: background .2s, color .2s; }
+  .sw3__tabs button:hover { color: var(--ink); }
+  .sw3__tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .sw3__tabs button:focus-visible, .sw3__menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .sw3__list[hidden] { display: none; }
+
+  @media (max-width: 900px) { .nv .hide-m { display: none; } }
+  @media (max-width: 1000px) {
+    .pj { grid-template-columns: 1fr; padding-top: 84px; }
+    .pj__stick { position: static; max-height: none; overflow: visible; padding-bottom: 8px; }
+    .pj__toc { display: none; }
+    .pj__main .cs__head { padding-right: 0; }
+    .pj__chip { position: static; height: auto; justify-content: flex-start; margin-bottom: 14px; }
+  }
+  @media (max-width: 600px) {
+    .nv { inset: 10px 10px auto; }
+    .pill--brand small, .pill--dark span { display: none; }
+    .pj__main .pts { grid-template-columns: 1fr; }
+    .sw3 { left: 10px; bottom: 10px; }
+  }
+
+  /* Scroll typography: words come into focus one by one */
+  .tw-w { display: inline-block; }
+  .tw-t:not(.tw-on) { opacity: 0; }
+  .tw-t.tw-on { animation: tw-in 1.2s cubic-bezier(.25,.6,.25,1) var(--tw, 0ms) both; animation-timing-function: linear(0, 0.0401, 0.1313, 0.2431, 0.3578, 0.4657, 0.5622, 0.6455, 0.7158, 0.774, 0.8215, 0.8599, 0.8906, 0.915, 0.9343, 0.9494, 0.9612, 0.9704, 0.9775, 0.983, 0.9872, 0.9904, 0.9929, 0.9948, 0.9963, 0.9974, 0.9982, 0.9989, 0.9994, 0.9997, 1); }
+  @keyframes tw-in { from { opacity: 0; filter: blur(clamp(5px, .21em, 16px)); translate: 0 clamp(6px, .29em, 30px); } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+  .intro p.tw mark { box-shadow: inset 0 0 0 var(--accent); }
+  .intro p.tw mark.tw-lit { box-shadow: inset 0 -.14em 0 var(--accent); transition: box-shadow .9s cubic-bezier(.2,.7,.1,1) .7s; }
+  @media print { .tw-t { opacity: 1 !important; animation: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
+</style>
+<link rel="stylesheet" href="../assets/v5.css">
+<link rel="stylesheet" href="../assets/proj.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="v5 v5p" style="--tint:#fdf0b4">
+<a class="skip" href="#overview">Skip to content</a>
+<nav class="rail" aria-label="Sections">
+<a class="rc rc--home" href="../index.html"><i class="mono" aria-hidden="true">SS</i><span><small>00</small><b>All work</b></span></a>
+<a class="rc" href="#overview" data-sec="overview" style="--c:#ff5b1f;--t:#f6f1ea"><small>01</small><b>Overview</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#brief" data-sec="brief" style="--c:#5a22e6;--t:#f6f1ea"><small>02</small><b>The brief</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#process" data-sec="process" style="--c:#0e0e0d;--t:#f6f1ea"><small>03</small><b>Research</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#idea" data-sec="idea" style="--c:#2b3cff;--t:#f6f1ea"><small>04</small><b>The idea</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#logo" data-sec="logo" style="--c:#ff2a54;--t:#f6f1ea"><small>05</small><b>Logo system</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#colour" data-sec="colour" style="--c:#f6cb00;--t:#0e0e0d"><small>06</small><b>Colour &amp; type</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#elements" data-sec="elements" style="--c:#3df06b;--t:#0e0e0d"><small>07</small><b>Visual identity</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#identity" data-sec="identity" style="--c:#ff5b1f;--t:#f6f1ea"><small>08</small><b>Atmosphere</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#world" data-sec="world" style="--c:#5a22e6;--t:#f6f1ea"><small>09</small><b>In the world</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#book" data-sec="book" style="--c:#0e0e0d;--t:#f6f1ea"><small>10</small><b>The book</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#next" data-sec="next" style="--c:#2b3cff;--t:#f6f1ea"><small>11</small><b>Next: APL</b><i class="rc__dot" aria-hidden="true"></i></a>
+</nav>
+<main class="v5m pj5">
+<div class="sec" id="overview">
+  <div class="si c-or" id="top"><div class="si__top"><span class="si__n">04</span><span class="si__k">Brand systems<br>04 / 40</span></div><h1 class="si__t si__t--sm" id="title" data-rise>Imagination Holdings</h1></div>
+  <div class="pn ov5">
+    <p class="ov5__lede" data-rise>One parent brand for two tech companies. Explorers of infinite possibilities.</p>
+    <div class="ov5__meta"><dl class="pj__kv"><div><dt>Role</dt><dd>Brand lead, with Echo Digital</dd></div><div><dt>Timeline</dt><dd>8 months</dd></div><div><dt>Scope</dt><dd>Logo, brand system, guidelines, website</dd></div><div><dt>Companies</dt><dd>9D Technologies · Imagination AI</dd></div></dl></div>
+    <div class="pn__ft"><span>(Overview)</span><span>01 / 11</span></div>
+  </div>
+  <div class="hero5"><figure class="cx__media"><img src="../../imagination-holdings/assets/conference-a.jpg" alt="Conference stage with a giant screen reading Infinite Possibilities beside the Imagination Holdings logo" width="2000" height="1204" fetchpriority="high"></figure></div>
+</div>
+<div class="sec" id="brief">
+<div class="bar c-vi"><span>You are now entering <b>The brief</b> section</span><span>02 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Two companies. One orbit.</h2></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:3"><li class="reveal"><small>01</small><b>No centre</b><p>Two ventures ran side by side, with no core behind them.</p></li><li class="reveal"><small>02</small><b>Market &amp; Imaginites</b><p>Partners, clients and investors outside. Engineers and creators inside.</p></li><li class="reveal"><small>03</small><b>One voice</b><p>A parent brand that holds both companies together and speaks as one.</p></li></ol></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(The brief)</span><span>02 / 11</span></div></section>
+</div>
+<div class="sec" id="process">
+<div class="bar c-ink"><span>You are now entering <b>Research</b> section</span><span>03 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Sketch. Build. Refine.</h2><p class="cs__sub">From the letters I and H to a planet in orbit. Four steps, start to finish.</p></div></div>
+    <div class="rows"><div class="rs reveal"><div class="rs__stage"><img class="is-on" src="../../imagination-holdings/assets/moodboard.jpg" alt="Moodboard of loop, orbit and monogram logos" loading="lazy" width="893" height="1170"><img class="" src="../../imagination-holdings/assets/sketches.jpg" alt="Pencil sketches of IH monograms and orbiting circles" loading="lazy" width="538" height="1169"><img class="" src="../../imagination-holdings/assets/construction.jpg" alt="Logo construction slides evolving the symbol" loading="lazy" width="541" height="1166"><img class="" src="../../imagination-holdings/assets/refinement.jpg" alt="Six logo options and the refined planet-and-orbit mark" loading="lazy" width="871" height="1220"></div><div class="rs__side"><ol class="rs__list"><li><button type="button" class="rs__b is-on" aria-pressed="true"><small>01</small><b>Moodboard</b><span>Loops, orbits and monograms. A look at what already lives in this space.</span></button></li><li><button type="button" class="rs__b" aria-pressed="false"><small>02</small><b>Sketches</b><span>Pages of pencil: the letters I and H, circles, orbits and planets.</span></button></li><li><button type="button" class="rs__b" aria-pressed="false"><small>03</small><b>Construction</b><span>From IH monograms to a planet held by its orbit.</span></button></li><li><button type="button" class="rs__b" aria-pressed="false"><small>04</small><b>Refinement</b><span>Six options, then one: a planet, a tilted ring and a satellite.</span></button></li></ol><div class="rs__nav"><button type="button" class="rs__p" aria-label="Previous step">←</button><span class="rs__n"><b>01</b> / 04</span><button type="button" class="rs__x" aria-label="Next step">→</button></div></div></div></div>
+  <div class="pn__ft"><span>(Research)</span><span>03 / 11</span></div></section>
+</div>
+<div class="sec" id="idea">
+<div class="bar c-bl"><span>You are now entering <b>The idea</b> section</span><span>04 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Our compass.</h2><p class="cs__sub">A planet and its orbit: separate things, held together by gravity. The same goes for the values.</p></div></div>
+    <div class="rows"><div class="cc reveal"><div class="cc__intro"><span class="mono">The compass · our values</span><p>Every orbit traces a circle: complete, unbroken, always returning. The team is guided by CIRCLE, a loop of six values. Tap a letter.</p><button type="button" class="cc__spin" aria-pressed="false">▶ Orbit through them</button></div><div class="cc__ring"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="96" class="cc__in"/><ellipse cx="200" cy="200" rx="190" ry="64" transform="rotate(-18 200 200)" class="cc__el"/></svg><button type="button" class="cc__n" style="--a:-90deg" aria-pressed="false" data-t="Creativity" data-d="Bold, boundary-breaking ideas that reimagine what is possible." aria-label="Creativity">C</button><button type="button" class="cc__n is-on" style="--a:-30deg" aria-pressed="true" data-t="Innovation" data-d="Building the future with purpose, not just novelty." aria-label="Innovation">I</button><button type="button" class="cc__n" style="--a:30deg" aria-pressed="false" data-t="Relationships &amp; Inclusivity" data-d="An open, diverse and supportive ecosystem, where difference is orchestrated, not ignored." aria-label="Relationships &amp; Inclusivity">R</button><button type="button" class="cc__n" style="--a:90deg" aria-pressed="false" data-t="Curiosity" data-d="A hunger to explore, to question, and to never stop learning." aria-label="Curiosity">C</button><button type="button" class="cc__n" style="--a:150deg" aria-pressed="false" data-t="Lifelong Growth" data-d="Everyone has potential waiting to unfold in the next turn of the circle." aria-label="Lifelong Growth">L</button><button type="button" class="cc__n" style="--a:210deg" aria-pressed="false" data-t="Excellence" data-d="A higher standard. Not just for what we build, but for how we grow." aria-label="Excellence">E</button><div class="cc__core" aria-live="polite"><b>Innovation</b><span>Building the future with purpose, not just novelty.</span></div></div></div><div class="row row--1"><figure class="m reveal" style="--ar:1.6697"><div class="m__box" style="aspect-ratio:1600 / 958"><video class="lv" src="../../imagination-holdings/assets/circle-v2.mp4" poster="../../imagination-holdings/assets/circle-v2.jpg" muted loop playsinline preload="none" aria-label="Animation: the six CIRCLE values branch out from the logo"></video></div><figcaption>The compass, animated</figcaption></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:1.7778"><div class="m__box" style="aspect-ratio:1920 / 1080"><video class="lv" src="../../imagination-holdings/assets/intro.mp4" poster="../../imagination-holdings/assets/intro-poster.jpg" muted loop playsinline preload="none" aria-label="Logo intro: orbit lines, an atom and a planet form the Imagination Holdings logo"></video></div><figcaption>Logo intro · website loader and decks</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(The idea)</span><span>04 / 11</span></div></section>
+</div>
+<div class="sec" id="logo">
+<div class="bar c-rd"><span>You are now entering <b>Logo system</b> section</span><span>05 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Built on a grid.</h2><p class="cs__sub">A central sphere, a tilted ring and a satellite node. The 18° ring implies forward motion. Three formats, two backgrounds, a few hard rules.</p></div></div>
+    <div class="rows"><div class="ll reveal" data-f="stacked" data-bg="space"><div class="ll__bar"><div class="ll__grp" role="group" aria-label="Logo format"><button type="button" aria-pressed="true" data-f="stacked">Stacked<small>A.01</small></button><button type="button" aria-pressed="false" data-f="horizontal">Horizontal<small>A.02</small></button><button type="button" aria-pressed="false" data-f="monogram">Monogram<small>A.03</small></button></div><div class="ll__grp ll__bgs" role="group" aria-label="Background"><button type="button" aria-pressed="true" data-bg="space" data-ok="1" data-note="B.01 · On Deep Space. The default." style="--c:#151515" aria-label="Deep Space"><i></i>Deep Space</button><button type="button" aria-pressed="false" data-bg="white" data-ok="1" data-note="B.02 · On Signal White." style="--c:#F6F6F6" aria-label="Signal White"><i></i>Signal White</button><button type="button" aria-pressed="false" data-bg="lime" data-ok="0" data-note="Never on Solar Lime. Accents are not backgrounds." style="--c:#96C93E" aria-label="Solar Lime"><i></i>Solar Lime</button><button type="button" aria-pressed="false" data-bg="orbit" data-ok="0" data-note="Never on Deep Orbit. Accents are not backgrounds." style="--c:#3E5BA9" aria-label="Deep Orbit"><i></i>Deep Orbit</button></div><label class="ll__cs"><input type="checkbox"> Clear space</label></div><div class="ll__stage"><div class="ll__box"><img class="ll__img is-on" data-f="stacked" src="../../imagination-holdings/assets/gl/logo-stacked.png" alt="Imagination Holdings stacked logo" width="1383" height="961"><img class="ll__img" data-f="horizontal" src="../../imagination-holdings/assets/gl/logo-horizontal.png" alt="Imagination Holdings horizontal logo" width="1553" height="268"><img class="ll__img" data-f="monogram" src="../../imagination-holdings/assets/gl/logo-monogram.png" alt="Imagination Holdings monogram logo" width="698" height="507"><span class="ll__space" aria-hidden="true"></span></div><span class="ll__x" aria-hidden="true">✕</span></div><p class="ll__note" aria-live="polite">B.01 · On Deep Space. The default.</p></div><div class="lz reveal"><div class="lz__top"><div><span class="mono">Minimum sizes</span><p>Drag to shrink the logo. Below 40px the stacked logo hands over to the monogram.</p></div><div class="lz__read"><b class="lz__px">160px</b><span class="lz__tier">Large · ≥128px digital</span></div></div><div class="lz__stage"><img class="lz__st" src="../../imagination-holdings/assets/gl/logo-stacked.png" alt="" width="1383" height="961"><img class="lz__mo" src="../../imagination-holdings/assets/gl/logo-monogram.png" alt="" width="698" height="507"></div><input class="lz__r" type="range" min="12" max="200" value="160" aria-label="Logo width in pixels"><ol class="lz__scale"><li data-min="128">Large<small>≥128px</small></li><li data-min="64">Medium<small>64px</small></li><li data-min="40">Min stacked<small>40px</small></li><li data-min="24">Monogram<small>24px</small></li></ol></div><div class="br reveal" data-x="ok"><div class="br__stage"><div class="br__logo"><img class="br__full" src="../../imagination-holdings/assets/gl/logo-stacked.png" alt="Imagination Holdings logo" width="1383" height="961"><span class="br__re" aria-hidden="true"><img src="../../imagination-holdings/assets/gl/logo-wordmark.png" alt="" width="1383" height="315"><img src="../../imagination-holdings/assets/gl/logo-monogram.png" alt="" width="698" height="507"></span><span class="br__crowd" aria-hidden="true">LAUNCH · 2026 · SUMMIT</span></div><span class="br__tag" aria-live="polite"><b>✓</b><span>The real logo. Fixed proportions, fixed angle, white on Deep Space.</span></span></div><div class="br__side"><span class="mono">The non-negotiables</span><p>Six ways to break the logo. Try each one and see the rule.</p><div class="br__fx" role="group" aria-label="Logo treatment"><button type="button" aria-pressed="true" data-x="ok" data-ok="1" data-note="The real logo. Fixed proportions, fixed angle, white on Deep Space.">As drawn</button><button type="button" aria-pressed="false" data-x="stretch" data-ok="0" data-note="Don’t stretch. Never distort the aspect ratio.">Stretch</button><button type="button" aria-pressed="false" data-x="rotate" data-ok="0" data-note="Don’t rotate. The logo has a fixed orientation.">Rotate</button><button type="button" aria-pressed="false" data-x="recolour" data-ok="0" data-note="Don’t recolour. Only Signal White or Deep Space.">Recolour</button><button type="button" aria-pressed="false" data-x="effects" data-ok="0" data-note="Don’t add effects. No gradients, shadows or glows.">Effects</button><button type="button" aria-pressed="false" data-x="crowd" data-ok="0" data-note="Don’t crowd. Respect the minimum clear space.">Crowd</button><button type="button" aria-pressed="false" data-x="recompose" data-ok="0" data-note="Don’t recompose. Never alter the relationship of the parts.">Recompose</button></div></div></div></div>
+  <div class="pn__ft"><span>(Logo system)</span><span>05 / 11</span></div></section>
+</div>
+<div class="sec" id="colour">
+<div class="bar c-ye"><span>You are now entering <b>Colour &amp; type</b> section</span><span>06 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Four colours. Clear hierarchy.</h2><p class="cs__sub">Signal White and Deep Space carry the brand. Solar Lime and Deep Orbit are accents, never more than 5% of a composition. Orbitron leads, Urbanist reads.</p></div></div>
+    <div class="rows"><div class="pl reveal"><div class="pl__sws"><button type="button" class="pl__sw" style="--c:#F6F6F6;--w:35" data-hex="#F6F6F6"><span class="pl__chip"></span><b>Signal White</b><small>#F6F6F6</small><small>RGB 249 249 249</small><small>CMYK 2 1 1 0</small><em>Primary · text</em></button><button type="button" class="pl__sw" style="--c:#151515;--w:60" data-hex="#151515"><span class="pl__chip"></span><b>Deep Space</b><small>#151515</small><small>RGB 21 21 21</small><small>CMYK 73 67 65 80</small><em>Primary · background</em></button><button type="button" class="pl__sw" style="--c:#3E5BA9;--w:2.5" data-hex="#3E5BA9"><span class="pl__chip"></span><b>Deep Orbit</b><small>#3E5BA9</small><small>RGB 62 91 169</small><small>CMYK 84 71 0 0</small><em>Accent · reference</em></button><button type="button" class="pl__sw" style="--c:#96C93E;--w:2.5" data-hex="#96C93E"><span class="pl__chip"></span><b>Solar Lime</b><small>#96C93E</small><small>RGB 150 201 62</small><small>CMYK 46 0 98 0</small><em>Accent · active</em></button></div><div class="pl__rule"><button type="button" class="pl__show" aria-pressed="false">Show the 5% rule</button><div class="pl__bar" aria-hidden="true"><i style="--c:#F6F6F6;--w:35"></i><i style="--c:#151515;--w:60"></i><i style="--c:#3E5BA9;--w:2.5"></i><i style="--c:#96C93E;--w:2.5"></i></div><p class="pl__note">Tap a colour to copy it.</p></div><p class="pl__toast" role="status" aria-live="polite"></p></div><div class="tt reveal"><div class="tt__top"><span class="mono">Type tester</span><label class="tt__in"><span>Your headline</span><input type="text" value="Explorers of infinite possibilities" maxlength="48" aria-label="Type a headline"></label></div><div class="tt__rows"><div class="tt__row"><small>H1 · Display<br>Orbitron · caps</small><p class="tt__h1">Explorers of infinite possibilities</p></div><div class="tt__row"><small>H2 · Section<br>Orbitron · caps</small><p class="tt__h2">Section heading</p></div><div class="tt__row"><small>H3 · Sub-section<br>Urbanist</small><p class="tt__h3">Sub-section heading</p></div><div class="tt__row"><small>Body<br>Urbanist Light</small><p class="tt__b">Body copy, the connective tissue. We collaborate like a squad, innovate like creators and compete only with yesterday.</p></div><div class="tt__row"><small>Caption<br>Share Tech Mono</small><p class="tt__c">LAT 33.6844° N · LON 73.0479° E · VOL 01</p></div></div></div></div>
+  <div class="pn__ft"><span>(Colour &amp; type)</span><span>06 / 11</span></div></section>
+</div>
+<div class="sec" id="elements">
+<div class="bar c-gr"><span>You are now entering <b>Visual identity</b> section</span><span>07 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Six elements. Three tiers.</h2><p class="cs__sub">Dominant elements are always there, one functional element sets the mood, and a tiny satellite node marks the point. Build a composition.</p></div></div>
+    <div class="rows"><div class="vc reveal"><div class="vc__stage"><svg viewBox="0 0 1600 900" role="img" aria-label="A composition built from the visual identity elements"><defs><filter id="vcglow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><g class="vc__l" data-l="ring"><circle cx="1180" cy="360" r="110"/><circle cx="1150" cy="380" r="210"/><circle cx="1120" cy="400" r="320"/><circle cx="1090" cy="420" r="440"/></g><g class="vc__l" data-l="ellipse"><ellipse cx="800" cy="470" rx="600" ry="170" transform="rotate(-14 800 470)"/><ellipse cx="800" cy="470" rx="440" ry="120" transform="rotate(10 800 470)"/></g><g class="vc__l vc__f" data-l="stars"></g><g class="vc__l vc__f" data-l="coords"><circle cx="1240" cy="250" r="46"/><circle cx="1240" cy="250" r="5" class="vc__fill"/><path d="M1240 180v40M1240 280v40M1170 250h40M1270 250h40"/><text x="1310" y="200">LAT 33.6844° N</text><text x="1310" y="226">LON 73.0479° E</text><text x="1310" y="252">ALT 0508 M · T+00:42</text></g><g class="vc__l vc__f" data-l="warp"></g><g class="vc__l vc__f" data-l="horizon"><path class="vc__glow" d="M-60 880 Q800 600 1660 880" filter="url(#vcglow)"/><path d="M-60 880 Q800 600 1660 880"/><path d="M800 740V560"/></g><g class="vc__l" data-l="lime"><circle cx="1352" cy="330" r="8" class="vc__lime"/></g><g class="vc__l" data-l="blue"><circle cx="262" cy="598" r="8" class="vc__blue"/></g><text class="vc__h" x="140" y="400">EXPLORERS OF</text><text class="vc__h" x="140" y="470">INFINITE POSSIBILITIES</text><text class="vc__m" x="140" y="530">IMAGINATION HOLDINGS · VOL 01 · 2026</text></svg></div><div class="vc__side"><div class="vc__grp"><span class="mono">Tier 01 · Dominant · always present</span><div class="vc__chips"><button type="button" aria-pressed="true" data-t="ring">Displaced orbit ring</button><button type="button" aria-pressed="true" data-t="ellipse">Elliptical orbit path</button></div></div><div class="vc__grp"><span class="mono">Tier 02 · Functional · one per composition</span><div class="vc__chips vc__one"><button type="button" aria-pressed="true" data-f="none">None</button><button type="button" aria-pressed="false" data-f="stars">Star field</button><button type="button" aria-pressed="false" data-f="coords">Coordinates</button><button type="button" aria-pressed="false" data-f="warp">Gravity well</button><button type="button" aria-pressed="false" data-f="horizon">Launch horizon</button></div></div><div class="vc__grp"><span class="mono">Tier 03 · Accent · the satellite node</span><div class="vc__chips"><button type="button" aria-pressed="true" data-t="lime" class="vc__ac" style="--c:#96C93E">Lime · active</button><button type="button" aria-pressed="false" data-t="blue" class="vc__ac" style="--c:#3E5BA9">Blue · reference</button></div></div><p class="vc__note" aria-live="polite">Two dominant elements set the atmosphere. Add one functional element.</p></div></div></div>
+  <div class="pn__ft"><span>(Visual identity)</span><span>07 / 11</span></div></section>
+</div>
+<div class="sec" id="identity">
+<div class="bar c-or"><span>You are now entering <b>Atmosphere</b> section</span><span>08 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Deep space. Clear hierarchy.</h2></div></div>
+    <div class="rows"><div class="row"><figure class="m reveal" style="--ar:0.7262;flex:0.7262 1 0%"><div class="m__box" style="aspect-ratio:703 / 968"><img src="../../imagination-holdings/assets/people.jpg" alt="Black and white photo of a smiling team member wearing branded headphones" loading="lazy" width="703" height="968"></div></figure><figure class="m reveal" style="--ar:0.9039;flex:0.9039 1 0%"><div class="m__box" style="aspect-ratio:649 / 718"><img src="../../imagination-holdings/assets/vr.jpg" alt="Woman in a VR headset with the Imagination Holdings mark on her headphones" loading="lazy" width="649" height="718"></div></figure><figure class="m reveal" style="--ar:0.9053;flex:0.9053 1 0%"><div class="m__box" style="aspect-ratio:650 / 718"><img src="../../imagination-holdings/assets/compass.jpg" alt="Our Compass card listing the six CIRCLE values" loading="lazy" width="650" height="718"></div></figure></div><div class="row"><figure class="m reveal" style="--ar:0.7265;flex:0.7265 1 0%"><div class="m__box" style="aspect-ratio:704 / 969"><img src="../../imagination-holdings/assets/explorers.jpg" alt="Explorers of Infinite Possibilities card with a thin orbit line and a lime dot" loading="lazy" width="704" height="969"></div></figure><figure class="m reveal" style="--ar:1.8499;flex:1.8499 1 0%"><div class="m__box" style="aspect-ratio:1356 / 733"><img src="../../imagination-holdings/assets/website.jpg" alt="Laptop showing the Imagination Holdings website hero: Explorers of Infinite Possibilities" loading="lazy" width="1356" height="733"></div></figure><figure class="m reveal" style="--ar:1.3559;flex:1.3559 1 0%"><div class="m__box" style="aspect-ratio:1600 / 1180"><img src="../../imagination-holdings/assets/brandbook-open.jpg" alt="Two Imagination Holdings softcover brand books on a light surface: one closed showing the Brand Guidelines cover, one open on the logo and colour pages" loading="lazy" width="1600" height="1180"></div><figcaption>2026 brand guidelines · 34 pages</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Atmosphere)</span><span>08 / 11</span></div></section>
+</div>
+<div class="sec" id="world">
+<div class="bar c-vi"><span>You are now entering <b>In the world</b> section</span><span>09 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>From desk to stage.</h2></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.7023"><div class="m__box" style="aspect-ratio:1704 / 1001"><img src="../../imagination-holdings/assets/stationery.jpg" alt="Stationery set: letterhead, envelope, notebook reading We Are Imaginites, mug and business cards" loading="lazy" width="1704" height="1001"></div><figcaption>Stationery</figcaption></figure></div><div class="row"><figure class="m reveal" style="--ar:1.7881;flex:1.7881 1 0%"><div class="m__box" style="aspect-ratio:1257 / 703"><img src="../../imagination-holdings/assets/cards.jpg" alt="Black and white business cards with the logo" loading="lazy" width="1257" height="703"></div></figure><figure class="m reveal" style="--ar:1.3232;flex:1.3232 1 0%"><div class="m__box" style="aspect-ratio:1257 / 950"><img src="../../imagination-holdings/assets/bottle.jpg" alt="White water bottle with the logo and an orbit line" loading="lazy" width="1257" height="950"></div></figure></div><div class="row"><figure class="m reveal" style="--ar:0.8003;flex:0.8003 1 0%"><div class="m__box" style="aspect-ratio:525 / 656"><img src="../../imagination-holdings/assets/post-1.jpg" alt="Insight post on Deep Space: a collaboration quote over a thin elliptical orbit" loading="lazy" width="525" height="656"></div><figcaption>Insight · dark</figcaption></figure><figure class="m reveal" style="--ar:0.8049;flex:0.8049 1 0%"><div class="m__box" style="aspect-ratio:528 / 656"><img src="../../imagination-holdings/assets/post-2.jpg" alt="Hiring post: We are looking for a navigator, Senior Product Designer, Karachi, with a magenta logo crop" loading="lazy" width="528" height="656"></div><figcaption>Now hiring</figcaption></figure><figure class="m reveal" style="--ar:0.8018;flex:0.8018 1 0%"><div class="m__box" style="aspect-ratio:526 / 656"><img src="../../imagination-holdings/assets/post-3.jpg" alt="Insight post on Signal White: the collaboration quote with a portrait of founder and CEO Moiz Syed" loading="lazy" width="526" height="656"></div><figcaption>Insight · founder</figcaption></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:1.7167"><div class="m__box" style="aspect-ratio:2000 / 1165"><img src="../../imagination-holdings/assets/conference-b.jpg" alt="Silhouettes in front of a huge conference screen with the Imagination Holdings logo over a planet" loading="lazy" width="2000" height="1165"></div><figcaption>Conference screens</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(In the world)</span><span>09 / 11</span></div></section>
+</div>
+<div class="sec" id="book">
+<div class="bar c-ink"><span>You are now entering <b>The book</b> section</span><span>10 / 11</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Flip the whole book.</h2><p class="cs__sub">All 34 pages of the 2026 guidelines. Use the arrows, the slider or your keyboard.</p></div></div>
+    <div class="rows"><div class="bk reveal" tabindex="0" aria-label="Brand guidelines viewer. Use the left and right arrow keys to turn pages."><div class="bk__stage"><img class="bk__pg" src="../../imagination-holdings/assets/gl/s01.jpg" alt="Page 1 of the Imagination Holdings brand guidelines" width="2112" height="1188"><button class="bk__nav bk__nav--p" type="button" aria-label="Previous page">‹</button><button class="bk__nav bk__nav--n" type="button" aria-label="Next page">›</button></div><div class="bk__bar"><span class="bk__n" aria-live="polite"><b>01</b> / 34</span><input class="bk__r" type="range" min="1" max="34" value="1" aria-label="Page"></div><div class="bk__strip"><button class="bk__t is-on" type="button" aria-label="Page 1" aria-pressed="true" data-p="1"><img src="../../imagination-holdings/assets/gl/t01.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 2" aria-pressed="false" data-p="2"><img src="../../imagination-holdings/assets/gl/t02.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 3" aria-pressed="false" data-p="3"><img src="../../imagination-holdings/assets/gl/t03.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 4" aria-pressed="false" data-p="4"><img src="../../imagination-holdings/assets/gl/t04.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 5" aria-pressed="false" data-p="5"><img src="../../imagination-holdings/assets/gl/t05.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 6" aria-pressed="false" data-p="6"><img src="../../imagination-holdings/assets/gl/t06.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 7" aria-pressed="false" data-p="7"><img src="../../imagination-holdings/assets/gl/t07.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 8" aria-pressed="false" data-p="8"><img src="../../imagination-holdings/assets/gl/t08.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 9" aria-pressed="false" data-p="9"><img src="../../imagination-holdings/assets/gl/t09.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 10" aria-pressed="false" data-p="10"><img src="../../imagination-holdings/assets/gl/t10.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 11" aria-pressed="false" data-p="11"><img src="../../imagination-holdings/assets/gl/t11.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 12" aria-pressed="false" data-p="12"><img src="../../imagination-holdings/assets/gl/t12.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 13" aria-pressed="false" data-p="13"><img src="../../imagination-holdings/assets/gl/t13.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 14" aria-pressed="false" data-p="14"><img src="../../imagination-holdings/assets/gl/t14.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 15" aria-pressed="false" data-p="15"><img src="../../imagination-holdings/assets/gl/t15.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 16" aria-pressed="false" data-p="16"><img src="../../imagination-holdings/assets/gl/t16.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 17" aria-pressed="false" data-p="17"><img src="../../imagination-holdings/assets/gl/t17.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 18" aria-pressed="false" data-p="18"><img src="../../imagination-holdings/assets/gl/t18.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 19" aria-pressed="false" data-p="19"><img src="../../imagination-holdings/assets/gl/t19.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 20" aria-pressed="false" data-p="20"><img src="../../imagination-holdings/assets/gl/t20.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 21" aria-pressed="false" data-p="21"><img src="../../imagination-holdings/assets/gl/t21.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 22" aria-pressed="false" data-p="22"><img src="../../imagination-holdings/assets/gl/t22.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 23" aria-pressed="false" data-p="23"><img src="../../imagination-holdings/assets/gl/t23.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 24" aria-pressed="false" data-p="24"><img src="../../imagination-holdings/assets/gl/t24.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 25" aria-pressed="false" data-p="25"><img src="../../imagination-holdings/assets/gl/t25.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 26" aria-pressed="false" data-p="26"><img src="../../imagination-holdings/assets/gl/t26.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 27" aria-pressed="false" data-p="27"><img src="../../imagination-holdings/assets/gl/t27.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 28" aria-pressed="false" data-p="28"><img src="../../imagination-holdings/assets/gl/t28.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 29" aria-pressed="false" data-p="29"><img src="../../imagination-holdings/assets/gl/t29.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 30" aria-pressed="false" data-p="30"><img src="../../imagination-holdings/assets/gl/t30.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 31" aria-pressed="false" data-p="31"><img src="../../imagination-holdings/assets/gl/t31.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 32" aria-pressed="false" data-p="32"><img src="../../imagination-holdings/assets/gl/t32.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 33" aria-pressed="false" data-p="33"><img src="../../imagination-holdings/assets/gl/t33.jpg" alt="" loading="lazy" width="400" height="225"></button><button class="bk__t" type="button" aria-label="Page 34" aria-pressed="false" data-p="34"><img src="../../imagination-holdings/assets/gl/t34.jpg" alt="" loading="lazy" width="400" height="225"></button></div></div></div>
+  <div class="pn__ft"><span>(The book)</span><span>10 / 11</span></div></section>
+</div>
+<section class="q5 pn pn--c c-or" aria-label="Closing thought"><p data-rise>The future is not inherited. It is imagined.</p></section>
+<section class="dl pn dl5" aria-label="What I delivered"><span class="lbl">Delivered</span><ul><li>Logo system</li><li>Brand architecture</li><li>Values system</li><li>Logo intro animation</li><li>2026 brand guidelines</li><li>Visual identity system</li><li>Stationery</li><li>Social</li><li>Event screens</li><li>Website (in progress)</li></ul></section>
+
+<div class="sec" id="next">
+<div class="bar c-bl"><span>You are now entering <b>Next project</b> section</span><span>11 / 11</span></div>
+<nav class="nx5 c-bl" aria-label="Next case study">
+  <a class="nx5__go" href="../accelerated-professional-center/index.html"><span class="nx5__k">Next case study</span><span class="nx5__t" data-rise="ch">APL</span><span class="nx5__d">A Saudi bridge between Vision 2030 and global executive education</span></a>
+  <a class='nx5__img gl' href='../accelerated-professional-center/index.html' tabindex='-1' aria-hidden='true' data-gl='img' data-src='../../accelerated-professional-center/assets/apl-courtyard.jpg' data-bg='#0e0e0d'><img src='../../accelerated-professional-center/assets/apl-courtyard.jpg' alt='' loading='lazy'><span class='gl__hint'>Hover to develop</span></a>
+  <div class="nx5__ft"><a class="nx5__prev" href="../oro-chocolate/index.html">← Previous: ORO Chocolate</a><a href="../index.html#index">All projects ↗</a></div>
+</nav>
+</div>
+<section class="sec" id="contact">
+  
+  <div class="si c-ye"><div class="si__top"><span class="si__n">Hi</span><span class="si__k avail"><i aria-hidden="true"></i>Available for full-time, remote and new projects</span></div><h2 class="si__t" data-rise="ch">Contact</h2></div>
+  <div class="pn pn--c c-ye ct5">
+    <p class="ct5__lbl" style="margin:0 0 14px;font:500 13px/1 var(--f5)">Email</p>
+    <a class="ct5__mail" href="mailto:sunil@sebastians.tv">sunil@sebastians.tv</a>
+    <div class="ct5__row">
+      <div><h3>Elsewhere</h3><p><a href="https://www.linkedin.com/in/sunil-shahzad-a7a59797/" target="_blank" rel="noopener">LinkedIn ↗</a></p><p><a href="https://www.behance.net/sunshaseb" target="_blank" rel="noopener">Behance ↗</a></p><p><a href="https://www.instagram.com/sunilsebastian/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
+      <div><h3>Work authorization</h3><p>US Employment Authorization Card (EAD)</p></div>
+      <div><h3>Also on this site</h3><p><a href="../index.html#work">Selected work</a></p><p><a href="../index.html#index">All 40 projects</a></p><p><a href="../showreel/index.html">Showreel</a></p></div>
+    </div>
+    <div class="pn__ft"><span>(Contact)</span><span>01 / 01</span></div>
+  </div>
+  <footer class="ft5">
+    <div class="ft5__nav"><span>© 2026 Sunil Sebastian</span><nav aria-label="Footer"><a href="../index.html#work">Work</a><a href="../index.html#index">Index</a><a href="../index.html#about">About</a><a href="../showreel/index.html">Showreel</a><a href="#top">Back to top ↑</a></nav></div>
+    <span class="ft5__w" aria-hidden="true">Sunil Sebastian</span>
+  </footer>
+</section>
+</main>
+<div class="sw3"><div class="sw3__menu" hidden><div class="sw3__tabs" role="tablist" aria-label="Disciplines"><button type="button" role="tab" aria-selected="true" data-cat="Brand systems">Brand systems</button><button type="button" role="tab" aria-selected="false" data-cat="Product">Product</button><button type="button" role="tab" aria-selected="false" data-cat="Artifacts">Artifacts</button><button type="button" role="tab" aria-selected="false" data-cat="Campaigns">Campaigns</button><button type="button" role="tab" aria-selected="false" data-cat="Packaging">Packaging</button><button type="button" role="tab" aria-selected="false" data-cat="Games">Games</button><button type="button" role="tab" aria-selected="false" data-cat="Experiential">Experiential</button><button type="button" role="tab" aria-selected="false" data-cat="Motion">Motion</button></div><div class="sw3__list" role="tabpanel" data-cat="Brand systems"><a href="../namma-farm/index.html"><span>Namma Farm</span><span>01</span></a><a href="../green-school/index.html"><span>Green School</span><span>02</span></a><a href="../oro-chocolate/index.html"><span>ORO Chocolate</span><span>03</span></a><a href="../imagination-holdings/index.html" aria-current="page"><span>Imagination Holdings</span><span>04</span></a><a href="../accelerated-professional-center/index.html"><span>APL</span><span>05</span></a><a href="../nrj/index.html"><span>NRJ</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Product" hidden><a href="../coca-cola-umm/index.html"><span>Coca-Cola UMM</span><span>01</span></a><a href="../al-siraat/index.html"><span>Al Siraat</span><span>02</span></a><a href="../imagination-dls/index.html"><span>Imagination DLS</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Artifacts" hidden><a href="../bit-groovebox/index.html"><span>RELAY</span><span>01</span></a><a href="../art2d2/index.html"><span>Art2D2</span><span>02</span></a><a href="../soundtrack-and-film/index.html"><span>Soundtrack &amp; film</span><span>03</span></a><a href="../isotwist/index.html"><span>Isotwist</span><span>04</span></a><a href="../gundam-build/index.html"><span>Gundam build</span><span>05</span></a><a href="../photography/index.html"><span>Photography</span><span>06</span></a><a href="../pixel-pals/index.html"><span>Pixel Pals</span><span>07</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Campaigns" hidden><a href="../sthala-ubud/index.html"><span>Sthala Ubud</span><span>01</span></a><a href="../martini-begin-desire/index.html"><span>Martini · Begin Desire</span><span>02</span></a><a href="../head-and-shoulders/index.html"><span>Head &amp; Shoulders</span><span>03</span></a><a href="../sprite/index.html"><span>Sprite</span><span>04</span></a><a href="../fanta/index.html"><span>Fanta</span><span>05</span></a><a href="../coca-cola/index.html"><span>Coca-Cola</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Packaging" hidden><a href="../king-c-gillette/index.html"><span>King C. Gillette</span><span>01</span></a><a href="../twistails/index.html"><span>Twistails</span><span>02</span></a><a href="../grey-goose/index.html"><span>Grey Goose</span><span>03</span></a><a href="../baskin-robbins/index.html"><span>Baskin Robbins</span><span>04</span></a><a href="../martini-bitter/index.html"><span>Martini Bitter</span><span>05</span></a><a href="../oro-packaging/index.html"><span>ORO Packaging</span><span>06</span></a><a href="../grey-goose-cards/index.html"><span>Grey Goose Cards</span><span>07</span></a><a href="../bombay-sapphire/index.html"><span>Bombay Sapphire</span><span>08</span></a><a href="../st-germain/index.html"><span>St-Germain</span><span>09</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Games" hidden><a href="../wallet-wars/index.html"><span>Wallet Wars</span><span>01</span></a><a href="../valorant-mobile/index.html"><span>Valorant Mobile</span><span>02</span></a><a href="../aew-rise-to-the-top/index.html"><span>AEW: Rise to the Top</span><span>03</span></a><a href="../brawl3rs/index.html"><span>Brawl3rs</span><span>04</span></a><a href="../ggi/index.html"><span>GGI</span><span>05</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Experiential" hidden><a href="../bacardi-house-party/index.html"><span>Bacardi House Party</span><span>01</span></a><a href="../grey-goose-windows/index.html"><span>Grey Goose windows</span><span>02</span></a><a href="../bombay-sapphire-pop-up/index.html"><span>Bombay Sapphire pop-up</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Motion" hidden><a href="../showreel/index.html"><span>Showreel</span><span>01</span></a></div></div><button class="sw3__btn" type="button" aria-expanded="false" aria-label="All projects, by discipline"><span><small>Brand systems</small><b>Imagination Holdings</b></span><i aria-hidden="true">≡</i></button></div>
+<script src="../assets/v5.js" defer></script>
+<script type="module" src="../assets/gl.js"></script>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Looping clips play only while on screen
+  const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  document.querySelectorAll('video.lv').forEach(v => vo.observe(v));
+})();
+</script>
+<script>(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const press = (list, on) => list.forEach(b => { const v = b === on; b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', v); });
+
+  // Research stepper
+  const rs = $('.rs');
+  if (rs) {
+    const bs = $$('.rs__b', rs), ims = $$('.rs__stage img', rs), n = $('.rs__n b', rs); let at = 0;
+    const go = k => { at = (k + bs.length) % bs.length; press(bs, bs[at]); ims.forEach((im, j) => im.classList.toggle('is-on', j === at)); n.textContent = '0' + (at + 1); };
+    bs.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    $('.rs__p', rs).addEventListener('click', () => go(at - 1)); $('.rs__x', rs).addEventListener('click', () => go(at + 1));
+  }
+
+  // CIRCLE compass
+  const cc = $('.cc');
+  if (cc) {
+    const ring = $('.cc__ring', cc), ns = $$('.cc__n', cc), core = $('.cc__core', cc), spin = $('.cc__spin', cc); let timer = null, at = 1;
+    const size = () => ring.style.setProperty('--r', (ring.clientWidth * .375) + 'px'); size(); addEventListener('resize', size);
+    const show = k => { at = k; press(ns, ns[k]); core.querySelector('b').textContent = ns[k].dataset.t; core.querySelector('span').textContent = ns[k].dataset.d; core.classList.remove('is-swap'); void core.offsetWidth; core.classList.add('is-swap'); };
+    const stop = () => { clearInterval(timer); timer = null; spin.setAttribute('aria-pressed', 'false'); spin.textContent = '▶ Orbit through them'; };
+    ns.forEach((b, k) => b.addEventListener('click', () => { stop(); show(k); }));
+    spin.addEventListener('click', () => { if (timer) return stop(); spin.setAttribute('aria-pressed', 'true'); spin.textContent = '❚❚ Pause'; show((at + 1) % ns.length); timer = setInterval(() => show((at + 1) % ns.length), 2200); });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) stop(); }).observe(cc);
+  }
+
+  // Logo lab: format, background, clear space
+  const ll = $('.ll');
+  if (ll) {
+    const fb = $$('.ll__grp:not(.ll__bgs) button', ll), bb = $$('.ll__bgs button', ll), ims = $$('.ll__img', ll), note = $('.ll__note', ll), cs = $('.ll__cs input', ll), sp = $('.ll__space', ll);
+    const ratio = { stacked: .53, horizontal: 1, monogram: 1 };
+    const fit = () => { const im = ims.find(i => i.classList.contains('is-on')); if (!im) return; const cs = Math.round(im.clientHeight * ratio[ll.dataset.f] * .5); Object.assign(sp.style, { left: im.offsetLeft + 'px', top: im.offsetTop + 'px', width: im.clientWidth + 'px', height: im.clientHeight + 'px' }); sp.style.setProperty('--cs', cs + 'px'); };
+    fb.forEach(b => b.addEventListener('click', () => { press(fb, b); ll.dataset.f = b.dataset.f; ims.forEach(i => i.classList.toggle('is-on', i.dataset.f === b.dataset.f)); requestAnimationFrame(fit); }));
+    bb.forEach(b => b.addEventListener('click', () => { press(bb, b); ll.dataset.bg = b.dataset.bg; ll.classList.toggle('is-bad', b.dataset.ok === '0'); note.textContent = b.dataset.note; }));
+    cs.addEventListener('change', () => { ll.classList.toggle('is-cs', cs.checked); fit(); });
+    addEventListener('resize', fit); requestAnimationFrame(fit);
+  }
+
+  // Minimum size slider
+  const lz = $('.lz');
+  if (lz) {
+    const r = $('.lz__r', lz), px = $('.lz__px', lz), tier = $('.lz__tier', lz), lis = $$('.lz__scale li', lz);
+    const T = [[128, 'Large · ≥128px digital'], [64, 'Medium · 64px digital'], [40, 'Min stacked · 40px digital'], [24, 'Monogram only · 24px minimum'], [0, 'Too small. Below 24px nothing reads.']];
+    const set = () => {
+      const v = +r.value, k = T.findIndex(([m]) => v >= m);
+      lz.style.setProperty('--w', v + 'px'); px.textContent = v + 'px'; tier.textContent = T[k][1];
+      lz.classList.toggle('is-mono', v < 40); lz.classList.toggle('is-tiny', v < 24);
+      lis.forEach((li, j) => li.classList.toggle('is-on', j === k));
+    };
+    r.addEventListener('input', set); set();
+  }
+
+  // Break the rules
+  const br = $('.br');
+  if (br) {
+    const bs = $$('.br__fx button', br), tag = $('.br__tag', br);
+    bs.forEach(b => b.addEventListener('click', () => {
+      press(bs, b); const ok = b.dataset.ok === '1'; br.dataset.x = b.dataset.x;
+      br.classList.remove('is-bad'); void br.offsetWidth; br.classList.toggle('is-bad', !ok);
+      tag.querySelector('b').textContent = ok ? '✓' : '✕'; tag.querySelector('span').textContent = b.dataset.note;
+    }));
+  }
+
+  // Palette: copy colours, show the 5% rule
+  const pl = $('.pl');
+  if (pl) {
+    const toast = $('.pl__toast', pl), show = $('.pl__show', pl), note = $('.pl__note', pl); let t;
+    const say = s => { toast.textContent = s; toast.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('is-on'), 1600); };
+    $$('.pl__sw', pl).forEach(b => b.addEventListener('click', () => { const h = b.dataset.hex; (navigator.clipboard ? navigator.clipboard.writeText(h) : Promise.reject()).then(() => say(h + ' copied'), () => say(h)); }));
+    show.addEventListener('click', () => {
+      const on = !pl.classList.contains('is-rule'); pl.classList.toggle('is-rule', on); show.setAttribute('aria-pressed', on);
+      show.textContent = on ? 'Hide the 5% rule' : 'Show the 5% rule';
+      note.textContent = on ? 'Deep Space and Signal White carry about 95%. Lime and Orbit share the last 5%, as small nodes and hover states only.' : 'Tap a colour to copy it.';
+    });
+  }
+
+  // Type tester
+  const tt = $('.tt');
+  if (tt) { const i = $('.tt__in input', tt), h = $('.tt__h1', tt); i.addEventListener('input', () => { h.textContent = i.value.trim() || 'Explorers of infinite possibilities'; }); }
+
+  // Visual identity composer
+  const vc = $('.vc');
+  if (vc) {
+    const NS = 'http://www.w3.org/2000/svg', L = n => $(`.vc__l[data-l="${n}"]`, vc), note = $('.vc__note', vc);
+    // Star field: sparse, irregular, asymmetric clusters (seeded so it never changes)
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 70; k++) { const c = document.createElementNS(NS, 'circle'); const cl = rnd() < .55; c.setAttribute('cx', (cl ? 900 + rnd() * 650 : rnd() * 1600).toFixed(0)); c.setAttribute('cy', (cl ? rnd() * 380 : rnd() * 900).toFixed(0)); c.setAttribute('r', (rnd() * 1.8 + .6).toFixed(1)); c.setAttribute('opacity', (rnd() * .6 + .25).toFixed(2)); L('stars').appendChild(c); }
+    // Gravity well: grid lines that bend toward a central pull
+    const W = L('warp'), cx = 1150, cy = 420, pull = (x, y) => { const dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy), f = 15 * Math.exp(-d / 260) * 6; return [x + dx / d * f, y + dy / d * f]; };
+    const line = pts => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + pts.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L')); W.appendChild(p); };
+    for (let x = 0; x <= 1600; x += 80) { const pts = []; for (let y = 0; y <= 900; y += 30) pts.push(pull(x, y)); line(pts); }
+    for (let y = 0; y <= 900; y += 80) { const pts = []; for (let x = 0; x <= 1600; x += 30) pts.push(pull(x, y)); line(pts); }
+
+    const tog = $$('.vc__chips button[data-t]', vc), one = $$('.vc__one button', vc);
+    const NOTE = { none: 'Two dominant elements set the atmosphere. Add one functional element.', stars: 'Star field: sparse, irregular dots. Background only.', coords: 'Coordinate notation: a targeting reticle with telemetry, in mono type.', warp: 'Gravity well: a grid that bends toward a central pull. Max 14% opacity.', horizon: 'Launch horizon: always a curve, with a blue glow at the line only.' };
+    const sync = () => { tog.forEach(b => L(b.dataset.t).classList.toggle('is-on', b.getAttribute('aria-pressed') === 'true')); };
+    tog.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); sync();
+      const dom = tog.filter(x => ['ring', 'ellipse'].includes(x.dataset.t) && x.getAttribute('aria-pressed') === 'false').length;
+      note.classList.toggle('is-warn', dom > 0); if (dom) note.textContent = 'Dominant elements are always present when there is a background. Switch it back on.';
+      else if (['lime', 'blue'].includes(b.dataset.t)) note.textContent = 'Satellite nodes: 4–8px, one of each at most. Lime is active, blue is a fixed reference.';
+    }));
+    let cur = 'none';
+    one.forEach(b => b.addEventListener('click', () => {
+      const prev = cur; cur = b.dataset.f; press(one, b);
+      $$('.vc__f', vc).forEach(g => g.classList.toggle('is-on', g.dataset.l === cur));
+      const swapped = prev !== 'none' && cur !== 'none' && prev !== cur;
+      note.classList.toggle('is-warn', swapped);
+      note.textContent = (swapped ? 'Swapped. One functional element per composition, never two. ' : '') + NOTE[cur];
+    }));
+    sync();
+  }
+
+  // The book
+  const bk = $('.bk');
+  if (bk) {
+    const pg = $('.bk__pg', bk), r = $('.bk__r', bk), num = $('.bk__n b', bk), prev = $('.bk__nav--p', bk), next = $('.bk__nav--n', bk), ts = $$('.bk__t', bk), strip = $('.bk__strip', bk);
+    const N = ts.length, base = pg.src.replace(/s\d+\.jpg$/, ''); let at = 1;
+    const go = (p, dir) => {
+      p = Math.max(1, Math.min(N, p)); if (p === at) return; const d = String(p).padStart(2, '0'); at = p;
+      pg.style.setProperty('--dx', (dir || 1) * -24 + 'px'); pg.classList.add('is-out');
+      const im = new Image(); im.src = base + 's' + d + '.jpg';
+      const swap = () => { pg.src = im.src; pg.alt = 'Page ' + p + ' of the Imagination Holdings brand guidelines'; pg.style.setProperty('--dx', (dir || 1) * 24 + 'px'); requestAnimationFrame(() => requestAnimationFrame(() => pg.classList.remove('is-out'))); };
+      (im.decode ? im.decode() : Promise.resolve()).then(swap, swap);
+      num.textContent = d; r.value = p; prev.disabled = p === 1; next.disabled = p === N;
+      ts.forEach((t, k) => { t.classList.toggle('is-on', k === p - 1); t.setAttribute('aria-pressed', k === p - 1); });
+      const t = ts[p - 1]; strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
+      if (p < N) new Image().src = base + 's' + String(p + 1).padStart(2, '0') + '.jpg';
+    };
+    prev.disabled = true;
+    prev.addEventListener('click', () => go(at - 1, -1)); next.addEventListener('click', () => go(at + 1, 1));
+    r.addEventListener('input', () => go(+r.value, +r.value > at ? 1 : -1));
+    ts.forEach((t, k) => t.addEventListener('click', () => go(k + 1, k + 1 > at ? 1 : -1)));
+    bk.addEventListener('keydown', e => { if (e.target === r) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1, 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1, -1); } });
+    let sx = null; const st = $('.bk__stage', bk);
+    st.addEventListener('pointerdown', e => { sx = e.clientX; });
+    st.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+  }
+})();
+</script>
+<script>(() => {
+  // Section list in the sticky column follows the scroll
+  const links = [...document.querySelectorAll('.pj__toc a')], secs = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    let on = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) on = k; });
+    links.forEach((a, k) => a.classList.toggle('is-on', k === on));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  // Project switcher
+  const btn = document.querySelector('.sw3__btn'), menu = document.querySelector('.sw3__menu');
+  btn.addEventListener('click', () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', !menu.hidden); });
+  // Discipline tabs inside the switcher
+  const tabs = [...menu.querySelectorAll('.sw3__tabs button')], lists = [...menu.querySelectorAll('.sw3__list')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    lists.forEach(l => l.hidden = l.dataset.cat !== t.dataset.cat);
+  }));
+  addEventListener('click', e => { if (!e.target.closest('.sw3')) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  // The switcher steps aside once the contact section is on screen
+  const sw = document.querySelector('.sw3'), ct = document.getElementById('contact') || document.querySelector('footer');
+  if (ct) new IntersectionObserver(([e]) => { sw.classList.toggle('is-off', e.isIntersecting); if (e.isIntersecting) menu.hidden = true; }).observe(ct);
+})();</script>
+<script>(() => {
+  // Phones: some browsers (iOS Low Power Mode, data saver) refuse to start muted videos on their own.
+  // The first tap anywhere, or a pause in scrolling, starts every looping video that is on screen.
+  const SEL = 'video.lv, video.ft__vid, .hv__slide.is-on video, .it-hero video, video.a2__v';
+  const onScreen = v => { const r = v.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  const kick = () => document.querySelectorAll(SEL).forEach(v => { if (v.paused && v.muted && onScreen(v)) { v.preload = 'auto'; v.play().catch(() => {}); } });
+  ['touchend', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
+  let to; addEventListener('scroll', () => { clearTimeout(to); to = setTimeout(kick, 300); }, { passive: true });
+})();</script>
+</body>
+</html>

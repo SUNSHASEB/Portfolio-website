@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NRJ — Sunil Sebastian</title>
+<meta name="description" content="NRJ by Sunil Sebastian. A premium energy drink identity and packaging system inspired by the battery: power through clarity, not chaos.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f1ebe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f1ec; --paper-2: #e9e6df; --ink: #111110; --muted: #75736d; --line: rgba(17,17,16,.14);
+    --night: #0f0f0e; --night-line: rgba(255,255,255,.14); --accent: #f6cb00;
+    --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(16px, 2.6vw, 40px); --ease: cubic-bezier(.2,.7,.1,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: 0 var(--gutter); }
+  .lbl { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* Header */
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); color: #fff; transition: background .35s, color .35s, border-color .35s; border-bottom: 1px solid transparent; }
+  .hd.is-solid { background: rgba(243,241,236,.92); backdrop-filter: blur(10px); color: var(--ink); border-bottom-color: var(--line); }
+  .hd__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .hd__brand img { width: 26px; height: 26px; }
+  .hd nav { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+  .hd nav a { position: relative; }
+  .hd nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .hd nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Contact band */
+  .ct { background: var(--night); color: #f3f1ec; padding: clamp(80px, 11vw, 160px) var(--gutter) clamp(60px, 8vw, 110px); }
+  .ct .lbl { color: rgba(243,241,236,.6); }
+  .ct h2 { margin: 18px 0 clamp(36px, 5vw, 64px); font-size: clamp(44px, 7.6vw, 128px); line-height: .96; font-weight: 400; letter-spacing: -.05em; max-width: 13ch; }
+  .ct h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .ct__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--night-line); padding-top: 22px; }
+  .ct__row a, .ct__row p { margin: 6px 0 0; font-size: clamp(16px, 1.3vw, 19px); }
+  .ct__mail { font-size: clamp(22px, 2.4vw, 34px) !important; letter-spacing: -.03em; border-bottom: 1px solid currentColor; }
+  .ct__mail:hover { color: var(--accent); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; box-shadow: 0 0 0 4px rgba(246,203,0,.18); }
+
+  /* Footer */
+  .ft-wrap { background: var(--night); color: rgba(243,241,236,.7); padding: 0 var(--gutter) 18px; overflow: hidden; }
+  .ft-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; border-top: 1px solid var(--night-line); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .ft-nav nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .ft-nav a:hover { color: #fff; }
+  .wordmark { display: block; color: #f3f1ec; font-size: clamp(54px, 15.2vw, 260px); font-weight: 500; letter-spacing: -.065em; line-height: .8; white-space: nowrap; margin: 10px 0 0 -.04em; }
+
+
+  .hd { color: var(--ink); background: rgba(243,241,236,.92); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+  .cx { padding: clamp(110px, 14vw, 200px) var(--gutter) clamp(28px, 4vw, 56px); }
+  .cx__k { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); }
+  .cx h1 { margin: clamp(18px, 2.4vw, 32px) 0 clamp(28px, 4vw, 64px); font-size: clamp(52px, 11vw, 200px); line-height: .88; font-weight: 500; letter-spacing: -.06em; }
+  .cx__info { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); border-top: 1px solid var(--ink); padding-top: 20px; }
+  .cx__lede { margin: 0; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.18; letter-spacing: -.03em; max-width: 26ch; }
+  .cx__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px var(--gutter); margin: 0; }
+  .cx__meta dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .cx__meta dd { margin: 4px 0 0; font-size: 16px; }
+  .cx__stats { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gutter); }
+  .cx__stats li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .cx__stats b { display: block; font-size: clamp(36px, 4.6vw, 76px); font-weight: 400; letter-spacing: -.05em; line-height: 1; }
+  .cx__stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .cx__media { margin: 0; }
+  .cx__media img, .cx__media video { display: block; width: 100%; height: auto; background: #000; }
+  .cx__media .wx { margin: 0; }
+
+  .cs { padding: clamp(80px, 10vw, 160px) var(--gutter) 0; }
+  .cs__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter); border-top: 1px solid var(--line); padding-top: 18px; }
+  .cs__lbl { display: flex; gap: 12px; color: var(--muted); }
+  .cs__lbl b { color: var(--ink); font-weight: 500; }
+  .cs h2 { margin: 0; font-size: clamp(32px, 4.4vw, 72px); line-height: 1.02; font-weight: 400; letter-spacing: -.045em; max-width: 18ch; }
+  .cs__sub { margin: 22px 0 0; font-size: clamp(17px, 1.35vw, 20px); color: #3d3c39; max-width: 52ch; }
+  .cs__ql { margin: clamp(32px, 4vw, 56px) 0 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 300; font-style: italic; max-width: 30ch; }
+  .cs__chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs__chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .pts { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0 var(--gutter); }
+  .pts li { border-top: 1px solid var(--ink); padding: 14px 0 6px; }
+  .pts small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pts b { display: block; margin: 8px 0 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.02em; }
+  .pts p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cs__body { margin-left: calc((100% - var(--gutter) * 3) / 4 + var(--gutter)); }
+
+  .rows { display: grid; gap: clamp(10px, 1.4vw, 22px); margin-top: clamp(36px, 5vw, 72px); }
+  .row { display: flex; gap: clamp(10px, 1.4vw, 22px); align-items: flex-start; }
+  .row--1 .m, .row--solo .m { flex: 1; }
+  .row--solo .m { max-width: min(100%, 72svh * var(--ar, 1)); }
+  .row--solo { justify-content: center; }
+  .m { margin: 0; min-width: 0; }
+  .m__box { overflow: hidden; background: var(--paper-2); }
+  .m__box img, .m__box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .m--contain .m__box { background: var(--paper-2); }
+  .m--contain .m__box img { object-fit: contain; padding: 8%; }
+  .m--dark .m__box { background: #1c1c1a; }
+  .m--tall { max-width: 760px; margin: 0 auto; width: 100%; }
+  .m--tall .m__box { height: min(80svh, 860px); overflow-y: auto; overscroll-behavior: contain; }
+  .m--tall .m__box img { height: auto; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+  .tiles .m__box { aspect-ratio: 1 !important; }
+  .tiles .m figcaption { display: none; }
+  .m figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .wx { min-width: 0; }
+  .wx--dark { background: #0f0f0e; color: #f3f1ec; padding: clamp(18px, 3vw, 44px); font-family: var(--font); }
+  .wx--dark :is(h3, b) { font-family: var(--font); }
+
+  .sws { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); }
+  .sw { aspect-ratio: 4 / 3; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; }
+  .sw small { opacity: .7; font-variant-numeric: tabular-nums; }
+
+  .quote { padding: clamp(110px, 14vw, 220px) var(--gutter); }
+  .quote p { margin: 0 auto; max-width: 16ch; text-align: center; font-size: clamp(36px, 6vw, 104px); line-height: 1; letter-spacing: -.05em; font-weight: 300; }
+  .dl { padding: 0 var(--gutter) clamp(60px, 8vw, 110px); }
+  .dl ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+  .nx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); }
+  .nx a { display: block; }
+  .nx__t { display: block; margin: 12px 0 8px; font-size: clamp(40px, 6.8vw, 116px); line-height: .92; font-weight: 500; letter-spacing: -.055em; transition: color .3s; }
+  .nx a:hover .nx__t { color: var(--muted); }
+  .nx__d { color: var(--muted); }
+  .nx__img { overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper-2); }
+  .nx__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .nx a:hover .nx__img img { transform: scale(1.035); }
+  .nx__back { display: inline-block; margin-top: 26px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .cx__info, .cs__head, .nx { grid-template-columns: 1fr; }
+    .cs__body { margin-left: 0; }
+    .pts { grid-template-columns: 1fr; }
+    .cx__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sws { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .ct__row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hd nav a:not(.hd__mail) { display: none; }
+    .cx__meta { grid-template-columns: 1fr 1fr; }
+    .row { flex-direction: column; }
+    .row .m { flex: none !important; width: 100%; max-width: none !important; }
+    .sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sw { aspect-ratio: 2 / 1; }
+    .tiles { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .wx--dark { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  .w-cap { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+
+  /* Rounded visual cards, one radius across the site */
+  :root { --card-r: 16px; }
+  .cx__media { margin: 0 var(--gutter); }
+  .cx__media, .m__box, .sx__stage, .nx__img, .cmp, .web, .ba, .build, .wx--dark, .sws, .yt { border-radius: var(--card-r); overflow: hidden; isolation: isolate; }
+  /* Contact: availability and details, without the headline */
+  .ct { padding-top: clamp(56px, 7vw, 100px); }
+  .ct > .lbl + .ct__row { margin-top: clamp(24px, 3vw, 40px); }
+
+  /* Logo exploration: sketches draw in, then narrow to the two final directions */
+  .lx { flex: 1 1 100%; position: relative; display: grid; gap: clamp(12px, 1.6vw, 20px); }
+  .lx__sheet { border-radius: var(--card-r, 16px); padding: clamp(16px, 2.2vw, 30px); background-color: #f8f6f0; background-image: linear-gradient(#e9e5da 1px, transparent 1px), linear-gradient(90deg, #e9e5da 1px, transparent 1px); background-size: 22px 22px; }
+  .lx__top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: clamp(10px, 1.4vw, 18px); }
+  .lx__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+  .lx__s { position: relative; background: rgba(255,255,255,.72); border: 1px solid #e6e1d4; border-radius: 10px; padding: 6px 6px 8px; transition: opacity .6s var(--ease), filter .6s var(--ease); }
+  .lx__s svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .lx__s path { fill: none; stroke: #2a2a2a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .lx__s path.lx__hl { stroke: var(--yellow); stroke-width: 5; opacity: .75; }
+  .lx__s.is-b path.lx__hl { stroke: var(--red); stroke-width: 2.4; opacity: .8; }
+  .lx__s span { display: block; margin-top: 2px; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--muted); }
+  .lx__s em { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 10px/1 var(--mono); font-style: normal; background: var(--ink); color: #fff; opacity: 0; transform: scale(.4); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .lx__to { margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .lx__to::before, .lx__to::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .lx__final { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 20px); }
+  .lx__opt { margin: 0; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .lx__opt.is-b { transition-delay: .15s; }
+  .lx__img { aspect-ratio: 7 / 10; border-radius: var(--card-r, 16px); overflow: hidden; background: #111; }
+  .lx__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lx__opt figcaption { padding-top: 10px; display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+  .lx__opt figcaption b { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; color: var(--ink); }
+  .lx__opt figcaption b em { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 10px/1 var(--mono); font-style: normal; background: var(--ink); color: #fff; }
+  .lx__opt figcaption i { justify-self: start; margin-top: 4px; font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--yellow); color: #111; }
+  .lx__replay { font: 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+  .lx__replay:hover { color: var(--ink); }
+  .lx.is-play .lx__s path { animation: lxDraw 1s var(--ease) forwards; animation-delay: var(--d, 0s); }
+  .lx.is-play .lx__s path.lx__hl { animation: lxDraw .7s var(--ease) 2.5s forwards; }
+  .lx.is-play .lx__s:not(.is-a):not(.is-b) { animation: lxFade .6s var(--ease) 2.4s forwards; }
+  .lx.is-play .lx__s em { opacity: 1; transform: none; transition-delay: 2.7s; }
+  .lx.is-play .lx__opt { opacity: 1; transform: none; transition-delay: 3s; }
+  .lx.is-play .lx__opt.is-b { transition-delay: 3.15s; }
+  @keyframes lxDraw { to { stroke-dashoffset: 0; } }
+  @keyframes lxFade { to { opacity: .38; filter: grayscale(1); } }
+    @media (max-width: 560px) { .lx__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .lx__s path { stroke-dashoffset: 0; } .lx__s:not(.is-a):not(.is-b) { opacity: .38; filter: grayscale(1); } .lx__s em, .lx__opt { opacity: 1; transform: none; } .lx__replay { display: none; } }
+
+  /* V3 case study: sticky info on the left, the work on the right */
+  :root { --bg: var(--paper); --red: #df0c01; --yellow: #f6cb00; --mono: "Geist Mono", ui-monospace, Menlo, monospace; --tint: #fdf0b4; }
+  body { background: var(--bg); }
+  .hd + .pj { padding-top: 96px; }
+  .k { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; }
+  .k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+  .pj { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 64px); padding: 92px var(--gutter) 0; }
+  .pj__stick { position: sticky; top: 84px; max-height: calc(100svh - 100px); overflow-y: auto; scrollbar-width: none; padding-bottom: 90px; }
+  .pj__stick::-webkit-scrollbar { display: none; }
+  .pj__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pj__name, .pj__cat { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: -.01em; }
+  .pj__name { background: var(--tint); }
+  .pj__name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .pj__cat { background: #fff; box-shadow: 0 0 0 1px var(--line); font-weight: 400; }
+  .pj__lede { margin: 22px 0 26px; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.12; font-weight: 500; letter-spacing: -.035em; }
+  .pj__kv { margin: 0; border-top: 1px solid var(--ink); }
+  .pj__kv div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__kv dt { flex: none; color: var(--muted); }
+  .pj__kv dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; line-height: 1.45; }
+  .pj__kv a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .pj__kv a:hover { color: var(--red); }
+  .pj__stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pj__stats li { padding: 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .pj__stats b { display: block; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; letter-spacing: -.03em; }
+  .pj__stats span { font-size: 13px; color: var(--muted); }
+  .pj__toc { margin-top: 26px; display: grid; }
+  .pj__toc a { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: color .2s; }
+  .pj__toc a small { font-size: 11px; width: 18px; }
+  .pj__toc a::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--red); opacity: 0; transition: opacity .2s; }
+  .pj__toc a:hover, .pj__toc a.is-on { color: var(--ink); }
+  .pj__toc a.is-on::after { opacity: 1; }
+  .pj__main { min-width: 0; padding-bottom: clamp(60px, 8vw, 120px); }
+  .pj__main .cx__media { margin: 0; }
+  .pj__main .cs { position: relative; padding: clamp(64px, 8vw, 120px) 0 0; }
+  .pj__chip { position: sticky; top: 84px; z-index: 5; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+  .pj__chip span { pointer-events: auto; display: inline-flex; align-items: center; line-height: 1.2; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__main .cs__head { display: block; border-top: 0; padding: 0 clamp(120px, 16vw, 260px) 0 0; }
+  .pj__main .cs h2 { font-size: clamp(30px, 3.2vw, 52px); max-width: 20ch; }
+  .pj__main .cs__sub { max-width: 52ch; }
+  .pj__main .cs__body { margin-left: 0; }
+  .pj__main .pts { grid-template-columns: repeat(min(var(--n, 3), 3), minmax(0, 1fr)); }
+  .pj__main .quote { padding: clamp(90px, 11vw, 170px) 0; }
+  .pj__main .dl, .pj__main .nx { padding-left: 0; padding-right: 0; }
+  .pj__main .nx { padding-bottom: 0; }
+
+  /* Project switcher, bottom left */
+  .sw3 { position: fixed; left: var(--gutter); bottom: 16px; z-index: 30; transition: opacity .3s, transform .3s; }
+  .sw3.is-off { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .sw3__btn { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 22px; padding: 10px 12px 10px 14px; border-radius: 12px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line), 0 10px 30px -14px rgba(0,0,0,.35); font: inherit; text-align: left; color: var(--ink); }
+  .sw3__btn small { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .sw3__btn small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .sw3__btn b { display: block; margin-top: 2px; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .sw3__btn i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--bg); font-style: normal; }
+  .sw3__menu { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(360px, calc(100vw - 20px)); max-height: min(72svh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(0,0,0,.4); }
+  .sw3__menu[hidden] { display: none; }
+  .sw3__menu a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 9px; font-family: var(--mono); font-size: 13px; }
+  .sw3__menu a:hover, .sw3__menu a[aria-current] { background: var(--tint); }
+  .sw3__tabs { position: sticky; top: -6px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; margin: -6px -6px 6px; padding: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+  .sw3__tabs button { appearance: none; border: 0; cursor: pointer; padding: 6px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-family: var(--mono); font-size: 12px; transition: background .2s, color .2s; }
+  .sw3__tabs button:hover { color: var(--ink); }
+  .sw3__tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .sw3__tabs button:focus-visible, .sw3__menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .sw3__list[hidden] { display: none; }
+
+  @media (max-width: 900px) { .nv .hide-m { display: none; } }
+  @media (max-width: 1000px) {
+    .pj { grid-template-columns: 1fr; padding-top: 84px; }
+    .pj__stick { position: static; max-height: none; overflow: visible; padding-bottom: 8px; }
+    .pj__toc { display: none; }
+    .pj__main .cs__head { padding-right: 0; }
+    .pj__chip { position: static; height: auto; justify-content: flex-start; margin-bottom: 14px; }
+  }
+  @media (max-width: 600px) {
+    .nv { inset: 10px 10px auto; }
+    .pill--brand small, .pill--dark span { display: none; }
+    .pj__main .pts { grid-template-columns: 1fr; }
+    .sw3 { left: 10px; bottom: 10px; }
+  }
+
+  /* Scroll typography: words come into focus one by one */
+  .tw-w { display: inline-block; }
+  .tw-t:not(.tw-on) { opacity: 0; }
+  .tw-t.tw-on { animation: tw-in 1.2s cubic-bezier(.25,.6,.25,1) var(--tw, 0ms) both; animation-timing-function: linear(0, 0.0401, 0.1313, 0.2431, 0.3578, 0.4657, 0.5622, 0.6455, 0.7158, 0.774, 0.8215, 0.8599, 0.8906, 0.915, 0.9343, 0.9494, 0.9612, 0.9704, 0.9775, 0.983, 0.9872, 0.9904, 0.9929, 0.9948, 0.9963, 0.9974, 0.9982, 0.9989, 0.9994, 0.9997, 1); }
+  @keyframes tw-in { from { opacity: 0; filter: blur(clamp(5px, .21em, 16px)); translate: 0 clamp(6px, .29em, 30px); } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+  .intro p.tw mark { box-shadow: inset 0 0 0 var(--accent); }
+  .intro p.tw mark.tw-lit { box-shadow: inset 0 -.14em 0 var(--accent); transition: box-shadow .9s cubic-bezier(.2,.7,.1,1) .7s; }
+  @media print { .tw-t { opacity: 1 !important; animation: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
+</style>
+<link rel="stylesheet" href="../assets/v5.css">
+<link rel="stylesheet" href="../assets/proj.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="v5 v5p" style="--tint:#fdf0b4">
+<a class="skip" href="#overview">Skip to content</a>
+<nav class="rail" aria-label="Sections">
+<a class="rc rc--home" href="../index.html"><i class="mono" aria-hidden="true">SS</i><span><small>00</small><b>All work</b></span></a>
+<a class="rc" href="#overview" data-sec="overview" style="--c:#ff5b1f;--t:#f6f1ea"><small>01</small><b>Overview</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#brief" data-sec="brief" style="--c:#5a22e6;--t:#f6f1ea"><small>02</small><b>The brief</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#research" data-sec="research" style="--c:#0e0e0d;--t:#f6f1ea"><small>03</small><b>Research</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#concept" data-sec="concept" style="--c:#2b3cff;--t:#f6f1ea"><small>04</small><b>The concept</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#logo" data-sec="logo" style="--c:#ff2a54;--t:#f6f1ea"><small>05</small><b>Logo system</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#packaging" data-sec="packaging" style="--c:#f6cb00;--t:#0e0e0d"><small>06</small><b>Packaging</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#range" data-sec="range" style="--c:#3df06b;--t:#0e0e0d"><small>07</small><b>Flavours &amp; SKUs</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#retail" data-sec="retail" style="--c:#ff5b1f;--t:#f6f1ea"><small>08</small><b>At retail</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#visualisation" data-sec="visualisation" style="--c:#5a22e6;--t:#f6f1ea"><small>09</small><b>Visualisation</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#next" data-sec="next" style="--c:#0e0e0d;--t:#f6f1ea"><small>10</small><b>Next: Coca-Cola UMM</b><i class="rc__dot" aria-hidden="true"></i></a>
+</nav>
+<main class="v5m pj5">
+<div class="sec" id="overview">
+  <div class="si c-or" id="top"><div class="si__top"><span class="si__n">06</span><span class="si__k">Brand systems<br>06 / 40</span></div><h1 class="si__t si__t--sm" id="title" data-rise>NRJ</h1></div>
+  <div class="pn ov5">
+    <p class="ov5__lede" data-rise>A premium energy drink built on “pure potential”: power, clarity and modern performance, without the category’s visual noise.</p>
+    <div class="ov5__meta"><dl class="pj__kv"><div><dt>Product</dt><dd>NRJ Energy Drink (concept)</dd></div><div><dt>Role</dt><dd>Lead brand designer &amp; visualiser</dd></div><div><dt>Year</dt><dd>2022</dd></div><div><dt>Services</dt><dd>Logo, brand identity, packaging</dd></div></dl></div>
+    <div class="pn__ft"><span>(Overview)</span><span>01 / 10</span></div>
+  </div>
+  <div class="hero5"><figure class="cx__media"><video class="lv" src="../../nrj/assets/film.mp4" poster="../../nrj/assets/film.jpg" muted loop playsinline preload="auto" autoplay aria-label="NRJ film: a black and green NRJ can bursts out of a block of ice and glows on a dark, wet floor"></video></figure></div>
+</div>
+<div class="sec" id="brief">
+<div class="bar c-vi"><span>You are now entering <b>The brief</b> section</span><span>02 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Energy, without the noise.</h2></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:3"><li class="reveal"><small>01</small><b>Stand apart</b><p>A premium, minimal identity in a loud, aggressive category.</p></li><li class="reveal"><small>02</small><b>One clear idea</b><p>A concept-led system, not decoration.</p></li><li class="reveal"><small>03</small><b>Built to scale</b><p>Room for many flavours and future SKUs.</p></li></ol></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(The brief)</span><span>02 / 10</span></div></section>
+</div>
+<div class="sec" id="research">
+<div class="bar c-ink"><span>You are now entering <b>Research</b> section</span><span>03 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Break the category pattern.</h2><p class="cs__sub">Most energy drinks lean on the same cues. NRJ speaks to a more design-conscious, premium buyer.</p></div></div>
+    <div class="cs__body"><ul class="cs__chips reveal"><li>Metallic gradients</li><li>Explosive graphics</li><li>High-contrast textures</li><li>Hyper-masculine cues</li></ul></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(Research)</span><span>03 / 10</span></div></section>
+</div>
+<div class="sec" id="concept">
+<div class="bar c-bl"><span>You are now entering <b>The concept</b> section</span><span>04 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Inspired by the battery.</h2><p class="cs__sub">The universal symbol of stored power. Its polarity, positive and negative, shapes the logo, the layout and the packaging.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.7873"><div class="m__box" style="aspect-ratio:2000 / 1119"><img src="../../nrj/assets/pattern.jpg" alt="Rows of black NRJ cans with green polarity marks on a bright green background" loading="lazy" width="2000" height="1119"></div><figcaption>Stored power</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(The concept)</span><span>04 / 10</span></div></section>
+</div>
+<div class="sec" id="logo">
+<div class="bar c-rd"><span>You are now entering <b>Logo system</b> section</span><span>05 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Charged and directional.</h2><p class="cs__sub">A mark you can recognise at a glance, from the can to the shelf.</p></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:3"><li class="reveal"><small>01</small><b>Polarity</b><p>Plus and minus symbols, straight from the battery.</p></li><li class="reveal"><small>02</small><b>Geometry</b><p>Minimal, geometric forms.</p></li><li class="reveal"><small>03</small><b>Type</b><p>A clean, modern typographic structure.</p></li></ol></div>
+    
+    
+    <div class="rows"><div class="row row--1"><div class="lx reveal" role="group" aria-label="Logo exploration: eight sketched ideas narrow to two final directions, Polarity and Momentum">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lxRough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
+      <div class="lx__sheet"><div class="lx__top"><span>Sketchbook · 8 ideas</span><button class="lx__replay" type="button">Replay</button></div><ol class="lx__grid"><li class="lx__s is-a"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path class="lx__hl" pathLength="1" d="M60,10 C104,8 116,30 112,52 C108,80 30,84 12,66 C-2,50 10,14 56,12"/><path pathLength="1" style="--d:0.00s" d="M18,26 h78 a4,4 0 0 1 4,4 v30 a4,4 0 0 1 -4,4 h-78 a4,4 0 0 1 -4,-4 v-30 a4,4 0 0 1 4,-4 z"/><path pathLength="1" style="--d:0.07s" d="M100,38 h6 v14 h-6"/><path pathLength="1" style="--d:0.14s" d="M30,57 L30,33 L43,57 L43,33"/><path pathLength="1" style="--d:0.21s" d="M50,57 L50,33 L58.1,33 Q63,33 63,39.2 Q63,45.5 58.1,45.5 L50,45.5 M55.9,45.5 L63,57"/><path pathLength="1" style="--d:0.28s" d="M83,33 L83,50.8 Q83,57 76.5,57 Q70,57 70,49.8"/><path pathLength="1" style="--d:0.35s" d="M8,18 h8"/><path pathLength="1" style="--d:0.42s" d="M104,14 h10 M109,9 v10"/></g></svg><span>Battery</span><em>A</em></li><li class="lx__s is-a"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path class="lx__hl" pathLength="1" d="M58,14 C100,12 118,34 114,52 C110,78 28,82 10,66 C-2,52 12,16 54,15"/><path pathLength="1" style="--d:0.16s" d="M10,46 h14"/><path pathLength="1" style="--d:0.23s" d="M31,60 L31,30 L45,60 L45,30"/><path pathLength="1" style="--d:0.30s" d="M53,60 L53,30 L61.7,30 Q67,30 67,37.8 Q67,45.6 61.7,45.6 L53,45.6 M59.3,45.6 L67,60"/><path pathLength="1" style="--d:0.37s" d="M89,30 L89,52.2 Q89,60 82.0,60 Q75,60 75,51.0"/><path pathLength="1" style="--d:0.44s" d="M95,46 h16 M103,38 v16"/><path pathLength="1" style="--d:0.51s" d="M28,70 C50,74 80,74 96,69"/></g></svg><span>Polarity</span><em>A</em></li><li class="lx__s"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path pathLength="1" style="--d:0.32s" d="M12,26 h34 v40 h-34 z"/><path pathLength="1" style="--d:0.39s" d="M24,22 h10"/><path pathLength="1" style="--d:0.46s" d="M17,58 h24 M17,50 h24 M17,42 h24"/><path pathLength="1" style="--d:0.53s" d="M56,56 L56,34 L67,56 L67,34"/><path pathLength="1" style="--d:0.60s" d="M73,56 L73,34 L79.8,34 Q84,34 84,39.7 Q84,45.4 79.8,45.4 L73,45.4 M78.0,45.4 L84,56"/><path pathLength="1" style="--d:0.67s" d="M101,34 L101,50.3 Q101,56 95.5,56 Q90,56 90,49.4"/></g></svg><span>Charge level</span></li><li class="lx__s"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path pathLength="1" style="--d:0.48s" d="M22,60 L22,28 L37,60 L37,28"/><path pathLength="1" style="--d:0.55s" d="M44,60 L44,28 L53.3,28 Q59,28 59,36.3 Q59,44.6 53.3,44.6 L44,44.6 M50.8,44.6 L59,60"/><path pathLength="1" style="--d:0.62s" d="M84,24 L72,46 L84,46 L74,66"/><path pathLength="1" style="--d:0.69s" d="M90,26 L96,20"/></g></svg><span>Bolt</span></li><li class="lx__s is-b"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path class="lx__hl" pathLength="1" d="M60,12 C104,10 118,34 114,54 C110,80 26,82 10,66 C-2,52 12,14 58,13"/><g transform="skewX(-14) translate(14 0)"><path pathLength="1" style="--d:0.64s" d="M14,62 L28,28 M24,62 L38,28"/><path pathLength="1" style="--d:0.71s" d="M46,60 L46,30 L59,60 L59,30"/><path pathLength="1" style="--d:0.78s" d="M66,60 L66,30 L74.1,30 Q79,30 79,37.8 Q79,45.6 74.1,45.6 L66,45.6 M71.8,45.6 L79,60"/><path pathLength="1" style="--d:0.85s" d="M99,30 L99,52.2 Q99,60 92.5,60 Q86,60 86,51.0"/></g></g></svg><span>Speed lines</span><em>B</em></li><li class="lx__s"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path pathLength="1" style="--d:0.80s" d="M16,60 L16,30 L30,60 L30,30"/><path pathLength="1" style="--d:0.87s" d="M38,60 L38,30 L46.7,30 Q52,30 52,37.8 Q52,45.6 46.7,45.6 L38,45.6 M44.3,45.6 L52,60"/><path pathLength="1" style="--d:0.94s" d="M74,30 L74,52.2 Q74,60 67.0,60 Q60,60 60,51.0"/><path pathLength="1" style="--d:1.01s" d="M78,60 L108,60 M100,53 L108,60 L100,67"/></g></svg><span>Arrow</span></li><li class="lx__s is-b"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path class="lx__hl" pathLength="1" d="M62,12 C104,12 118,34 114,54 C110,80 28,82 10,66 C-2,52 12,14 58,13"/><g transform="skewX(-12) translate(12 0)"><path pathLength="1" style="--d:0.96s" d="M8,36 h18 M4,46 h22 M10,56 h16"/><path pathLength="1" style="--d:1.03s" d="M34,60 L34,30 L48,60 L48,30"/><path pathLength="1" style="--d:1.10s" d="M56,60 L56,30 L64.7,30 Q70,30 70,37.8 Q70,45.6 64.7,45.6 L56,45.6 M62.3,45.6 L70,60"/><path pathLength="1" style="--d:1.17s" d="M92,30 L92,52.2 Q92,60 85.0,60 Q78,60 78,51.0"/></g></g></svg><span>Motion</span><em>B</em></li><li class="lx__s"><svg viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#lxRough)"><path pathLength="1" style="--d:1.12s" d="M48,30 A20,20 0 1 0 72,30"/><path pathLength="1" style="--d:1.19s" d="M60,18 v24"/><path pathLength="1" style="--d:1.26s" d="M42,74 h36"/><path pathLength="1" style="--d:1.33s" d="M30,82 h4"/></g></svg><span>Power</span></li></ol></div>
+      <p class="lx__to" aria-hidden="true">Narrowed to two directions</p>
+      <div class="lx__final">
+        <figure class="lx__opt is-a"><div class="lx__img"><img src="../../nrj/assets/opt-a.jpg" alt="Direction A: the polarity logo, NRJ between minus and plus terminals, on a black can" loading="lazy" width="700" height="1000"></div><figcaption><b><em>A</em>Polarity</b><span>Plus and minus terminals frame the word.</span><i>Chosen</i></figcaption></figure>
+        <figure class="lx__opt is-b"><div class="lx__img"><img src="../../nrj/assets/opt-b.jpg" alt="Direction B: the momentum logo, slanted NRJ with two yellow speed stripes, on a black can" loading="lazy" width="700" height="1000"></div><figcaption><b><em>B</em>Momentum</b><span>Speed stripes push the word forward.</span></figcaption></figure>
+      </div>
+    </div></div><div class="row row--1"><figure class="m reveal" style="--ar:1.7873"><div class="m__box" style="aspect-ratio:2000 / 1119"><img src="../../nrj/assets/duo.jpg" alt="Two black NRJ cans with the polarity logo, one standing and one lying, on red" loading="lazy" width="2000" height="1119"></div><figcaption>The mark</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Logo system)</span><span>05 / 10</span></div></section>
+</div>
+<div class="sec" id="packaging">
+<div class="bar c-ye"><span>You are now entering <b>Packaging</b> section</span><span>06 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Power through simplicity.</h2><p class="cs__sub">A strict, minimal hierarchy that stays uncluttered on shelf.</p></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:4"><li class="reveal"><small>01</small><b>Vertical logotype</b><p>Bold and unmistakable.</p></li><li class="reveal"><small>02</small><b>Polarity accents</b><p>Marks that echo the battery.</p></li><li class="reveal"><small>03</small><b>Flavour colour</b><p>High-contrast identifiers.</p></li><li class="reveal"><small>04</small><b>Clean info</b><p>An ordered, readable layout.</p></li></ol></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.8018"><div class="m__box" style="aspect-ratio:2000 / 1110"><img src="../../nrj/assets/flavours.jpg" alt="Three NRJ cans with red, orange and green accents on matching backgrounds" loading="lazy" width="2000" height="1110"></div><figcaption>Accent colours</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Packaging)</span><span>06 / 10</span></div></section>
+</div>
+<div class="sec" id="range">
+<div class="bar c-gr"><span>You are now entering <b>Flavours &amp; SKUs</b> section</span><span>07 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>One layout. Every flavour.</h2><p class="cs__sub">Each variant gets its own accent colour inside the same structure, so the range blocks well on shelf and new SKUs slot straight in.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.7921"><div class="m__box" style="aspect-ratio:2000 / 1116"><img src="../../nrj/assets/range.jpg" alt="Sugar free, original and pomegranate NRJ cans in silver, black and red" loading="lazy" width="2000" height="1116"></div><figcaption>The range</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Flavours &amp; SKUs)</span><span>07 / 10</span></div></section>
+</div>
+<div class="sec" id="retail">
+<div class="bar c-or"><span>You are now entering <b>At retail</b> section</span><span>08 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Built for the shelf.</h2><p class="cs__sub">Multipacks, a counter display and a floor stand carry the same system.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row"><figure class="m reveal" style="--ar:1.7683;flex:1.7683 1 0%"><div class="m__box" style="aspect-ratio:2000 / 1131"><img src="../../nrj/assets/multipack.jpg" alt="Two four-pack carriers and a single can with the Make the move graphic" loading="lazy" width="2000" height="1131"></div><figcaption>Multipack</figcaption></figure><figure class="m reveal" style="--ar:1.7873;flex:1.7873 1 0%"><div class="m__box" style="aspect-ratio:2000 / 1119"><img src="../../nrj/assets/display.jpg" alt="Counter display reading Activate your focus, holding three NRJ cans, on orange" loading="lazy" width="2000" height="1119"></div><figcaption>Counter display</figcaption></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:1.7606"><div class="m__box" style="aspect-ratio:2000 / 1136"><img src="../../nrj/assets/stand.jpg" alt="Black NRJ floor stand with the Make the move graphic and an athlete" loading="lazy" width="2000" height="1136"></div><figcaption>Floor stand</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(At retail)</span><span>08 / 10</span></div></section>
+</div>
+<div class="sec" id="visualisation">
+<div class="bar c-vi"><span>You are now entering <b>Visualisation</b> section</span><span>09 / 10</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Built in Figma Weave.</h2><p class="cs__sub">One node workflow for the hero shot: freeze the can in ice, shatter the block, release the charge. The same graph makes the stills and the film.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.7082"><div class="m__box" style="aspect-ratio:1920 / 1124"><video class="lv" src="../../nrj/assets/weave.mp4" poster="../../nrj/assets/weave.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the Figma Weave node graph: ice block renders, shattered ice cut-outs and NRJ can images feed image and video models that output the ice-break stills and film"></video></div><figcaption>The Weave workflow</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(Visualisation)</span><span>09 / 10</span></div></section>
+</div>
+<section class="q5 pn pn--c c-or" aria-label="Closing thought"><p data-rise>Power through clarity, not chaos.</p></section>
+<section class="dl pn dl5" aria-label="What I delivered"><span class="lbl">Delivered</span><ul><li>Logo design</li><li>Brand identity</li><li>Product packaging</li><li>Flavour system</li><li>Retail display</li><li>Visualisation</li></ul></section>
+
+<div class="sec" id="next">
+<div class="bar c-ink"><span>You are now entering <b>Next project</b> section</span><span>10 / 10</span></div>
+<nav class="nx5 c-ink" aria-label="Next case study">
+  <a class="nx5__go" href="../coca-cola-umm/index.html"><span class="nx5__k">Next case study</span><span class="nx5__t" data-rise="ch">Coca-Cola UMM</span><span class="nx5__d">Redesigning Coca-Cola’s media measurement dashboard</span></a>
+  <a class='nx5__img gl' href='../coca-cola-umm/index.html' tabindex='-1' aria-hidden='true' data-gl='img' data-src='../../coca-cola-umm/assets/v2/a-kpi.jpg' data-bg='#0e0e0d'><img src='../../coca-cola-umm/assets/v2/a-kpi.jpg' alt='' loading='lazy'><span class='gl__hint'>Hover to develop</span></a>
+  <div class="nx5__ft"><a class="nx5__prev" href="../accelerated-professional-center/index.html">← Previous: APL</a><a href="../index.html#index">All projects ↗</a></div>
+</nav>
+</div>
+<section class="sec" id="contact">
+  
+  <div class="si c-ye"><div class="si__top"><span class="si__n">Hi</span><span class="si__k avail"><i aria-hidden="true"></i>Available for full-time, remote and new projects</span></div><h2 class="si__t" data-rise="ch">Contact</h2></div>
+  <div class="pn pn--c c-ye ct5">
+    <p class="ct5__lbl" style="margin:0 0 14px;font:500 13px/1 var(--f5)">Email</p>
+    <a class="ct5__mail" href="mailto:sunil@sebastians.tv">sunil@sebastians.tv</a>
+    <div class="ct5__row">
+      <div><h3>Elsewhere</h3><p><a href="https://www.linkedin.com/in/sunil-shahzad-a7a59797/" target="_blank" rel="noopener">LinkedIn ↗</a></p><p><a href="https://www.behance.net/sunshaseb" target="_blank" rel="noopener">Behance ↗</a></p><p><a href="https://www.instagram.com/sunilsebastian/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
+      <div><h3>Work authorization</h3><p>US Employment Authorization Card (EAD)</p></div>
+      <div><h3>Also on this site</h3><p><a href="../index.html#work">Selected work</a></p><p><a href="../index.html#index">All 40 projects</a></p><p><a href="../showreel/index.html">Showreel</a></p></div>
+    </div>
+    <div class="pn__ft"><span>(Contact)</span><span>01 / 01</span></div>
+  </div>
+  <footer class="ft5">
+    <div class="ft5__nav"><span>© 2026 Sunil Sebastian</span><nav aria-label="Footer"><a href="../index.html#work">Work</a><a href="../index.html#index">Index</a><a href="../index.html#about">About</a><a href="../showreel/index.html">Showreel</a><a href="#top">Back to top ↑</a></nav></div>
+    <span class="ft5__w" aria-hidden="true">Sunil Sebastian</span>
+  </footer>
+</section>
+</main>
+<div class="sw3"><div class="sw3__menu" hidden><div class="sw3__tabs" role="tablist" aria-label="Disciplines"><button type="button" role="tab" aria-selected="true" data-cat="Brand systems">Brand systems</button><button type="button" role="tab" aria-selected="false" data-cat="Product">Product</button><button type="button" role="tab" aria-selected="false" data-cat="Artifacts">Artifacts</button><button type="button" role="tab" aria-selected="false" data-cat="Campaigns">Campaigns</button><button type="button" role="tab" aria-selected="false" data-cat="Packaging">Packaging</button><button type="button" role="tab" aria-selected="false" data-cat="Games">Games</button><button type="button" role="tab" aria-selected="false" data-cat="Experiential">Experiential</button><button type="button" role="tab" aria-selected="false" data-cat="Motion">Motion</button></div><div class="sw3__list" role="tabpanel" data-cat="Brand systems"><a href="../namma-farm/index.html"><span>Namma Farm</span><span>01</span></a><a href="../green-school/index.html"><span>Green School</span><span>02</span></a><a href="../oro-chocolate/index.html"><span>ORO Chocolate</span><span>03</span></a><a href="../imagination-holdings/index.html"><span>Imagination Holdings</span><span>04</span></a><a href="../accelerated-professional-center/index.html"><span>APL</span><span>05</span></a><a href="../nrj/index.html" aria-current="page"><span>NRJ</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Product" hidden><a href="../coca-cola-umm/index.html"><span>Coca-Cola UMM</span><span>01</span></a><a href="../al-siraat/index.html"><span>Al Siraat</span><span>02</span></a><a href="../imagination-dls/index.html"><span>Imagination DLS</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Artifacts" hidden><a href="../bit-groovebox/index.html"><span>RELAY</span><span>01</span></a><a href="../art2d2/index.html"><span>Art2D2</span><span>02</span></a><a href="../soundtrack-and-film/index.html"><span>Soundtrack &amp; film</span><span>03</span></a><a href="../isotwist/index.html"><span>Isotwist</span><span>04</span></a><a href="../gundam-build/index.html"><span>Gundam build</span><span>05</span></a><a href="../photography/index.html"><span>Photography</span><span>06</span></a><a href="../pixel-pals/index.html"><span>Pixel Pals</span><span>07</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Campaigns" hidden><a href="../sthala-ubud/index.html"><span>Sthala Ubud</span><span>01</span></a><a href="../martini-begin-desire/index.html"><span>Martini · Begin Desire</span><span>02</span></a><a href="../head-and-shoulders/index.html"><span>Head &amp; Shoulders</span><span>03</span></a><a href="../sprite/index.html"><span>Sprite</span><span>04</span></a><a href="../fanta/index.html"><span>Fanta</span><span>05</span></a><a href="../coca-cola/index.html"><span>Coca-Cola</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Packaging" hidden><a href="../king-c-gillette/index.html"><span>King C. Gillette</span><span>01</span></a><a href="../twistails/index.html"><span>Twistails</span><span>02</span></a><a href="../grey-goose/index.html"><span>Grey Goose</span><span>03</span></a><a href="../baskin-robbins/index.html"><span>Baskin Robbins</span><span>04</span></a><a href="../martini-bitter/index.html"><span>Martini Bitter</span><span>05</span></a><a href="../oro-packaging/index.html"><span>ORO Packaging</span><span>06</span></a><a href="../grey-goose-cards/index.html"><span>Grey Goose Cards</span><span>07</span></a><a href="../bombay-sapphire/index.html"><span>Bombay Sapphire</span><span>08</span></a><a href="../st-germain/index.html"><span>St-Germain</span><span>09</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Games" hidden><a href="../wallet-wars/index.html"><span>Wallet Wars</span><span>01</span></a><a href="../valorant-mobile/index.html"><span>Valorant Mobile</span><span>02</span></a><a href="../aew-rise-to-the-top/index.html"><span>AEW: Rise to the Top</span><span>03</span></a><a href="../brawl3rs/index.html"><span>Brawl3rs</span><span>04</span></a><a href="../ggi/index.html"><span>GGI</span><span>05</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Experiential" hidden><a href="../bacardi-house-party/index.html"><span>Bacardi House Party</span><span>01</span></a><a href="../grey-goose-windows/index.html"><span>Grey Goose windows</span><span>02</span></a><a href="../bombay-sapphire-pop-up/index.html"><span>Bombay Sapphire pop-up</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Motion" hidden><a href="../showreel/index.html"><span>Showreel</span><span>01</span></a></div></div><button class="sw3__btn" type="button" aria-expanded="false" aria-label="All projects, by discipline"><span><small>Brand systems</small><b>NRJ</b></span><i aria-hidden="true">≡</i></button></div>
+<script src="../assets/v5.js" defer></script>
+<script type="module" src="../assets/gl.js"></script>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Looping clips play only while on screen
+  const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  document.querySelectorAll('video.lv').forEach(v => vo.observe(v));
+})();
+
+  // Logo exploration plays when it comes into view; Replay runs it again
+  const lx = document.querySelector('.lx');
+  if (lx) {
+    const play = () => { lx.classList.remove('is-play'); void lx.offsetWidth; lx.classList.add('is-play'); };
+    let done = false;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !done) { done = true; play(); } }, { threshold: .35 }).observe(lx);
+    lx.querySelector('.lx__replay').addEventListener('click', play);
+  }
+</script>
+<script>(() => {
+  // Section list in the sticky column follows the scroll
+  const links = [...document.querySelectorAll('.pj__toc a')], secs = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    let on = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) on = k; });
+    links.forEach((a, k) => a.classList.toggle('is-on', k === on));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  // Project switcher
+  const btn = document.querySelector('.sw3__btn'), menu = document.querySelector('.sw3__menu');
+  btn.addEventListener('click', () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', !menu.hidden); });
+  // Discipline tabs inside the switcher
+  const tabs = [...menu.querySelectorAll('.sw3__tabs button')], lists = [...menu.querySelectorAll('.sw3__list')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    lists.forEach(l => l.hidden = l.dataset.cat !== t.dataset.cat);
+  }));
+  addEventListener('click', e => { if (!e.target.closest('.sw3')) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  // The switcher steps aside once the contact section is on screen
+  const sw = document.querySelector('.sw3'), ct = document.getElementById('contact') || document.querySelector('footer');
+  if (ct) new IntersectionObserver(([e]) => { sw.classList.toggle('is-off', e.isIntersecting); if (e.isIntersecting) menu.hidden = true; }).observe(ct);
+})();</script>
+<script>(() => {
+  // Phones: some browsers (iOS Low Power Mode, data saver) refuse to start muted videos on their own.
+  // The first tap anywhere, or a pause in scrolling, starts every looping video that is on screen.
+  const SEL = 'video.lv, video.ft__vid, .hv__slide.is-on video, .it-hero video, video.a2__v';
+  const onScreen = v => { const r = v.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  const kick = () => document.querySelectorAll(SEL).forEach(v => { if (v.paused && v.muted && onScreen(v)) { v.preload = 'auto'; v.play().catch(() => {}); } });
+  ['touchend', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
+  let to; addEventListener('scroll', () => { clearTimeout(to); to = setTimeout(kick, 300); }, { passive: true });
+})();</script>
+</body>
+</html>

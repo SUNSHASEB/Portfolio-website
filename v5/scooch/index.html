@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scooch Over — Sunil Sebastian</title>
+<meta name="description" content="Scooch Over by Sunil Sebastian. A new film company, bringing a famous book to the screen. It needed to look credible from day one.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f1ebe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f1ec; --paper-2: #e9e6df; --ink: #111110; --muted: #75736d; --line: rgba(17,17,16,.14);
+    --night: #0f0f0e; --night-line: rgba(255,255,255,.14); --accent: #f6cb00;
+    --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(16px, 2.6vw, 40px); --ease: cubic-bezier(.2,.7,.1,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: 0 var(--gutter); }
+  .lbl { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* Header */
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); color: #fff; transition: background .35s, color .35s, border-color .35s; border-bottom: 1px solid transparent; }
+  .hd.is-solid { background: rgba(243,241,236,.92); backdrop-filter: blur(10px); color: var(--ink); border-bottom-color: var(--line); }
+  .hd__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .hd__brand img { width: 26px; height: 26px; }
+  .hd nav { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+  .hd nav a { position: relative; }
+  .hd nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .hd nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Contact band */
+  .ct { background: var(--night); color: #f3f1ec; padding: clamp(80px, 11vw, 160px) var(--gutter) clamp(60px, 8vw, 110px); }
+  .ct .lbl { color: rgba(243,241,236,.6); }
+  .ct h2 { margin: 18px 0 clamp(36px, 5vw, 64px); font-size: clamp(44px, 7.6vw, 128px); line-height: .96; font-weight: 400; letter-spacing: -.05em; max-width: 13ch; }
+  .ct h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .ct__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--night-line); padding-top: 22px; }
+  .ct__row a, .ct__row p { margin: 6px 0 0; font-size: clamp(16px, 1.3vw, 19px); }
+  .ct__mail { font-size: clamp(22px, 2.4vw, 34px) !important; letter-spacing: -.03em; border-bottom: 1px solid currentColor; }
+  .ct__mail:hover { color: var(--accent); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; box-shadow: 0 0 0 4px rgba(246,203,0,.18); }
+
+  /* Footer */
+  .ft-wrap { background: var(--night); color: rgba(243,241,236,.7); padding: 0 var(--gutter) 18px; overflow: hidden; }
+  .ft-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; border-top: 1px solid var(--night-line); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .ft-nav nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .ft-nav a:hover { color: #fff; }
+  .wordmark { display: block; color: #f3f1ec; font-size: clamp(54px, 15.2vw, 260px); font-weight: 500; letter-spacing: -.065em; line-height: .8; white-space: nowrap; margin: 10px 0 0 -.04em; }
+
+
+  .hd { color: var(--ink); background: rgba(243,241,236,.92); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+  .cx { padding: clamp(110px, 14vw, 200px) var(--gutter) clamp(28px, 4vw, 56px); }
+  .cx__k { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); }
+  .cx h1 { margin: clamp(18px, 2.4vw, 32px) 0 clamp(28px, 4vw, 64px); font-size: clamp(52px, 11vw, 200px); line-height: .88; font-weight: 500; letter-spacing: -.06em; }
+  .cx__info { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); border-top: 1px solid var(--ink); padding-top: 20px; }
+  .cx__lede { margin: 0; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.18; letter-spacing: -.03em; max-width: 26ch; }
+  .cx__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px var(--gutter); margin: 0; }
+  .cx__meta dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .cx__meta dd { margin: 4px 0 0; font-size: 16px; }
+  .cx__stats { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gutter); }
+  .cx__stats li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .cx__stats b { display: block; font-size: clamp(36px, 4.6vw, 76px); font-weight: 400; letter-spacing: -.05em; line-height: 1; }
+  .cx__stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .cx__media { margin: 0; }
+  .cx__media img, .cx__media video { display: block; width: 100%; height: auto; background: #000; }
+  .cx__media .wx { margin: 0; }
+
+  .cs { padding: clamp(80px, 10vw, 160px) var(--gutter) 0; }
+  .cs__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter); border-top: 1px solid var(--line); padding-top: 18px; }
+  .cs__lbl { display: flex; gap: 12px; color: var(--muted); }
+  .cs__lbl b { color: var(--ink); font-weight: 500; }
+  .cs h2 { margin: 0; font-size: clamp(32px, 4.4vw, 72px); line-height: 1.02; font-weight: 400; letter-spacing: -.045em; max-width: 18ch; }
+  .cs__sub { margin: 22px 0 0; font-size: clamp(17px, 1.35vw, 20px); color: #3d3c39; max-width: 52ch; }
+  .cs__ql { margin: clamp(32px, 4vw, 56px) 0 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 300; font-style: italic; max-width: 30ch; }
+  .cs__chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs__chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .pts { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0 var(--gutter); }
+  .pts li { border-top: 1px solid var(--ink); padding: 14px 0 6px; }
+  .pts small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pts b { display: block; margin: 8px 0 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.02em; }
+  .pts p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cs__body { margin-left: calc((100% - var(--gutter) * 3) / 4 + var(--gutter)); }
+
+  .rows { display: grid; gap: clamp(10px, 1.4vw, 22px); margin-top: clamp(36px, 5vw, 72px); }
+  .row { display: flex; gap: clamp(10px, 1.4vw, 22px); align-items: flex-start; }
+  .row--1 .m, .row--solo .m { flex: 1; }
+  .row--solo .m { max-width: min(100%, 72svh * var(--ar, 1)); }
+  .row--solo { justify-content: center; }
+  .m { margin: 0; min-width: 0; }
+  .m__box { overflow: hidden; background: var(--paper-2); }
+  .m__box img, .m__box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .m--contain .m__box { background: var(--paper-2); }
+  .m--contain .m__box img { object-fit: contain; padding: 8%; }
+  .m--dark .m__box { background: #1c1c1a; }
+  .m--tall { max-width: 760px; margin: 0 auto; width: 100%; }
+  .m--tall .m__box { height: min(80svh, 860px); overflow-y: auto; overscroll-behavior: contain; }
+  .m--tall .m__box img { height: auto; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+  .tiles .m__box { aspect-ratio: 1 !important; }
+  .tiles .m figcaption { display: none; }
+  .m figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .wx { min-width: 0; }
+  .wx--dark { background: #0f0f0e; color: #f3f1ec; padding: clamp(18px, 3vw, 44px); font-family: var(--font); }
+  .wx--dark :is(h3, b) { font-family: var(--font); }
+
+  .sws { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); }
+  .sw { aspect-ratio: 4 / 3; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; }
+  .sw small { opacity: .7; font-variant-numeric: tabular-nums; }
+
+  .quote { padding: clamp(110px, 14vw, 220px) var(--gutter); }
+  .quote p { margin: 0 auto; max-width: 16ch; text-align: center; font-size: clamp(36px, 6vw, 104px); line-height: 1; letter-spacing: -.05em; font-weight: 300; }
+  .dl { padding: 0 var(--gutter) clamp(60px, 8vw, 110px); }
+  .dl ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+  .nx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); }
+  .nx a { display: block; }
+  .nx__t { display: block; margin: 12px 0 8px; font-size: clamp(40px, 6.8vw, 116px); line-height: .92; font-weight: 500; letter-spacing: -.055em; transition: color .3s; }
+  .nx a:hover .nx__t { color: var(--muted); }
+  .nx__d { color: var(--muted); }
+  .nx__img { overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper-2); }
+  .nx__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .nx a:hover .nx__img img { transform: scale(1.035); }
+  .nx__back { display: inline-block; margin-top: 26px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .cx__info, .cs__head, .nx { grid-template-columns: 1fr; }
+    .cs__body { margin-left: 0; }
+    .pts { grid-template-columns: 1fr; }
+    .cx__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sws { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .ct__row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hd nav a:not(.hd__mail) { display: none; }
+    .cx__meta { grid-template-columns: 1fr 1fr; }
+    .row { flex-direction: column; }
+    .row .m { flex: none !important; width: 100%; max-width: none !important; }
+    .sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sw { aspect-ratio: 2 / 1; }
+    .tiles { grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); }
+    .wx--dark { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  .w-cap { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+
+  /* Rounded visual cards, one radius across the site */
+  :root { --card-r: 16px; }
+  .cx__media { margin: 0 var(--gutter); }
+  .cx__media, .m__box, .sx__stage, .nx__img, .cmp, .web, .ba, .build, .wx--dark, .sws, .yt { border-radius: var(--card-r); overflow: hidden; isolation: isolate; }
+  /* Logo examples drawn on white sit on white, edge to edge with their artwork */
+  .m--white .m__box { background: #fff; }
+  /* Contact: availability and details, without the headline */
+  .ct { padding-top: clamp(56px, 7vw, 100px); }
+  .ct > .lbl + .ct__row { margin-top: clamp(24px, 3vw, 40px); }
+
+  /* The idea: the logo animation from V1, with its meanings */
+  .idea2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
+  .idea2__stage { position: relative; aspect-ratio: 1 / .8; display: grid; place-items: center; overflow: hidden; cursor: pointer; border-radius: var(--card-r, 16px); }
+  .idea2__stage::after { content: "Hover to replay"; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #fff; opacity: .5; }
+  @media (hover: none) { .idea2__stage::after { content: "Tap to replay"; } }
+  .idea2__stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .idea2__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .idea2__list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
+  .idea2__list li:last-child { border-bottom: 1px solid var(--line); }
+  .idea2__list b { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .idea2__list span { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; letter-spacing: -.02em; }
+  @media (max-width: 900px) { .idea2 { grid-template-columns: 1fr; } }
+  .idea2--oo .idea2__stage { background: #14141a; }
+  .oo { width: 68%; height: auto; overflow: visible; }
+  .oo__circ { opacity: 0; transform-box: view-box; }
+  .oo.is-play .oo__circ--a { animation: ooA 1.8s cubic-bezier(.2, .8, .2, 1) both; }
+  .oo.is-play .oo__circ--b { animation: ooB 1.8s cubic-bezier(.2, .8, .2, 1) both; }
+  .oo.is-play .oo__real { animation: ooReal 1.8s linear both; }
+  @keyframes ooA { 0%, 30% { transform: translateX(41px); opacity: 1; } 72% { transform: translateX(-4px); } 84%, 92% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+  @keyframes ooB { 0% { transform: translateX(170px); opacity: 0; } 14% { opacity: 1; } 66% { transform: translateX(-7px); } 84%, 92% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+  @keyframes ooReal { 0%, 86% { opacity: 0; } 100% { opacity: 1; } }
+
+  /* V3 case study: sticky info on the left, the work on the right */
+  :root { --bg: var(--paper); --red: #df0c01; --yellow: #f6cb00; --mono: "Geist Mono", ui-monospace, Menlo, monospace; --tint: #fdf0b4; }
+  body { background: var(--bg); }
+  .hd + .pj { padding-top: 96px; }
+  .k { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; }
+  .k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+  .pj { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 64px); padding: 92px var(--gutter) 0; }
+  .pj__stick { position: sticky; top: 84px; max-height: calc(100svh - 100px); overflow-y: auto; scrollbar-width: none; padding-bottom: 90px; }
+  .pj__stick::-webkit-scrollbar { display: none; }
+  .pj__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pj__name, .pj__cat { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: -.01em; }
+  .pj__name { background: var(--tint); }
+  .pj__name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .pj__cat { background: #fff; box-shadow: 0 0 0 1px var(--line); font-weight: 400; }
+  .pj__lede { margin: 22px 0 26px; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.12; font-weight: 500; letter-spacing: -.035em; }
+  .pj__kv { margin: 0; border-top: 1px solid var(--ink); }
+  .pj__kv div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__kv dt { flex: none; color: var(--muted); }
+  .pj__kv dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; line-height: 1.45; }
+  .pj__kv a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .pj__kv a:hover { color: var(--red); }
+  .pj__stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pj__stats li { padding: 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .pj__stats b { display: block; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; letter-spacing: -.03em; }
+  .pj__stats span { font-size: 13px; color: var(--muted); }
+  .pj__toc { margin-top: 26px; display: grid; }
+  .pj__toc a { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: color .2s; }
+  .pj__toc a small { font-size: 11px; width: 18px; }
+  .pj__toc a::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--red); opacity: 0; transition: opacity .2s; }
+  .pj__toc a:hover, .pj__toc a.is-on { color: var(--ink); }
+  .pj__toc a.is-on::after { opacity: 1; }
+  .pj__main { min-width: 0; padding-bottom: clamp(60px, 8vw, 120px); }
+  .pj__main .cx__media { margin: 0; }
+  .pj__main .cs { position: relative; padding: clamp(64px, 8vw, 120px) 0 0; }
+  .pj__chip { position: sticky; top: 84px; z-index: 5; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+  .pj__chip span { pointer-events: auto; display: inline-flex; align-items: center; line-height: 1.2; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px var(--line); font-family: var(--mono); font-size: 13px; }
+  .pj__main .cs__head { display: block; border-top: 0; padding: 0 clamp(120px, 16vw, 260px) 0 0; }
+  .pj__main .cs h2 { font-size: clamp(30px, 3.2vw, 52px); max-width: 20ch; }
+  .pj__main .cs__sub { max-width: 52ch; }
+  .pj__main .cs__body { margin-left: 0; }
+  .pj__main .pts { grid-template-columns: repeat(min(var(--n, 3), 3), minmax(0, 1fr)); }
+  .pj__main .quote { padding: clamp(90px, 11vw, 170px) 0; }
+  .pj__main .dl, .pj__main .nx { padding-left: 0; padding-right: 0; }
+  .pj__main .nx { padding-bottom: 0; }
+
+  /* Project switcher, bottom left */
+  .sw3 { position: fixed; left: var(--gutter); bottom: 16px; z-index: 30; transition: opacity .3s, transform .3s; }
+  .sw3.is-off { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .sw3__btn { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 22px; padding: 10px 12px 10px 14px; border-radius: 12px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line), 0 10px 30px -14px rgba(0,0,0,.35); font: inherit; text-align: left; color: var(--ink); }
+  .sw3__btn small { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .sw3__btn small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .sw3__btn b { display: block; margin-top: 2px; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .sw3__btn i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--bg); font-style: normal; }
+  .sw3__menu { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(360px, calc(100vw - 20px)); max-height: min(72svh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(0,0,0,.4); }
+  .sw3__menu[hidden] { display: none; }
+  .sw3__menu a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 9px; font-family: var(--mono); font-size: 13px; }
+  .sw3__menu a:hover, .sw3__menu a[aria-current] { background: var(--tint); }
+  .sw3__tabs { position: sticky; top: -6px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; margin: -6px -6px 6px; padding: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+  .sw3__tabs button { appearance: none; border: 0; cursor: pointer; padding: 6px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-family: var(--mono); font-size: 12px; transition: background .2s, color .2s; }
+  .sw3__tabs button:hover { color: var(--ink); }
+  .sw3__tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .sw3__tabs button:focus-visible, .sw3__menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .sw3__list[hidden] { display: none; }
+
+  @media (max-width: 900px) { .nv .hide-m { display: none; } }
+  @media (max-width: 1000px) {
+    .pj { grid-template-columns: 1fr; padding-top: 84px; }
+    .pj__stick { position: static; max-height: none; overflow: visible; padding-bottom: 8px; }
+    .pj__toc { display: none; }
+    .pj__main .cs__head { padding-right: 0; }
+    .pj__chip { position: static; height: auto; justify-content: flex-start; margin-bottom: 14px; }
+  }
+  @media (max-width: 600px) {
+    .nv { inset: 10px 10px auto; }
+    .pill--brand small, .pill--dark span { display: none; }
+    .pj__main .pts { grid-template-columns: 1fr; }
+    .sw3 { left: 10px; bottom: 10px; }
+  }
+
+  /* Scroll typography: words come into focus one by one */
+  .tw-w { display: inline-block; }
+  .tw-t:not(.tw-on) { opacity: 0; }
+  .tw-t.tw-on { animation: tw-in 1.2s cubic-bezier(.25,.6,.25,1) var(--tw, 0ms) both; animation-timing-function: linear(0, 0.0401, 0.1313, 0.2431, 0.3578, 0.4657, 0.5622, 0.6455, 0.7158, 0.774, 0.8215, 0.8599, 0.8906, 0.915, 0.9343, 0.9494, 0.9612, 0.9704, 0.9775, 0.983, 0.9872, 0.9904, 0.9929, 0.9948, 0.9963, 0.9974, 0.9982, 0.9989, 0.9994, 0.9997, 1); }
+  @keyframes tw-in { from { opacity: 0; filter: blur(clamp(5px, .21em, 16px)); translate: 0 clamp(6px, .29em, 30px); } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+  .intro p.tw mark { box-shadow: inset 0 0 0 var(--accent); }
+  .intro p.tw mark.tw-lit { box-shadow: inset 0 -.14em 0 var(--accent); transition: box-shadow .9s cubic-bezier(.2,.7,.1,1) .7s; }
+  @media print { .tw-t { opacity: 1 !important; animation: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
+</style>
+<link rel="stylesheet" href="../assets/v5.css">
+<link rel="stylesheet" href="../assets/proj.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="v5 v5p" style="--tint:#fdf0b4">
+<a class="skip" href="#overview">Skip to content</a>
+<nav class="rail" aria-label="Sections">
+<a class="rc rc--home" href="../index.html"><i class="mono" aria-hidden="true">SS</i><span><small>00</small><b>All work</b></span></a>
+<a class="rc" href="#overview" data-sec="overview" style="--c:#ff5b1f;--t:#f6f1ea"><small>01</small><b>Overview</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#brief" data-sec="brief" style="--c:#5a22e6;--t:#f6f1ea"><small>02</small><b>The brief</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#process" data-sec="process" style="--c:#0e0e0d;--t:#f6f1ea"><small>03</small><b>Process</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#idea" data-sec="idea" style="--c:#2b3cff;--t:#f6f1ea"><small>04</small><b>The idea</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#identity" data-sec="identity" style="--c:#ff2a54;--t:#f6f1ea"><small>05</small><b>The identity</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#world" data-sec="world" style="--c:#f6cb00;--t:#0e0e0d"><small>06</small><b>In the world</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#photography" data-sec="photography" style="--c:#3df06b;--t:#0e0e0d"><small>07</small><b>Photography</b><i class="rc__dot" aria-hidden="true"></i></a>
+<a class="rc" href="#next" data-sec="next" style="--c:#5a22e6;--t:#f6f1ea"><small>08</small><b>Next: Khalta</b><i class="rc__dot" aria-hidden="true"></i></a>
+</nav>
+<main class="v5m pj5">
+<div class="sec" id="overview">
+  <div class="si c-or" id="top"><div class="si__top"><span class="si__n">··</span><span class="si__k">Brand systems<br>Extra</span></div><h1 class="si__t si__t--sm" id="title" data-rise>Scooch Over</h1></div>
+  <div class="pn ov5">
+    <p class="ov5__lede" data-rise>A new film company, bringing a famous book to the screen. It needed to look credible from day one.</p>
+    <div class="ov5__meta"><dl class="pj__kv"><div><dt>Role</dt><dd>Sole designer</dd></div><div><dt>Timeline</dt><dd>1 month</dd></div><div><dt>Scope</dt><dd>Logo, identity, guidelines, digital</dd></div><div><dt>Markets</dt><dd>Canada · Argentina</dd></div></dl></div>
+    <div class="pn__ft"><span>(Overview)</span><span>01 / 08</span></div>
+  </div>
+  <div class="hero5"><figure class="cx__media"><img src="../../scooch/assets/app-purple.jpg" alt="Scooch Over wordmark in white on flowing purple 3D waves" width="2000" height="880" fetchpriority="high"></figure></div>
+</div>
+<div class="sec" id="brief">
+<div class="bar c-vi"><span>You are now entering <b>The brief</b> section</span><span>02 / 08</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>New company. Big story.</h2></div></div>
+    <div class="cs__body"><ol class="pts" style="--n:3"><li class="reveal"><small>01</small><b>No track record</b><p>A brand-new company, about to pitch investors and platforms. It had to look established.</p></li><li class="reveal"><small>02</small><b>One month</b><p>A small budget and a hard launch date: an annual film festival in Argentina.</p></li><li class="reveal"><small>03</small><b>Page meets screen</b><p>An identity that joins the world of books with the world of film.</p></li></ol></div>
+    
+    
+    <div class="rows"></div>
+  <div class="pn__ft"><span>(The brief)</span><span>02 / 08</span></div></section>
+</div>
+<div class="sec" id="process">
+<div class="bar c-ink"><span>You are now entering <b>Process</b> section</span><span>03 / 08</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Sketch. Test. Repeat.</h2><p class="cs__sub">Film reels and cameras felt ordinary. The double O told the whole story.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.4587"><div class="m__box" style="aspect-ratio:1202 / 824"><img src="../../scooch/assets/moodboard.jpg" alt="Moodboard of film studio logos, a REC frame and camera marks" loading="lazy" width="1202" height="824"></div></figure></div><div class="row"><figure class="m reveal" style="--ar:1.7809;flex:1.7809 1 0%"><div class="m__box" style="aspect-ratio:1154 / 648"><img src="../../scooch/assets/sketches-first.jpg" alt="First pencil sketches mixing film reels, books and the double O" loading="lazy" width="1154" height="648"></div></figure><figure class="m reveal" style="--ar:0.4928;flex:0.4928 1 0%"><div class="m__box" style="aspect-ratio:718 / 1457"><img src="../../scooch/assets/ideas.jpg" alt="Three early digital logo ideas for Scooch Over Productions" loading="lazy" width="718" height="1457"></div></figure><figure class="m reveal" style="--ar:0.7732;flex:0.7732 1 0%"><div class="m__box" style="aspect-ratio:1091 / 1411"><img src="../../scooch/assets/sketches-second.jpg" alt="Second round of sketches showing two interlocked O rings, noted as two founders and film plus story" loading="lazy" width="1091" height="1411"></div></figure></div></div>
+  <div class="pn__ft"><span>(Process)</span><span>03 / 08</span></div></section>
+</div>
+<div class="sec" id="idea">
+<div class="bar c-bl"><span>You are now entering <b>The idea</b> section</span><span>04 / 08</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Two rings. Three stories.</h2><p class="cs__sub">The two Os lock together. One shape, three meanings.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="idea2 idea2--oo reveal"><div class="idea2__stage" role="img" tabindex="0" aria-label="Animation: one ring slides in and the other scooches over until they lock together into the Scooch Over mark"><svg class="oo" viewBox="-10 -10 288 206" aria-hidden="true"><g class="oo__real"><path d="M186.724 92.5416C186.724 113.658 179.588 133.118 167.574 148.694C166.388 150.233 165.151 151.737 163.868 153.2C155.734 162.484 145.761 170.148 134.511 175.628C132.587 176.566 130.622 177.444 128.622 178.246C117.743 182.651 105.842 185.078 93.3648 185.078C41.7981 185.078 0 143.649 0 92.5416C0 41.4346 41.7981 0 93.3648 0C105.842 0 117.743 2.42694 128.622 6.83176C117.31 12.9471 107.338 21.2067 99.2596 31.0507C97.3099 30.8691 95.345 30.7783 93.3648 30.7783C76.7189 30.7783 61.0707 37.2013 49.3015 48.8668C37.5322 60.5323 31.052 76.0425 31.052 92.5416C31.052 109.041 37.5322 124.546 49.3015 136.211C61.0707 147.877 76.7189 154.3 93.3648 154.3C95.345 154.3 97.3099 154.209 99.2596 154.028C101.245 153.846 103.21 153.568 105.149 153.2C116.017 151.152 126.107 146.267 134.511 138.921C135.509 138.053 136.476 137.15 137.423 136.211C137.683 135.954 137.942 135.692 138.202 135.424C149.477 123.855 155.672 108.667 155.672 92.5416C155.672 76.4159 149.477 61.2235 138.202 49.6539C146.56 42.4639 156.696 37.8976 167.574 36.3839C179.588 51.9547 186.724 71.4207 186.724 92.5416Z" fill="#6232ff"/><path d="M184.268 92.5416C184.268 143.649 143.02 185.078 92.1313 185.078C79.8186 185.078 68.0737 182.651 57.3384 178.246C68.5007 172.131 78.3417 163.872 86.314 154.028C88.233 154.209 90.1771 154.3 92.1313 154.3C108.558 154.3 124 147.877 135.615 136.211C147.229 124.546 153.624 109.036 153.624 92.5416C153.624 76.0475 147.229 60.5323 135.615 48.8668C124 37.2013 108.558 30.7783 92.1313 30.7783C90.1771 30.7783 88.233 30.8691 86.314 31.0507C84.3549 31.2324 82.4158 31.5099 80.5018 31.8782C69.7766 33.9267 59.825 38.8109 51.5312 46.1573C50.5466 47.0251 49.5871 47.9283 48.6528 48.8668C48.3966 49.1241 48.1404 49.3865 47.8842 49.6539C36.7571 61.2235 30.6434 76.4108 30.6434 92.5416C30.6434 108.672 36.7571 123.855 47.8842 135.424C39.6355 142.614 29.6337 147.181 18.8985 148.694C7.04297 133.118 0 113.658 0 92.5416C0 71.4257 7.04297 51.9547 18.8985 36.3839C20.074 34.84 21.2897 33.3414 22.5556 31.8782C30.5832 22.5943 40.4292 14.93 51.5312 9.45044C53.4301 8.51195 55.3642 7.63402 57.3384 6.83176C68.0737 2.42694 79.8186 0 92.1313 0C143.02 0 184.268 41.4296 184.268 92.5416Z" fill="#ceff1c" transform="translate(83.53 0)"/></g><circle class="oo__circ oo__circ--a" cx="93.36" cy="92.54" r="77.2" fill="none" stroke="#6232ff" stroke-width="30.8"/><circle class="oo__circ oo__circ--b" cx="175.66" cy="92.54" r="76.8" fill="none" stroke="#ceff1c" stroke-width="30.7"/></svg></div><ol class="idea2__list"><li><b>01</b><span>Film reels, passing the story from one to the next</span></li><li><b>02</b><span>Two founders, Sergio and Romina, working as one</span></li><li><b>03</b><span>Story and film, locked into a single frame</span></li></ol></div><div class="row row--1"><figure class="m m--contain m--white reveal" style="--ar:3.0000"><div class="m__box" style="aspect-ratio:2460 / 820"><img src="../../scooch/assets/construction.png" alt="Logo construction grid for the SCOOCH wordmark with OVER set sideways, and the interlocking OO mark" loading="lazy" width="2460" height="820"></div><figcaption>Construction</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(The idea)</span><span>04 / 08</span></div></section>
+</div>
+<div class="sec" id="identity">
+<div class="bar c-rd"><span>You are now entering <b>The identity</b> section</span><span>05 / 08</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Built for the screen.</h2></div></div>
+    <div class="cs__body"></div>
+    <div class="sws reveal" style="--n:4"><div class="sw" style="background:#6232FF;color:#fff"><span>Purple</span><small>#6232FF</small></div><div class="sw" style="background:#CEFF1C;color:#111"><span>Lime</span><small>#CEFF1C</small></div><div class="sw" style="background:#14141A;color:#fff"><span>Midnight</span><small>#14141A</small></div><div class="sw" style="background:#F5F6FC;color:#111"><span>Ice White</span><small>#F5F6FC</small></div></div>
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:2.0806"><div class="m__box" style="aspect-ratio:1548 / 744"><img src="../../scooch/assets/app-lime.jpg" alt="Scooch Over wordmark next to a cinema camera on a lime green background" loading="lazy" width="1548" height="744"></div></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:1.8884"><div class="m__box" style="aspect-ratio:1405 / 744"><img src="../../scooch/assets/app-dark.jpg" alt="White Scooch Over wordmark on dark flowing shapes" loading="lazy" width="1405" height="744"></div></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:2.7111"><div class="m__box" style="aspect-ratio:976 / 360"><img src="../../scooch/assets/logo-badges.png" alt="Wordmark badges in purple, black, lime and white" loading="lazy" width="976" height="360"></div></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:3.8889"><div class="m__box" style="aspect-ratio:1400 / 360"><img src="../../scooch/assets/logo-icons.png" alt="OO icon in four colourways: ice white, purple, midnight and lime" loading="lazy" width="1400" height="360"></div></figure></div><div class="row"><figure class="m reveal" style="--ar:1.0000;flex:1.0000 1 0%"><div class="m__box" style="aspect-ratio:1600 / 1600"><img src="../../scooch/assets/brandbook-open.jpg" alt="Scooch Over brand book lying open on a desk, showing the primary and secondary colour pages" loading="lazy" width="1600" height="1600"></div><figcaption>Brand book · 20 pages</figcaption></figure><figure class="m reveal" style="--ar:1.0000;flex:1.0000 1 0%"><div class="m__box" style="aspect-ratio:1080 / 1080"><video class="lv" src="../../scooch/assets/brandbook-flip.mp4" poster="../../scooch/assets/brandbook-flip-poster.jpg" muted loop playsinline preload="none" aria-label="Animation: flipping through all 20 pages of the Scooch Over brand guidelines"></video></div><figcaption>Flip through</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(The identity)</span><span>05 / 08</span></div></section>
+</div>
+<div class="sec" id="world">
+<div class="bar c-ye"><span>You are now entering <b>In the world</b> section</span><span>06 / 08</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Ideas in. Stories out.</h2><p class="cs__sub">The website and social channels launched in time for the festival.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row row--1"><figure class="m reveal" style="--ar:1.7437"><div class="m__box" style="aspect-ratio:2000 / 1147"><img src="../../scooch/assets/website.jpg" alt="Scooch Over website banner: Ideas in. Stories out. Audiences moved. with a vintage camera and director&#x27;s chair on yellow" loading="lazy" width="2000" height="1147"></div><figcaption>Website</figcaption></figure></div><div class="row row--1"><figure class="m reveal" style="--ar:3.1746"><div class="m__box" style="aspect-ratio:2400 / 756"><img src="../../scooch/assets/social-screens.jpg" alt="Scooch Over profiles on X and Instagram, plus a red-lit camera operator story" loading="lazy" width="2400" height="756"></div><figcaption>Social</figcaption></figure></div></div>
+  <div class="pn__ft"><span>(In the world)</span><span>06 / 08</span></div></section>
+</div>
+<div class="sec" id="photography">
+<div class="bar c-gr"><span>You are now entering <b>Photography</b> section</span><span>07 / 08</span></div>
+<section class="cs pn cs5">
+    <div class="cs__head reveal"><div><h2>Shot like a film still.</h2><p class="cs__sub">Moody light, bold colour, silhouettes. Feeling over faces.</p></div></div>
+    <div class="cs__body"></div>
+    
+    
+    <div class="rows"><div class="row"><figure class="m reveal" style="--ar:0.6785;flex:0.6785 1 0%"><div class="m__box" style="aspect-ratio:821 / 1210"><img src="../../scooch/assets/photo-01.jpg" alt="Camera operator lit in deep red" loading="lazy" width="821" height="1210"></div></figure><figure class="m reveal" style="--ar:0.8000;flex:0.8000 1 0%"><div class="m__box" style="aspect-ratio:820 / 1025"><img src="../../scooch/assets/photo-02.jpg" alt="Crew member in a pink-lit studio beside a light stand" loading="lazy" width="820" height="1025"></div></figure><figure class="m reveal" style="--ar:0.6670;flex:0.6670 1 0%"><div class="m__box" style="aspect-ratio:683 / 1024"><img src="../../scooch/assets/photo-03.jpg" alt="Cinema camera on a tripod against a cyan to violet gradient" loading="lazy" width="683" height="1024"></div></figure></div><div class="row"><figure class="m reveal" style="--ar:1.3891;flex:1.3891 1 0%"><div class="m__box" style="aspect-ratio:914 / 658"><img src="../../scooch/assets/photo-04.jpg" alt="Black and white silhouettes of a film crew in stage light" loading="lazy" width="914" height="658"></div></figure><figure class="m reveal" style="--ar:1.5000;flex:1.5000 1 0%"><div class="m__box" style="aspect-ratio:984 / 656"><img src="../../scooch/assets/photo-05.jpg" alt="Silhouette standing in bright backlit haze" loading="lazy" width="984" height="656"></div></figure></div><div class="row row--solo"><figure class="m reveal" style="--ar:0.6672"><div class="m__box" style="aspect-ratio:437 / 655"><img src="../../scooch/assets/photo-06.jpg" alt="Two figures in a dark smoky studio" loading="lazy" width="437" height="655"></div></figure></div></div>
+  <div class="pn__ft"><span>(Photography)</span><span>07 / 08</span></div></section>
+</div>
+<section class="q5 pn pn--c c-or" aria-label="Closing thought"><p data-rise>The story already exists. We’re here to bring it to life.</p></section>
+<section class="dl pn dl5" aria-label="What I delivered"><span class="lbl">Delivered</span><ul><li>Logo system</li><li>Colour</li><li>Typography</li><li>Brand guidelines</li><li>Website</li><li>Social</li><li>Photo direction</li></ul></section>
+
+<div class="sec" id="next">
+<div class="bar c-vi"><span>You are now entering <b>Next project</b> section</span><span>08 / 08</span></div>
+<nav class="nx5 c-vi" aria-label="Next case study">
+  <a class="nx5__go" href="../khalta/index.html"><span class="nx5__k">Next case study</span><span class="nx5__t" data-rise="ch">Khalta</span><span class="nx5__d">A hand-drawn identity for a Lebanese restaurant</span></a>
+  <a class='nx5__img gl' href='../khalta/index.html' tabindex='-1' aria-hidden='true' data-gl='img' data-src='../../khalta/assets/hummus.jpg' data-bg='#0e0e0d'><img src='../../khalta/assets/hummus.jpg' alt='' loading='lazy'><span class='gl__hint'>Hover to develop</span></a>
+  <div class="nx5__ft"><a class="nx5__prev" href="../nrj/index.html">← Previous: NRJ</a><a href="../index.html#index">All projects ↗</a></div>
+</nav>
+</div>
+<section class="sec" id="contact">
+  
+  <div class="si c-ye"><div class="si__top"><span class="si__n">Hi</span><span class="si__k avail"><i aria-hidden="true"></i>Available for full-time, remote and new projects</span></div><h2 class="si__t" data-rise="ch">Contact</h2></div>
+  <div class="pn pn--c c-ye ct5">
+    <p class="ct5__lbl" style="margin:0 0 14px;font:500 13px/1 var(--f5)">Email</p>
+    <a class="ct5__mail" href="mailto:sunil@sebastians.tv">sunil@sebastians.tv</a>
+    <div class="ct5__row">
+      <div><h3>Elsewhere</h3><p><a href="https://www.linkedin.com/in/sunil-shahzad-a7a59797/" target="_blank" rel="noopener">LinkedIn ↗</a></p><p><a href="https://www.behance.net/sunshaseb" target="_blank" rel="noopener">Behance ↗</a></p><p><a href="https://www.instagram.com/sunilsebastian/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
+      <div><h3>Work authorization</h3><p>US Employment Authorization Card (EAD)</p></div>
+      <div><h3>Also on this site</h3><p><a href="../index.html#work">Selected work</a></p><p><a href="../index.html#index">All 40 projects</a></p><p><a href="../showreel/index.html">Showreel</a></p></div>
+    </div>
+    <div class="pn__ft"><span>(Contact)</span><span>01 / 01</span></div>
+  </div>
+  <footer class="ft5">
+    <div class="ft5__nav"><span>© 2026 Sunil Sebastian</span><nav aria-label="Footer"><a href="../index.html#work">Work</a><a href="../index.html#index">Index</a><a href="../index.html#about">About</a><a href="../showreel/index.html">Showreel</a><a href="#top">Back to top ↑</a></nav></div>
+    <span class="ft5__w" aria-hidden="true">Sunil Sebastian</span>
+  </footer>
+</section>
+</main>
+<div class="sw3"><div class="sw3__menu" hidden><div class="sw3__tabs" role="tablist" aria-label="Disciplines"><button type="button" role="tab" aria-selected="true" data-cat="Brand systems">Brand systems</button><button type="button" role="tab" aria-selected="false" data-cat="Product">Product</button><button type="button" role="tab" aria-selected="false" data-cat="Artifacts">Artifacts</button><button type="button" role="tab" aria-selected="false" data-cat="Campaigns">Campaigns</button><button type="button" role="tab" aria-selected="false" data-cat="Packaging">Packaging</button><button type="button" role="tab" aria-selected="false" data-cat="Games">Games</button><button type="button" role="tab" aria-selected="false" data-cat="Experiential">Experiential</button><button type="button" role="tab" aria-selected="false" data-cat="Motion">Motion</button></div><div class="sw3__list" role="tabpanel" data-cat="Brand systems"><a href="../namma-farm/index.html"><span>Namma Farm</span><span>01</span></a><a href="../green-school/index.html"><span>Green School</span><span>02</span></a><a href="../oro-chocolate/index.html"><span>ORO Chocolate</span><span>03</span></a><a href="../imagination-holdings/index.html"><span>Imagination Holdings</span><span>04</span></a><a href="../accelerated-professional-center/index.html"><span>APL</span><span>05</span></a><a href="../nrj/index.html"><span>NRJ</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Product" hidden><a href="../coca-cola-umm/index.html"><span>Coca-Cola UMM</span><span>01</span></a><a href="../al-siraat/index.html"><span>Al Siraat</span><span>02</span></a><a href="../imagination-dls/index.html"><span>Imagination DLS</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Artifacts" hidden><a href="../bit-groovebox/index.html"><span>RELAY</span><span>01</span></a><a href="../art2d2/index.html"><span>Art2D2</span><span>02</span></a><a href="../soundtrack-and-film/index.html"><span>Soundtrack &amp; film</span><span>03</span></a><a href="../isotwist/index.html"><span>Isotwist</span><span>04</span></a><a href="../gundam-build/index.html"><span>Gundam build</span><span>05</span></a><a href="../photography/index.html"><span>Photography</span><span>06</span></a><a href="../pixel-pals/index.html"><span>Pixel Pals</span><span>07</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Campaigns" hidden><a href="../sthala-ubud/index.html"><span>Sthala Ubud</span><span>01</span></a><a href="../martini-begin-desire/index.html"><span>Martini · Begin Desire</span><span>02</span></a><a href="../head-and-shoulders/index.html"><span>Head &amp; Shoulders</span><span>03</span></a><a href="../sprite/index.html"><span>Sprite</span><span>04</span></a><a href="../fanta/index.html"><span>Fanta</span><span>05</span></a><a href="../coca-cola/index.html"><span>Coca-Cola</span><span>06</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Packaging" hidden><a href="../king-c-gillette/index.html"><span>King C. Gillette</span><span>01</span></a><a href="../twistails/index.html"><span>Twistails</span><span>02</span></a><a href="../grey-goose/index.html"><span>Grey Goose</span><span>03</span></a><a href="../baskin-robbins/index.html"><span>Baskin Robbins</span><span>04</span></a><a href="../martini-bitter/index.html"><span>Martini Bitter</span><span>05</span></a><a href="../oro-packaging/index.html"><span>ORO Packaging</span><span>06</span></a><a href="../grey-goose-cards/index.html"><span>Grey Goose Cards</span><span>07</span></a><a href="../bombay-sapphire/index.html"><span>Bombay Sapphire</span><span>08</span></a><a href="../st-germain/index.html"><span>St-Germain</span><span>09</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Games" hidden><a href="../wallet-wars/index.html"><span>Wallet Wars</span><span>01</span></a><a href="../valorant-mobile/index.html"><span>Valorant Mobile</span><span>02</span></a><a href="../aew-rise-to-the-top/index.html"><span>AEW: Rise to the Top</span><span>03</span></a><a href="../brawl3rs/index.html"><span>Brawl3rs</span><span>04</span></a><a href="../ggi/index.html"><span>GGI</span><span>05</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Experiential" hidden><a href="../bacardi-house-party/index.html"><span>Bacardi House Party</span><span>01</span></a><a href="../grey-goose-windows/index.html"><span>Grey Goose windows</span><span>02</span></a><a href="../bombay-sapphire-pop-up/index.html"><span>Bombay Sapphire pop-up</span><span>03</span></a></div><div class="sw3__list" role="tabpanel" data-cat="Motion" hidden><a href="../showreel/index.html"><span>Showreel</span><span>01</span></a></div></div><button class="sw3__btn" type="button" aria-expanded="false" aria-label="All projects, by discipline"><span><small>Brand systems</small><b>Scooch Over</b></span><i aria-hidden="true">≡</i></button></div>
+<script src="../assets/v5.js" defer></script>
+<script type="module" src="../assets/gl.js"></script>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Looping clips play only while on screen
+  const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  document.querySelectorAll('video.lv').forEach(v => vo.observe(v));
+})();
+</script>
+<script>(() => {
+  // Logo animation: plays when it comes into view, replays on hover, tap or Enter
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.idea2__stage').forEach(stage => {
+    const art = stage.querySelector('svg'); if (!art || reduce) return;
+    const play = () => { art.classList.remove('is-play'); void art.getBoundingClientRect(); art.classList.add('is-play'); };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: .6 });
+    io.observe(stage);
+    stage.addEventListener('pointerenter', play); stage.addEventListener('click', play);
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  });
+})();</script>
+<script>(() => {
+  // Section list in the sticky column follows the scroll
+  const links = [...document.querySelectorAll('.pj__toc a')], secs = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    let on = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) on = k; });
+    links.forEach((a, k) => a.classList.toggle('is-on', k === on));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  // Project switcher
+  const btn = document.querySelector('.sw3__btn'), menu = document.querySelector('.sw3__menu');
+  btn.addEventListener('click', () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', !menu.hidden); });
+  // Discipline tabs inside the switcher
+  const tabs = [...menu.querySelectorAll('.sw3__tabs button')], lists = [...menu.querySelectorAll('.sw3__list')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    lists.forEach(l => l.hidden = l.dataset.cat !== t.dataset.cat);
+  }));
+  addEventListener('click', e => { if (!e.target.closest('.sw3')) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  // The switcher steps aside once the contact section is on screen
+  const sw = document.querySelector('.sw3'), ct = document.getElementById('contact') || document.querySelector('footer');
+  if (ct) new IntersectionObserver(([e]) => { sw.classList.toggle('is-off', e.isIntersecting); if (e.isIntersecting) menu.hidden = true; }).observe(ct);
+})();</script>
+<script>(() => {
+  // Phones: some browsers (iOS Low Power Mode, data saver) refuse to start muted videos on their own.
+  // The first tap anywhere, or a pause in scrolling, starts every looping video that is on screen.
+  const SEL = 'video.lv, video.ft__vid, .hv__slide.is-on video, .it-hero video, video.a2__v';
+  const onScreen = v => { const r = v.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  const kick = () => document.querySelectorAll(SEL).forEach(v => { if (v.paused && v.muted && onScreen(v)) { v.preload = 'auto'; v.play().catch(() => {}); } });
+  ['touchend', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
+  let to; addEventListener('scroll', () => { clearTimeout(to); to = setTimeout(kick, 300); }, { passive: true });
+})();</script>
+</body>
+</html>
