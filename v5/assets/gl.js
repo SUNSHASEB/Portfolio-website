@@ -230,21 +230,38 @@ function tunnel(el) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   const lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .8 }));
   scene.add(lines);
-  // a few floating panes, like cards hanging in the room
-  const paneG = new THREE.PlaneGeometry(1.4, .9), panes = [];
-  for (let i = 0; i < 7; i++) {
-    const m = new THREE.Mesh(paneG, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .12, side: THREE.DoubleSide }));
+  // project stills hanging in the room like prints, drifting towards you as you scroll
+  const srcs = (el.dataset.imgs || '').split('|').filter(Boolean);
+  const NP = Math.max(7, srcs.length), paneG = new THREE.PlaneGeometry(1, 1), panes = [], loader = new THREE.TextureLoader();
+  for (let i = 0; i < NP; i++) {
+    const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .12, side: THREE.DoubleSide });
+    const m = new THREE.Mesh(paneG, mat);
     const e = new THREE.LineSegments(new THREE.EdgesGeometry(paneG), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .9 }));
-    m.add(e); m.position.set((i % 2 ? 1 : -1) * (1.2 + (i % 3) * .6), (i % 3 - 1) * .9, -4 - i * 4.2); m.rotation.y = (i % 2 ? -1 : 1) * .5;
-    scene.add(m); panes.push(m);
+    m.add(e); m.scale.set(1.5, 1, 1);
+    if (srcs[i]) loader.load(srcs[i], t => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      const ar = Math.min(1.8, Math.max(.7, t.image.width / t.image.height));
+      m.scale.set(1.25 * ar, 1.25, 1);
+      mat.map = t; mat.color.set(0xffffff); mat.opacity = 1; mat.needsUpdate = true; wake();
+    });
+    m.userData.base = [(i % 2 ? 1 : -1) * (1.5 + (i % 3) * .55), (i % 3 - 1) * .8, -3 - i * 3.2];
+    m.position.set(...m.userData.base); scene.add(m); panes.push(m);
   }
+  const depth = NP * 3.2;
   st.onSize = () => { cam.aspect = st.w / st.h; cam.updateProjectionMatrix(); };
   st.onSize();
   st.tick = () => {
     const travel = (st.prog * 14 + st.t * .6) % STEP;
     cam.position.set(st.px * .8, st.py * .5, 2 - travel);
     cam.lookAt(st.px * 1.5, st.py * .8, -20);
-    panes.forEach((p, i) => { p.rotation.y = (i % 2 ? -1 : 1) * .5 + Math.sin(st.t * .5 + i) * .15; p.position.y = (i % 3 - 1) * .9 + Math.sin(st.t * .7 + i) * .12; p.position.z = -4 - i * 4.2 + st.prog * 10; });
+    panes.forEach((p, i) => {
+      const [bx, by, bz] = p.userData.base;
+      p.rotation.y = (i % 2 ? -1 : 1) * .45 + Math.sin(st.t * .5 + i) * .12;
+      p.position.y = by + Math.sin(st.t * .7 + i) * .12;
+      // wrap round so the room never runs out of pictures
+      p.position.z = ((bz + st.prog * 18 + st.t * .5) % depth + depth) % depth - depth + 1.5;
+      p.position.x = bx;
+    });
     renderer.render(scene, cam);
   };
   return st;
