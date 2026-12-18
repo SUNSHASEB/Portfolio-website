@@ -195,6 +195,7 @@
 .cz5 .cz figure.m { position: relative; margin: 0 !important; }
 .cz5 .cz .m__box { border-radius: calc(var(--r) - 4px) !important; overflow: hidden; }
 .cz5 .cz .m figcaption { position: absolute; left: 10px; bottom: 10px; margin: 0 !important; padding: 7px 12px; border-radius: 99px; background: rgba(14,14,13,.62); color: #f6f1ea !important; font: 500 13px/1.2 var(--f5) !important; letter-spacing: 0 !important; text-transform: none !important; max-width: calc(100% - 20px); backdrop-filter: blur(6px); pointer-events: none; }
+.cz5 .cz .m:has(video[controls]) figcaption { bottom: auto; top: 10px; } /* keep clear of the play bar */
 
 @media (max-width: 900px) {
   .cz-pts { grid-template-columns: 1fr; }
