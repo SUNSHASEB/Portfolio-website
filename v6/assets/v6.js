@@ -42,7 +42,7 @@
       img.style.zIndex = z;
     };
     let top = items.length;
-    items.forEach((img, i) => setTimeout(() => place(img, i + 1), still ? 0 : 260 + i * 150));
+    items.forEach((img, i) => { img.style.setProperty('--i', i); place(img, i + 1); });
     const hop = () => {
       const low = items.reduce((a, b) => (+a.style.zIndex < +b.style.zIndex ? a : b));
       low.style.setProperty('--s', 1.12);

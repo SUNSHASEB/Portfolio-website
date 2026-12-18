@@ -40,7 +40,8 @@ html.js [data-in].in { opacity: 1; transform: none; }
 .pile img { position: absolute; left: 50%; top: 50%; width: var(--w); height: auto; user-select: none; -webkit-user-drag: none;
   transform: translate(-50%, -50%) translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
   transition: transform 1.05s var(--spring); will-change: transform; }
-html.js .pile img { --s: 0; }
+html.js .pile img { animation: pop .9s var(--spring) both; animation-delay: calc(.15s + var(--i, 0) * 110ms); }
+@keyframes pop { from { scale: 0; } to { scale: 1; } }
 .hero__hint { position: absolute; bottom: var(--pad); left: 50%; transform: translateX(-50%); margin: 0; font: 500 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
 
 /* big serif statements */
@@ -246,5 +247,5 @@ html.dark .br6 img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js [data-in] { opacity: 1; transform: none; transition: none; }
-  .pile img { transition: none; }
+  .pile img { transition: none; animation: none !important; }
 }
