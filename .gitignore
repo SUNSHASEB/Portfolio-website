@@ -32,6 +32,7 @@
 !/v2/
 !/v3/
 !/v5/
+!/v6/
 !/.claude/
 /.claude/*
 !/.claude/launch.json

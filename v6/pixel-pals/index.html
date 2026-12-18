@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Pals · Sunil Sebastian (V6)</title>
+<meta name="description" content="A drawing tool for one kid, with a ten-stop time machine of pixel history before the pencil unlocks.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<script>try{if(localStorage.getItem('v6-dark')==='1')document.documentElement.classList.add('dark')}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css?v=b491af9b">
+</head>
+<body id="top" class="case">
+<a class="skip" href="#story">Skip to the story</a>
+<header class="hd">
+  <a class="hd__me" href="../index.html">Sunil_Sebastian</a>
+  <nav class="hd__nav" aria-label="Main"><a href="../projects/index.html">Our work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Let’s talk</a></nav>
+  <nav class="hd__mid" aria-label="More"><a href="../showreel/index.html">Showreel</a><a href="https://www.linkedin.com/in/sunil-shahzad-a7a59797/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <div class="hd__end"><a href="mailto:sunil@sebastians.tv">Email</a><button class="tg" type="button" aria-pressed="false" aria-label="Dark mode"><i></i></button></div>
+</header>
+<main class="pp">
+  <aside class="pp__side">
+    <div class="pp__top">
+      <h1>Pixel Pals</h1>
+      <p class="pp__tags">Artifacts</p>
+      <p class="pp__lede">A drawing tool for one kid, with a ten-stop time machine of pixel history before the pencil unlocks.</p>
+      
+      <dl class="pp__kv"><div><dt>Role</dt><dd>Concept, design, build, copy</dd></div><div><dt>Built for</dt><dd>One kid, one laptop</dd></div><div><dt>Made of</dt><dd>React, one canvas, no drawing library</dd></div><div><dt>Grid</dt><dd>4×4 to 128×128, 8 palettes</dd></div><div><dt>Onboarding</dt><dd>10 stops, 10 quizzes, 10 stickers</dd></div><div><dt>Live</dt><dd><a href="https://claude.ai/artifact/927w6nkdPRk7oAnkuimowP" target="_blank" rel="noopener">Open Pixel Pals ↗</a></dd></div></dl>
+      
+      <a class="go" href="../projects/index.html">All projects <i aria-hidden="true">→</i></a>
+    </div>
+    <a class="pp__next" href="../sthala-ubud/index.html"><img src='../../campaigns/assets/st-kv.jpg' alt='' loading='lazy'><span><small>Next project</small>Sthala Ubud <i aria-hidden="true">→</i></span></a>
+  </aside>
+  <div class="pp__main" id="story">
+<div class="pm__sec" data-in><p class="lbl">(01 — Overview)</p><h2>A pixel editor for one kid.</h2>
+  <p class='pm__sub'>Smooth brushes ask for a steady hand. Pixels ask for a decision: this square, that colour. On a 16×16 grid, a face turns up after about forty of them.</p><ol class='pm__pts'><li><small>01</small><b>Byte reacts</b><p>Happy after three strokes, thoughtful on the eraser, asleep when you walk away.</p></li><li><small>02</small><b>Poke him</b><p>He wiggles for 1.1 seconds. No function. Most-used feature.</p></li></ol></div>
+
+<div class="pm__sec" data-in><p class="lbl">(02 — Time machine)</p><h2>Teach first. Pencil second.</h2>
+  <p class='pm__sub'>Before the editor opens, Byte runs a ten-stop tour of pixel history, from the first digital photo in 1957 to Minecraft. Every stop has something to do.</p><ol class='pm__pts'><li><small>01</small><b>Kids / Grown-ups</b><p>One switch adds a deep-dive for the adult in the room.</p></li><li><small>02</small><b>Read to me</b><p>For kids still learning to read.</p></li><li><small>03</small><b>Quiz, sticker, stamp</b><p>A right answer wins a sticker that becomes a stamp in the editor.</p></li></ol></div>
+
+<div class="pm__sec" data-in><p class="lbl">(03 — The tour)</p><h2>A tutorial that watches.</h2>
+  <p class='pm__sub'>No Next button. Byte asks for one small thing, highlights the panel, then waits for the drawing to change.</p></div>
+
+<div class="pm__sec" data-in><p class="lbl">(04 — Challenges)</p><h2>Exercises that mark their own work.</h2>
+  <p class='pm__sub'>Each one grades the pixels honestly and says what to fix. One Restore puts the drawing back exactly as it was.</p></div>
+
+<div class="pm__sec" data-in><p class="lbl">(05 — The system)</p><h2>Four characters. Eight palettes.</h2>
+  <p class='pm__sub'>All the art is written as rows of text. Each character is a tone, not a colour, so one sprite re-shades itself in any palette.</p></div>
+
+<div class="pm__sec" data-in><p class="lbl">(06 — Built by hand)</p><h2>Smaller than the libraries it replaces.</h2>
+  <p class='pm__sub'>Exports to PNG, round PNG, sprite sheet and GIF, one click each.</p><ol class='pm__pts'><li><small>01</small><b>GIF encoder</b><p>Written from scratch: about 60 lines instead of a 40 KB dependency.</p></li><li><small>02</small><b>Photo to pixels</b><p>A Bayer dither maps any photo onto the palette, ready to trace.</p></li><li><small>03</small><b>Mirror X</b><p>Every stroke paints both sides, so faces come out even.</p></li><li><small>04</small><b>Undo × 80</b><p>Eighty steps back per frame, so it feels safe to try things.</p></li></ol></div>
+
+<div class="pm__sec" data-in><p class="lbl">(07 — Honest copy)</p><h2>Honest, even in a toy.</h2>
+  <p class='pm__sub'>Each kid gets a name and a passcode. Nothing leaves the computer: no account, no upload, no analytics.</p></div>
+
+<blockquote class="pm__q" data-in>Constraints are the lesson, not the obstacle.</blockquote>
+  </div>
+</main>
+<footer class="ct" id="contact">
+  <p class="lbl">(Let’s talk)</p>
+  <a class="ct__big" href="mailto:sunil@sebastians.tv" data-in><span>Let’s make</span><span>something good <i aria-hidden="true">→</i></span></a>
+  <div class="ct__cols"><div><small>Email</small><a href="mailto:sunil@sebastians.tv">sunil@sebastians.tv</a></div><div><small>Elsewhere</small><a href="https://www.linkedin.com/in/sunil-shahzad-a7a59797/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/sunshaseb" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.instagram.com/sunilsebastian/" target="_blank" rel="noopener">Instagram ↗</a></div>
+    <div><small>Available</small><p>Full-time, remote and new projects.</p></div></div>
+  <div class="ct__ft"><span>© 2026 Sunil Sebastian</span><a href="../projects/index.html">All projects</a><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/v6.js?v=d6b60077" defer></script>
+</body>
+</html>
