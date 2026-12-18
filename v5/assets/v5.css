@@ -98,7 +98,8 @@ body.v5 ::selection { background: var(--ink); color: var(--ye); }
 .ct5__row a { border-bottom: 1px solid transparent; transition: border-color .3s; }
 .ct5__row a:hover { border-color: currentColor; }
 .avail { display: inline-flex; align-items: center; gap: 10px; font: 500 15px/1 var(--f5); }
-.avail i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: blink 1.6s ease-in-out infinite; }
+.si__k.avail { align-items: flex-start; text-align: left; line-height: 1.3; }
+.avail i { flex: none; margin-top: calc(.65em - 4.5px); width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: blink 1.6s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 .ft5 { container-type: inline-size; background: var(--ink); color: var(--cream); border-radius: var(--r); padding: clamp(18px, 2vw, 28px) clamp(18px, 2vw, 28px) 0; margin: 0 0 var(--pad); overflow: hidden; }
 .ft5__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font: 500 14px/1 var(--f5); opacity: .8; }

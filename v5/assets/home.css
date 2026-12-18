@@ -28,6 +28,8 @@ a.ms__s:hover .ms__cap { background: var(--ink); color: var(--cream); }
 .gl__t { margin: 0 auto; text-align: center; font: 400 clamp(52px, 10vw, 196px)/.86 var(--f5); letter-spacing: -.055em; max-width: 9ch; pointer-events: none; text-wrap: balance; }
 .gl .pn__ft { position: absolute; left: clamp(20px, 3vw, 40px); right: clamp(20px, 3vw, 40px); bottom: clamp(16px, 2vw, 26px); margin: 0; pointer-events: none; }
 .gl__hint { position: absolute; top: clamp(16px, 2vw, 26px); right: clamp(20px, 3vw, 40px); font: 500 13px/1 var(--mono); opacity: .75; pointer-events: none; }
+.gl__tool { position: absolute; top: clamp(16px, 2vw, 26px); left: clamp(20px, 3vw, 40px); font: 500 13px/1 var(--mono); opacity: .75; pointer-events: none; }
+.gl__tool::before { content: "Tool: "; opacity: .6; }
 .gl--clay .gl__t { max-width: 11ch; }
 
 /* 02: capabilities on ruled rows */

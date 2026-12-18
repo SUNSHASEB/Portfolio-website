@@ -77,13 +77,106 @@ function loop(now) {
   if (any && !still) requestAnimationFrame(loop); else running = false;
 }
 
-/* ---------------- ascii: the S ---------------- */
-function sCurve() {
-  const r = .78, pts = [];
-  for (let i = 0; i <= 60; i++) { const a = THREE.MathUtils.degToRad(lerp(15, 270, i / 60)); pts.push(new THREE.Vector3(Math.cos(a) * r, r + Math.sin(a) * r, 0)); }
-  for (let i = 1; i <= 60; i++) { const a = THREE.MathUtils.degToRad(lerp(90, -165, i / 60)); pts.push(new THREE.Vector3(Math.cos(a) * r, -r + Math.sin(a) * r, 0)); }
-  pts.forEach((p, i) => { p.z = Math.sin(i / pts.length * Math.PI * 2) * .35; });
-  return new THREE.CatmullRomCurve3(pts);
+/* ---------------- ascii: design tools that take turns ---------------- */
+const V2 = (x, y) => new THREE.Vector2(x, y);
+const bevel = (depth, b = .07) => ({ depth, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 5, curveSegments: 24 });
+const shapeOf = pts => new THREE.Shape(pts.map(([x, y]) => V2(x, y)));
+const grey = v => new THREE.MeshStandardMaterial({ color: new THREE.Color(v, v, v), roughness: .32, metalness: 0 });
+function roundRect(x, y, w, h, r) {
+  const s = new THREE.Shape();
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+const lathe = (prof, seg = 48) => new THREE.LatheGeometry(prof.map(([r, y]) => V2(r, y)), seg);
+// centre a group and scale it so its longest side is `size`
+function fit(g, size) {
+  const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), d = box.getSize(new THREE.Vector3());
+  const inner = new THREE.Group(); inner.add(...[...g.children]);
+  inner.rotation.copy(g.rotation); inner.position.copy(c).negate();
+  const outer = new THREE.Group(); outer.add(inner); outer.scale.setScalar(size / Math.max(d.x, d.y, d.z));
+  return outer;
+}
+
+function tools(mat) {
+  const T = [];
+  const add = (name, build, size = 3.1) => { const g = new THREE.Group(); build(g); T.push({ name, obj: fit(g, size) }); };
+
+  add('Cursor', g => {
+    const s = shapeOf([[0, 0], [0, -17], [4.2, -13.2], [7.2, -20], [10.4, -18.6], [7.4, -12], [12.6, -12]]);
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, bevel(2.2, .7)), mat);
+    m.rotation.z = .28; g.add(m);
+  });
+
+  add('Paint brush', g => {
+    const b = new THREE.Mesh(lathe([[0, -2.2], [.1, -2.18], [.15, -2.05], [.17, -1.4], [.2, -.4], [.24, .2], [.25, .24],
+      [.27, .26], [.27, .82], [.24, .86], [.25, .95], [.3, 1.2], [.31, 1.45], [.26, 1.85], [.15, 2.25], [.03, 2.55], [0, 2.6]]), mat);
+    const crimp = new THREE.Mesh(new THREE.TorusGeometry(.275, .035, 12, 48), mat); crimp.rotation.x = Math.PI / 2; crimp.position.y = .5;
+    g.add(b, crimp); g.rotation.z = -.75;
+  });
+
+  add('Color swatches', g => {
+    const card = new THREE.ExtrudeGeometry((() => { const s = roundRect(-.32, -.32, .64, 3.1, .1); const h = new THREE.Path(); h.absarc(0, 0, .09, 0, Math.PI * 2, true); s.holes.push(h); return s; })(), bevel(.05, .025));
+    const shades = [1, .55, .9, .35, .75, .2];
+    shades.forEach((v, i) => {
+      const m = new THREE.Mesh(card, grey(v));
+      m.rotation.z = THREE.MathUtils.degToRad(lerp(52, -52, i / (shades.length - 1)));
+      m.position.z = i * .1; g.add(m);
+    });
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .9, 24), grey(.6)); pin.rotation.x = Math.PI / 2; pin.position.z = .3; g.add(pin);
+  }, 3.3);
+
+  add('Pen tool', g => {
+    const nib = shapeOf([[0, -1.6], [.78, .05], [.5, .62], [-.5, .62], [-.78, .05]]);
+    const eye = new THREE.Path(); eye.absarc(0, -.22, .15, 0, Math.PI * 2, true); nib.holes.push(eye);
+    const slit = new THREE.Path([V2(-.03, -1.3), V2(-.03, -.42), V2(.03, -.42), V2(.03, -1.3)]); nib.holes.push(slit);
+    g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(nib, bevel(.3, .06)), mat));
+    const bar = new THREE.Mesh(new THREE.ExtrudeGeometry(roundRect(-.55, .8, 1.1, .5, .08), bevel(.3, .06)), mat); g.add(bar);
+    g.rotation.z = -.5;
+  });
+
+  add('Bezier curve', g => {
+    const a = new THREE.Vector3(-1.5, -.6, 0), h1 = new THREE.Vector3(-.6, 1.4, .3), h2 = new THREE.Vector3(.6, -1.4, -.3), b = new THREE.Vector3(1.5, .6, 0);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CubicBezierCurve3(a, h1, h2, b), 160, .13, 20, false), mat));
+    [[a, h1], [b, h2]].forEach(([p, q]) => {
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p, q), 8, .035, 10, false), grey(.7)));
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 16), mat); knob.position.copy(q); g.add(knob);
+      const anchor = new THREE.Mesh(new THREE.BoxGeometry(.36, .36, .36), mat); anchor.position.copy(p); anchor.rotation.set(.4, .5, 0); g.add(anchor);
+    });
+  });
+
+  add('Pencil', g => {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.26, .26, 2.6, 6), mat);
+    const wood = new THREE.Mesh(new THREE.CylinderGeometry(.08, .26, .7, 6), grey(.85)); wood.position.y = -1.65; wood.rotation.y = Math.PI;
+    const lead = new THREE.Mesh(new THREE.ConeGeometry(.08, .22, 16), grey(.3)); lead.position.y = -2.1; lead.rotation.x = Math.PI;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .3, 24), grey(.6)); band.position.y = 1.45;
+    const rub = new THREE.Mesh(new THREE.CapsuleGeometry(.25, .3, 8, 24), grey(.45)); rub.position.y = 1.8;
+    g.add(body, wood, lead, band, rub); g.rotation.z = .8;
+  });
+
+  add('Eyedropper', g => {
+    g.add(new THREE.Mesh(lathe([[0, 2.1], [.22, 2.05], [.36, 1.85], [.4, 1.5], [.36, 1.15], [.3, 1.0], [.38, .95], [.4, .8],
+      [.38, .7], [.2, .66], [.2, -.9], [.12, -1.6], [.05, -2], [0, -2.02]]), mat));
+    const drop = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 16), mat); drop.scale.y = 1.4; drop.position.y = -2.4; g.add(drop);
+    g.rotation.z = -.7;
+  });
+
+  add('Game pad', g => {
+    const s = new THREE.Shape();
+    s.moveTo(-1.1, .75); s.lineTo(1.1, .75); s.bezierCurveTo(1.75, .75, 2.05, .2, 2.15, -.4);
+    s.bezierCurveTo(2.3, -1.2, 1.9, -1.6, 1.5, -1.3); s.bezierCurveTo(1.15, -1.05, 1.0, -.55, .55, -.55);
+    s.lineTo(-.55, -.55); s.bezierCurveTo(-1.0, -.55, -1.15, -1.05, -1.5, -1.3);
+    s.bezierCurveTo(-1.9, -1.6, -2.3, -1.2, -2.15, -.4); s.bezierCurveTo(-2.05, .2, -1.75, .75, -1.1, .75);
+    g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, bevel(.45, .14)), mat));
+    const top = .6 + .14;
+    [[.62, .18], [.18, .62]].forEach(([w, h]) => { const d = new THREE.Mesh(new THREE.BoxGeometry(w, h, .16), grey(.4)); d.position.set(-1.15, 0, top); g.add(d); });
+    [[1.15, .28], [1.15, -.28], [.87, 0], [1.43, 0]].forEach(([x, y]) => {
+      const k = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .16, 24), grey(.4)); k.rotation.x = Math.PI / 2; k.position.set(x, y, top); g.add(k);
+    });
+  }, 3.2);
+  return T;
 }
 
 function ascii(el) {
@@ -94,11 +187,10 @@ function ascii(el) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0);
   const cam = new THREE.PerspectiveCamera(32, 1, .1, 50); cam.position.set(0, 0, 8.4);
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .32, metalness: 0 });
-  const curve = sCurve();
-  const S = new THREE.Group();
-  S.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 260, .34, 40, false), mat));
-  const cap = new THREE.SphereGeometry(.34, 32, 24);
-  [0, 1].forEach(u => { const m = new THREE.Mesh(cap, mat); m.position.copy(curve.getPoint(u)); S.add(m); });
+  const kit = tools(mat);
+  const S = new THREE.Group();              // spins whichever tool is showing
+  kit.forEach((k, i) => { k.obj.visible = i === 0; S.add(k.obj); });
+  const label = el.querySelector('.gl__tool');
   const ring = new THREE.Mesh(new THREE.TorusGeometry(2.25, .06, 16, 160), mat);
   ring.rotation.x = Math.PI / 2.4;
   const dot = new THREE.Mesh(new THREE.SphereGeometry(.22, 24, 16), mat);
@@ -110,10 +202,10 @@ function ascii(el) {
   // the glyph pass
   const atlas = glyphAtlas();
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-    uniforms: { tScene: { value: rt.texture }, tGlyph: { value: atlas.tex }, uGrid: { value: new THREE.Vector2(1, 1) }, uCount: { value: atlas.count }, uBg: { value: bg }, uInk: { value: ink }, uT: { value: 0 } },
+    uniforms: { tScene: { value: rt.texture }, tGlyph: { value: atlas.tex }, uGrid: { value: new THREE.Vector2(1, 1) }, uCount: { value: atlas.count }, uBg: { value: bg }, uInk: { value: ink }, uT: { value: 0 }, uScr: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
     fragmentShader: `
-      uniform sampler2D tScene, tGlyph; uniform vec2 uGrid; uniform float uCount, uT; uniform vec3 uBg, uInk; varying vec2 vUv;
+      uniform sampler2D tScene, tGlyph; uniform vec2 uGrid; uniform float uCount, uT, uScr; uniform vec3 uBg, uInk; varying vec2 vUv;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       void main(){
         vec2 cell = floor(vUv * uGrid), local = fract(vUv * uGrid);
@@ -121,6 +213,10 @@ function ascii(el) {
         l = pow(clamp(l * 1.15, 0., 1.), .7);
         float sh = step(.985, hash(cell + floor(uT * 6.))) * step(.08, l) * .25;   // a few cells shimmer
         float gi = floor(clamp(l + sh, 0., .999) * uCount);
+        // while one tool turns into the next, the middle of the panel scrambles into random type
+        float d = length((vUv - .5) * vec2(uGrid.x / uGrid.y * .6, 1.));
+        float tick = floor(uT * 16.);
+        if (hash(cell + tick) < uScr * smoothstep(.42, .05, d) * .75) gi = floor(hash(cell * 1.7 + tick + 3.1) * (uCount - 1.)) + 1.;
         float a = texture2D(tGlyph, vec2((gi + local.x) / uCount, local.y)).r;
         gl_FragColor = vec4(mix(uBg, uInk, a * .92), 1.);
         #include <colorspace_fragment>
@@ -139,12 +235,29 @@ function ascii(el) {
     cam.updateProjectionMatrix();
   };
   st.onSize();
-  let spin = 0;
+  // each tool holds for HOLD seconds, then shrinks away in a burst of scrambled type while the next one springs in
+  const HOLD = 3.2, SWAP = 1.1;
+  let cur = 0, clock = 0, sway = 0, swapped = false;
+  const backOut = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+  const show = i => { kit.forEach((k, j) => { k.obj.visible = j === i; }); if (label) label.textContent = kit[i].name; };
+  show(0);
+  el.glTool = i => { cur = i % kit.length; show(cur); clock = 0; swapped = false; };   // handy for checking each tool
   st.tick = dt => {
-    spin += dt * (.35 + st.hover * .5);
-    S.rotation.y = spin + st.px * 1.1 + st.prog * 2.4;
-    S.rotation.x = -st.py * .6 + Math.sin(st.t * .5) * .12;
+    clock += dt; sway += dt * (.55 + st.hover * .4);
+    let scr = 0, extra = 0, sc = 1;
+    if (!still && clock > HOLD) {
+      const p = Math.min(1, (clock - HOLD) / SWAP);
+      if (p < .5) sc = 1 - Math.pow(p * 2, 2);                       // the old tool shrinks
+      else { if (!swapped) { swapped = true; cur = (cur + 1) % kit.length; show(cur); } sc = backOut((p - .5) * 2); }  // the new one springs in
+      scr = Math.sin(p * Math.PI);
+      extra = (p < .5 ? p * p * 2 : 1 - Math.pow(-2 * p + 2, 2) / 2) * Math.PI * 2;
+      if (p >= 1) { clock = 0; swapped = false; }
+    }
+    S.scale.setScalar(Math.max(.001, sc));
+    S.rotation.y = Math.sin(sway) * .5 + extra + st.px * .9 + (st.prog - .5) * .5;
+    S.rotation.x = -st.py * .6 + Math.sin(st.t * .5) * .14;
     S.rotation.z = Math.sin(st.t * .3) * .08;
+    quad.material.uniforms.uScr.value = scr;
     ring.rotation.z = st.t * .2; ring.rotation.y = st.px * .4;
     dot.position.set(Math.cos(st.t * .8) * 2.25, Math.sin(st.t * .8) * .55, Math.sin(st.t * .8) * 1.4);
     quad.material.uniforms.uT.value = st.t;
